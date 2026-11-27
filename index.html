@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;700&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
-<script src="porteiro.js" data-app="Imago" data-versao="1.1.2" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
+<script src="porteiro.js" data-app="Imago" data-versao="1.2.0" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
 <style>
 :root{--bg:#141518;--painel:#1C1D21;--painel2:#232429;--painel3:#2B2C32;--linha:#34353C;--tx:#ECE9E2;--tx2:#A7A49D;--tx3:#6F6D69;--ouro:#C9A227;--ouro2:#E2C25A;--navy:#16233F;--palco:#0F1012;--perigo:#D9694F;--ok:#62AE7E;--sombra:0 12px 34px rgba(0,0,0,.5);--xadrez1:#1a1b1e;--xadrez2:#222327}
 [data-tema=claro]{--bg:#E7E5E0;--painel:#F8F7F4;--painel2:#F0EEEA;--painel3:#E6E3DD;--linha:#D8D4CB;--tx:#1D2230;--tx2:#5C5A55;--tx3:#8F8B83;--ouro:#A38110;--ouro2:#C9A227;--palco:#CFCDC8;--sombra:0 12px 30px rgba(0,0,0,.16);--xadrez1:#d9d7d2;--xadrez2:#cfccc6}
@@ -57,7 +57,7 @@ main{display:grid;grid-template-columns:1fr 344px;min-height:0}
 #antesTag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;display:none;z-index:4;letter-spacing:.5px}
 aside{background:var(--painel);border-left:1px solid var(--linha);display:flex;flex-direction:column;min-height:0}
 .abas{display:flex;border-bottom:1px solid var(--linha);flex:none}
-.aba{flex:1;padding:11px 1px 10px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--tx2);font-weight:600;font-size:12px;white-space:nowrap}
+.aba{flex:1;padding:11px 1px 10px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--tx2);font-weight:600;font-size:11.5px;white-space:nowrap}
 .aba:hover{color:var(--tx)}
 .aba.on{color:var(--ouro);border-bottom-color:var(--ouro)}
 #histo{flex:none;padding:10px 12px 6px;border-bottom:1px solid var(--linha)}
@@ -164,6 +164,15 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
 .dlg .aviso{color:var(--perigo)}
 .dlg .duas{display:flex;gap:6px;align-items:center}
 .dlg ul{padding-left:18px;color:var(--tx2);margin:6px 0}
+.dlg.largo{max-width:640px}
+.ajuda details{border:1px solid var(--linha);border-radius:11px;margin:8px 0;background:var(--painel2)}
+.ajuda summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--tx);list-style:none}
+.ajuda summary::-webkit-details-marker{display:none}
+.ajuda summary::before{content:"▸ ";color:var(--ouro)}
+.ajuda details[open] summary::before{content:"▾ "}
+.ajuda .tx{padding:0 16px 12px;color:var(--tx2);line-height:1.55;-webkit-user-select:text;user-select:text}
+.ajuda .tx b{color:var(--tx)}
+.ajuda .tx p{margin:6px 0}
 .dlg kbd{background:var(--painel3);border:1px solid var(--linha);border-radius:5px;padding:0 5px;font:11px ui-monospace,Menlo,monospace}
 #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;border:1px solid var(--ouro);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:2000;max-width:min(560px,90vw);text-align:center;box-shadow:var(--sombra)}
 #toast.on{opacity:1;transform:translateX(-50%)}
@@ -193,6 +202,7 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
   <span class="ver" id="versao"></span>
   <button class="bt ic" id="bTema" title="Modo claro / escuro"></button>
   <button class="bt ic" id="bAtualizar" title="Atualizar o app">⟳</button>
+  <button class="bt" id="bAjuda" title="Como usar o Imago (F1)">? <span class="esconde-estreito">Ajuda</span></button>
   <button class="bt ic" id="bConfig" title="Sobre e ajustes do app">⚙</button>
 </header>
 <main>
@@ -202,6 +212,7 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
       <h1>IMAGO</h1>
       <p>Arraste uma foto para cá, cole com <b>⌘V</b>, ou escolha abaixo.</p>
       <div class="acoes"><button class="bt pri" id="bAbrir2">📂 Abrir foto</button><button class="bt" id="bNovaArte2">✚ Nova arte em branco</button><button class="bt" id="bProjAbrir2">🗂 Abrir projeto</button></div>
+      <p style="margin:14px 0 0"><button class="bt mini" id="bAjuda2">? Como usar o Imago</button></p>
       <small>JPEG, PNG, WebP, GIF, AVIF e BMP. Fotos HEIC do iPhone: exporte como JPEG antes. RAW chega numa próxima fase.</small>
     </div></div>
     <div id="quadro"><canvas id="tela"></canvas><canvas id="tela2"></canvas><svg id="sobre"></svg></div>
@@ -213,6 +224,7 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
     <div class="abas">
       <button class="aba on" data-aba="ajustar">Ajustar</button>
       <button class="aba" data-aba="cortar">Cortar</button>
+      <button class="aba" data-aba="retocar">Retocar</button>
       <button class="aba" data-aba="camadas">Camadas</button>
       <button class="aba" data-aba="estilos">Estilos</button>
       <button class="aba" data-aba="claude">✦ Claude</button>
@@ -220,6 +232,7 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
     <div id="histo"><canvas id="histoC" width="640" height="128"></canvas></div>
     <div class="conteudo" id="cAjustar"></div>
     <div class="conteudo" id="cCortar" hidden></div>
+    <div class="conteudo" id="cRetocar" hidden></div>
     <div class="conteudo" id="cCamadas" hidden></div>
     <div class="conteudo" id="cEstilos" hidden></div>
     <div class="conteudo" id="cClaude" hidden>
@@ -243,9 +256,10 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
    Fase 1: corte, rotação, luz, cor, misturador, nitidez, vinheta,
    estilos, exportação, projeto salvo no Mac e chat com o Claude.
    ===================================================================== */
-const APP_VERSION = '1.1.2';            // manter igual ao data-versao do porteiro.js
+const APP_VERSION = '1.2.0';            // manter igual ao data-versao do porteiro.js
 const WORKER = 'https://imago-ia.eneaspr.workers.dev';   // Worker do Claude (o porteiro entrega o login a ele)
 const VERSOES = [
+  ['1.2.0', 'Fase 3 — aba Retocar (pincel corretor que imita a pele em volta, carimbo e olhos vermelhos, com marcadores arrastáveis), correção de perspectiva vertical e horizontal na aba Cortar (com grade de apoio), e o botão de Ajuda com o guia de uso.'],
   ['1.1.2', 'Claude: respostas mais curtas e sempre lidas corretamente (sem o código aparecendo), e agora ele ajusta também as fotos e logos em camada (brilho, contraste, saturação, desfoque) — inclusive na arte em branco.'],
   ['1.1.1', 'Botão Fechar (pergunta se quer salvar antes), aviso antes de substituir um trabalho não salvo, Nova arte em branco (Feed, Stories, YouTube, telão, A4…) com fundo de cor ou degradê, e ajustes de brilho, contraste, saturação e desfoque nas imagens das camadas, com botões Preencher e Caber.'],
   ['1.1.0', 'Etapa 2 — Camadas: textos (15 fontes, sombra, contorno, fundo), imagens e logos, retângulos e elipses com degradê, modos de mistura, ajustes locais com máscara de pincel, gradiente linear e radial (com desfoque local), modelos rápidos (Versículo, Título, Faixa, Legenda) e o Claude propondo ajustes por região e textos.'],
@@ -289,27 +303,40 @@ const CORES = [ // chave, nome, matiz central (graus)
   ['agua', 'Águas', 180], ['azul', 'Azuis', 225], ['roxo', 'Roxos', 275], ['magenta', 'Magentas', 320]];
 const CHAVES_AJ = ['exposicao', 'contraste', 'realces', 'sombras', 'brancos', 'pretos', 'clareza', 'temperatura', 'matiz', 'vibracao', 'saturacao', 'nitidez', 'vinheta'];
 function adjZero() { const a = {}; CHAVES_AJ.forEach(k => a[k] = 0); a.mix = {}; CORES.forEach(([k]) => a.mix[k] = { h: 0, s: 0, l: 0 }); return a; }
-function geoZero() { return { rot90: 0, flipH: false, flipV: false, angulo: 0, corte: null, proporcao: 'livre' }; }
+function geoZero() { return { rot90: 0, flipH: false, flipV: false, angulo: 0, persV: 0, persH: 0, corte: null, proporcao: 'livre' }; }
 function normalizarEstado(e) {
-  const z = { adj: adjZero(), geo: geoZero(), camadas: [] };
+  const z = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [] };
   if (e && e.adj) { CHAVES_AJ.forEach(k => { if (typeof e.adj[k] === 'number') z.adj[k] = e.adj[k]; }); if (e.adj.mix) CORES.forEach(([k]) => { const m = e.adj.mix[k]; if (m) ['h', 's', 'l'].forEach(c => { if (typeof m[c] === 'number') z.adj.mix[k][c] = m[c]; }); }); }
   if (e && e.geo) Object.assign(z.geo, e.geo);
   z.camadas = (e && Array.isArray(e.camadas) ? e.camadas : []).map(normalizarCamada).filter(Boolean);
+  z.retoques = (e && Array.isArray(e.retoques) ? e.retoques : []).map(normalizarRetoque).filter(Boolean);
   return z;
 }
 
 let doc = null;     // { nome, mime, blob, W, H, prev (ImageBitmap reduzido), cpu {w,h,data} }
-let est = { adj: adjZero(), geo: geoZero(), camadas: [] };
+let est = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [] };
 
 /* ---------- geometria ---------- */
 function dimsOri() { return est.geo.rot90 % 2 ? [doc.H, doc.W] : [doc.W, doc.H]; }
-function caixaGirada(ang = est.geo.angulo) { const [W, H] = dimsOri(), a = rad(ang), c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)); return [W * c + H * s, W * s + H * c]; }
+/* perspectiva: homografia simples em coordenadas normalizadas da foto (−0,5…0,5) */
+function persp() { const g = est.geo; return [num(g.persH, 0) * .008, -num(g.persV, 0) * .008]; }
+/* área da foto depois de girar e corrigir a perspectiva (caixa que a envolve) */
+function caixaVista(ang = est.geo.angulo) {
+  const [W, H] = dimsOri(), [ph, pg] = persp(), a = rad(ang), c = Math.cos(a), s = Math.sin(a);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const [px, py] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]) {
+    const w = 1 / Math.max(.05, 1 - ph * px - pg * py), rx = px * w * W, ry = py * w * H, qx = rx * c - ry * s, qy = rx * s + ry * c;
+    x0 = Math.min(x0, qx); x1 = Math.max(x1, qx); y0 = Math.min(y0, qy); y1 = Math.max(y1, qy);
+  }
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+}
 function cabe(cr, ang, W, H) {
-  const a = rad(ang), co = Math.cos(a), si = Math.sin(a), e = 0.01;
+  const a = rad(ang), co = Math.cos(a), si = Math.sin(a), [ph, pg] = persp();
   for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
     const x = cr.cx + dx * cr.w / 2, y = cr.cy + dy * cr.h / 2;
-    const sx = x * co + y * si, sy = -x * si + y * co;
-    if (Math.abs(sx) > W / 2 + e || Math.abs(sy) > H / 2 + e) return false;
+    const s0 = (x * co + y * si) / W, s1 = (-x * si + y * co) / H, w = 1 + ph * s0 + pg * s1;
+    if (w <= .05) return false;
+    if (Math.abs(s0 / w) > .5 + .01 / W || Math.abs(s1 / w) > .5 + .01 / H) return false;
   }
   return true;
 }
@@ -355,28 +382,55 @@ const VS = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 const FS_GEO = `#version 300 es
 precision highp float;
-uniform sampler2D uSrc; uniform vec2 uOut; uniform vec4 uCrop; uniform vec2 uOri; uniform float uAng; uniform int uRot; uniform vec2 uFlip;
+uniform sampler2D uSrc; uniform vec2 uOut; uniform vec4 uCrop; uniform vec2 uOri; uniform float uAng; uniform int uRot; uniform vec2 uFlip; uniform vec2 uPersp;
 out vec4 o;
 void main(){
   vec2 p = gl_FragCoord.xy / uOut; p.y = 1. - p.y;
   vec2 q = uCrop.xy + (p - .5) * uCrop.zw;
   float c = cos(uAng), s = sin(uAng);
   vec2 r = vec2(q.x * c + q.y * s, -q.x * s + q.y * c);
-  vec2 h = uOri * .5;
-  if (abs(r.x) > h.x + .5 || abs(r.y) > h.y + .5) { o = vec4(0.); return; }
-  vec2 u = r / uOri + .5;
+  vec2 sn = r / uOri; float w = 1. + uPersp.x * sn.x + uPersp.y * sn.y;
+  vec2 pn = sn / max(w, .05), lim = .5 + .5 / uOri;
+  if (w <= .05 || abs(pn.x) > lim.x || abs(pn.y) > lim.y) { o = vec4(0.); return; }
+  vec2 u = pn + .5;
   if (uFlip.x > .5) u.x = 1. - u.x;
   if (uFlip.y > .5) u.y = 1. - u.y;
   vec2 t = u;
   if (uRot == 1) t = vec2(u.y, 1. - u.x); else if (uRot == 2) t = vec2(1. - u.x, 1. - u.y); else if (uRot == 3) t = vec2(1. - u.y, u.x);
   o = texture(uSrc, t);
 }`;
+const FS_RET = `#version 300 es
+precision highp float;
+uniform sampler2D uT; uniform vec2 uTam; uniform int uN; uniform vec4 uA[32]; uniform vec4 uB[32];
+out vec4 o;
+void main(){
+  vec2 uv = gl_FragCoord.xy / uTam, px = uv * uTam;
+  vec4 c = textureLod(uT, uv, 0.);
+  float L = max(uTam.x, uTam.y);
+  for (int i = 0; i < 32; i++) {
+    if (i >= uN) break;
+    vec2 d = uA[i].xy, s = uA[i].zw; float r = max(.75, uB[i].x * L), suav = uB[i].y, op = uB[i].w; int tipo = int(uB[i].z + .5);
+    float dist = length(px - d * uTam); if (dist >= r) continue;
+    float a = (1. - smoothstep(r * (1. - max(suav, .03)), r, dist)) * op;
+    vec4 n;
+    if (tipo == 2) {
+      vec3 q = c.rgb; float m = max(q.g, q.b), red = smoothstep(.04, .22, q.r - m) * step(m * 1.15, q.r);
+      n = vec4(mix(q, vec3(m * .8, q.g * .9, q.b * .9), red), c.a);
+    } else {
+      vec2 off = s - d; vec4 sc = textureLod(uT, uv + off, 0.);
+      if (tipo == 0) { float l = log2(r) + 2.2; n = clamp(sc + (textureLod(uT, uv, l) - textureLod(uT, uv + off, l)), 0., 1.); }
+      else n = sc;
+    }
+    c = mix(c, n, a);
+  }
+  o = c;
+}`;
 const FS_COR = `#version 300 es
 precision highp float;
 uniform sampler2D uT; uniform vec2 uSize; uniform float uLod; uniform int uOrig;
 uniform float uExp, uCon, uHi, uSh, uWh, uBl, uCla, uTemp, uTint, uVib, uSat, uNit, uVig;
 uniform float uMH[8]; uniform float uMS[8]; uniform float uML[8]; uniform float uCen[8];
-uniform vec4 uCrop; uniform vec2 uOri; uniform float uAng; uniform int uRot; uniform vec2 uFlip;
+uniform vec4 uCrop; uniform vec2 uOri; uniform float uAng; uniform int uRot; uniform vec2 uFlip; uniform vec2 uPersp;
 uniform int uMasc; uniform sampler2D uM; uniform float uOpac; uniform int uVerM; uniform float uDesf;
 out vec4 o;
 vec2 fonteUV(){
@@ -384,7 +438,8 @@ vec2 fonteUV(){
   vec2 q = uCrop.xy + (p - .5) * uCrop.zw;
   float c = cos(uAng), s = sin(uAng);
   vec2 r = vec2(q.x * c + q.y * s, -q.x * s + q.y * c);
-  vec2 u = r / uOri + .5;
+  vec2 sn = r / uOri; float w = max(.05, 1. + uPersp.x * sn.x + uPersp.y * sn.y);
+  vec2 u = sn / w + .5;
   if (uFlip.x > .5) u.x = 1. - u.x;
   if (uFlip.y > .5) u.y = 1. - u.y;
   vec2 t = u;
@@ -479,13 +534,14 @@ class Motor {
     const gl = cv.getContext('webgl2', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, alpha: true });
     if (!gl) throw new Error('Este navegador não tem WebGL2. Use o Google Chrome atualizado.');
     this.gl = gl;
-    this.pg = this.prog(FS_GEO); this.pc = this.prog(FS_COR);
+    this.pg = this.prog(FS_GEO); this.pc = this.prog(FS_COR); this.pr = this.prog(FS_RET);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     this.src = this.tex(); this.mid = this.tex(); this.fb = gl.createFramebuffer();
     this.tA = this.tex(); this.tB = this.tex(); this.fA = gl.createFramebuffer(); this.fB = gl.createFramebuffer(); this.mascs = new Map();
+    this.tR = [this.tex(), this.tex()]; this.fR = [gl.createFramebuffer(), gl.createFramebuffer()]; this.retChave = null; this.retTam = 0; this.retTex = null;
     this.mw = 0; this.mh = 0; this.iw = 0; this.ih = 0;
     this.max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]);
     this.L = new Map();
@@ -503,13 +559,36 @@ class Motor {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     return t;
   }
-  u(p, n) { const k = (p === this.pg ? 'g:' : 'c:') + n; if (!this.L.has(k)) this.L.set(k, this.gl.getUniformLocation(p, n)); return this.L.get(k); }
+  u(p, n) { const k = (p === this.pg ? 'g:' : p === this.pr ? 'r:' : 'c:') + n; if (!this.L.has(k)) this.L.set(k, this.gl.getUniformLocation(p, n)); return this.L.get(k); }
   carregar(bmp) {
     const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, this.src);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
     gl.generateMipmap(gl.TEXTURE_2D);
-    this.iw = bmp.width; this.ih = bmp.height;
+    this.iw = bmp.width; this.ih = bmp.height; this.retChave = null;
+  }
+  /* aplica os retoques sobre a foto original (resultado guardado até os retoques mudarem) */
+  retocar(lista) {
+    const gl = this.gl;
+    if (!lista || !lista.length) return this.src;
+    const chave = JSON.stringify(lista);
+    if (chave === this.retChave && this.retTex) return this.retTex;
+    const W = this.iw, H = this.ih;
+    if (this.retTam !== W * 100000 + H) { this.alocar(this.tR[0], this.fR[0], W, H); this.alocar(this.tR[1], this.fR[1], W, H); this.retTam = W * 100000 + H; }
+    gl.bindVertexArray(this.vao); gl.useProgram(this.pr);
+    let tin = this.src, k = 0;
+    for (let i = 0; i < lista.length; i += 32) {
+      const parte = lista.slice(i, i + 32), A = new Float32Array(128), B = new Float32Array(128);
+      parte.forEach((r, j) => { A.set([r.d[0], r.d[1], r.s[0], r.s[1]], j * 4); B.set([r.r, r.suav / 100, r.tipo, r.opac / 100], j * 4); });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.fR[k]); gl.viewport(0, 0, W, H);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tin);
+      gl.uniform1i(this.u(this.pr, 'uT'), 0); gl.uniform2f(this.u(this.pr, 'uTam'), W, H); gl.uniform1i(this.u(this.pr, 'uN'), parte.length);
+      gl.uniform4fv(this.u(this.pr, 'uA[0]'), A); gl.uniform4fv(this.u(this.pr, 'uB[0]'), B);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, this.tR[k]); gl.generateMipmap(gl.TEXTURE_2D);
+      tin = this.tR[k]; k = 1 - k;
+    }
+    this.retChave = chave; this.retTex = tin; return tin;
   }
   alocar(tex, fb, W, H) {
     const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -544,6 +623,7 @@ class Motor {
     gl.uniform1fv(this.u(pc, 'uCen[0]'), CORES.map(c => c[2]));
     gl.uniform4f(this.u(pc, 'uCrop'), v.cx, v.cy, v.w, v.h); gl.uniform2f(this.u(pc, 'uOri'), e.W0, e.H0);
     gl.uniform1f(this.u(pc, 'uAng'), rad(g.angulo)); gl.uniform1i(this.u(pc, 'uRot'), g.rot90 % 4); gl.uniform2f(this.u(pc, 'uFlip'), g.flipH ? 1 : 0, g.flipV ? 1 : 0);
+    gl.uniform2f(this.u(pc, 'uPersp'), num(g.persH, 0) * .008, -num(g.persV, 0) * .008);
     gl.uniform1i(this.u(pc, 'uMasc'), op.masc ? 1 : 0); gl.uniform1f(this.u(pc, 'uOpac'), op.opac == null ? 1 : op.opac); gl.uniform1i(this.u(pc, 'uVerM'), op.ver ? 1 : 0);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (fbOut) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, fbOut === this.fA ? this.tA : this.tB); gl.generateMipmap(gl.TEXTURE_2D); }
@@ -558,14 +638,16 @@ class Motor {
     if (n && this.pw !== W * 100000 + H) { this.alocar(this.tA, this.fA, W, H); this.alocar(this.tB, this.fB, W, H); this.pw = W * 100000 + H; }
     for (const id of [...this.mascs.keys()]) if (!locais.some(l => l.id === id)) { gl.deleteTexture(this.mascs.get(id).t); this.mascs.delete(id); }
     gl.bindVertexArray(this.vao);
+    /* passada 0: retoques (na foto original) */
+    const fonte = op.original ? this.src : this.retocar(e.retoques);
     /* passada 1: geometria */
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.viewport(0, 0, W, H);
-    gl.useProgram(this.pg); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.src);
+    gl.useProgram(this.pg); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fonte);
     const pg = this.pg, g = e.geo, v = e.vista;
     gl.uniform1i(this.u(pg, 'uSrc'), 0); gl.uniform2f(this.u(pg, 'uOut'), W, H);
     gl.uniform4f(this.u(pg, 'uCrop'), v.cx, v.cy, v.w, v.h); gl.uniform2f(this.u(pg, 'uOri'), e.W0, e.H0);
     gl.uniform1f(this.u(pg, 'uAng'), rad(g.angulo)); gl.uniform1i(this.u(pg, 'uRot'), g.rot90 % 4);
-    gl.uniform2f(this.u(pg, 'uFlip'), g.flipH ? 1 : 0, g.flipV ? 1 : 0);
+    gl.uniform2f(this.u(pg, 'uFlip'), g.flipH ? 1 : 0, g.flipV ? 1 : 0); gl.uniform2f(this.u(pg, 'uPersp'), num(g.persH, 0) * .008, -num(g.persV, 0) * .008);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, this.mid); gl.generateMipmap(gl.TEXTURE_2D);
     /* passada 2: ajustes da foto inteira */
@@ -591,7 +673,7 @@ catch (e) { setTimeout(() => toast(e.message, 12000), 500); }
    ===================================================================== */
 let modoCorte = false, verOriginal = false, zoom = 1, panX = 0, panY = 0, lay = null;
 function areaVista() {
-  if (modoCorte) { const [bw, bh] = caixaGirada(); return { cx: 0, cy: 0, w: bw, h: bh }; }
+  if (modoCorte) return caixaVista();
   return corteAtual();
 }
 function calcularLayout() {
@@ -618,7 +700,7 @@ function renderizar() {
   const maxArea = 36e6, ea = Math.min(1, Math.sqrt(maxArea / (rw * rh)));
   rw *= Math.min(escala, ea); rh *= Math.min(escala, ea);
   const [W0, H0] = dimsOri();
-  motor.desenhar({ adj: est.adj, geo: est.geo, vista: lay.v, W0, H0, locais: locaisParaMotor() }, rw, rh, { original: verOriginal, semVinheta: modoCorte, verMasc: verMascara ? selId : null });
+  motor.desenhar({ adj: est.adj, geo: est.geo, vista: lay.v, W0, H0, locais: locaisParaMotor(), retoques: est.retoques }, rw, rh, { original: verOriginal, semVinheta: modoCorte, verMasc: verMascara ? selId : null });
   const t2 = $('#tela2'), sobre = !verOriginal && !modoCorte && temSobreposicao();
   t2.style.display = sobre ? 'block' : 'none';
   if (sobre) {
@@ -710,7 +792,7 @@ async function fecharDoc() {
   if (!doc || !(await podeSubstituir())) return;
   try { doc.prev.close(); } catch {}
   recursos.forEach(r => { try { r.bmp.close(); } catch {} }); recursos.clear(); mascCache.clear();
-  doc = null; est = { adj: adjZero(), geo: geoZero(), camadas: [] }; hist = []; hi = -1; botoesHist(); salvoRef = null;
+  doc = null; est = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [] }; selRet = null; hist = []; hi = -1; botoesHist(); salvoRef = null;
   selId = null; ferrCam = null; verMascara = false; chat = []; pintarChat(); projHandle = null; zoom = 1; panX = panY = 0;
   if (abaAtual !== 'ajustar') mudarAba('ajustar');
   $('#quadro').style.display = 'none'; $('#tela2').style.display = 'none'; svg.innerHTML = ''; $('#vazio').style.display = '';
@@ -741,7 +823,7 @@ async function carregarFoto(blob, nome, estado, manterChat, recDados, arte) {
     motor.carregar(prev); motorAux.carregar(prev);
     recursos.forEach(r => { try { r.bmp.close(); } catch {} }); recursos.clear(); mascCache.clear();
     for (const [id, r] of Object.entries(recDados || {})) { try { await registrarRecurso(r.blob, r.nome, id); } catch {} }
-    selId = null; ferrCam = null; verMascara = false;
+    selId = null; ferrCam = null; verMascara = false; selRet = null;
     est = normalizarEstado(estado);
     garantirCorte();
     hist = []; hi = -1; registrar(); salvoRef = JSON.stringify(est);
@@ -797,7 +879,7 @@ function criarSlider(cont, { nome, chave, min = -100, max = 100, passo = 1, tril
   d.title = 'Duplo clique para voltar ao padrão';
   cont.appendChild(d); const s = { sync, el: d }; sliders.push(s); sync(); return s;
 }
-function sincronizarUI() { sliders.forEach(s => s.sync()); if (abaAtual === 'cortar') pintarCorte(); if (abaAtual === 'camadas') pintarCamadas(); }
+function sincronizarUI() { sliders.forEach(s => s.sync()); if (abaAtual === 'cortar') pintarCorte(); if (abaAtual === 'camadas') pintarCamadas(); if (abaAtual === 'retocar') pintarRetocar(); }
 function grupo(cont, id, nome, aberto, chavesReset, extra) {
   const g = document.createElement('details'); g.className = 'grupo'; g.open = lerLS('imago.grupo.' + id, aberto);
   g.innerHTML = `<summary>${esc(nome)}<span class="flex"></span>${chavesReset ? '<button class="reset" title="Zerar este grupo">↺</button>' : ''}</summary><div class="corpo"></div>`;
@@ -906,7 +988,7 @@ function ativarFerramenta(f) {
   else if (ferramenta === 'horizonte') { dica.innerHTML = '📏 Arraste uma linha sobre o horizonte (ou uma parede reta) <button class="bt mini" id="dicaX">Cancelar</button>'; dica.style.display = 'block'; }
   else dica.style.display = 'none';
   const x = $('#dicaX'); if (x) x.onclick = () => ativarFerramenta(null);
-  $('#sobre').classList.toggle('ativo', modoCorte || abaAtual === 'camadas' || ferramenta === 'horizonte');
+  $('#sobre').classList.toggle('ativo', modoCorte || abaAtual === 'camadas' || abaAtual === 'retocar' || ferramenta === 'horizonte');
   desenharSobre();
 }
 /* tela (px do quadro) → coordenadas da fonte (0..1) */
@@ -972,6 +1054,10 @@ function pintarCorte() {
     <div class="secao">Endireitar</div>
     <div id="slAng"></div>
     <div class="linhaBts" style="padding:4px 0"><button class="bt mini" id="bHoriz">📏 Traçar horizonte</button><button class="bt mini" id="bAng0">Zerar ângulo</button></div>
+    <div class="secao">Perspectiva</div>
+    <div id="slPersp"></div>
+    <div class="linhaBts" style="padding:4px 0"><button class="bt mini ${gradeFina ? 'on' : ''}" id="bGrade" title="Mostra uma grade para alinhar paredes e colunas">▦ Grade de apoio</button><button class="bt mini" id="bPersp0">Zerar perspectiva</button></div>
+    <p class="nota" style="margin:4px 2px 0">Use quando prédios, paredes ou o púlpito parecem “tombar” (foto tirada de baixo para cima). Ligue a grade e deixe as linhas retas paralelas a ela.</p>
     <div class="secao">Girar e espelhar</div>
     <div class="grade"><button class="bt" id="bGirE" title="Girar 90° à esquerda">⟲ 90°</button><button class="bt" id="bGirD" title="Girar 90° à direita">⟳ 90°</button><button class="bt" id="bEspH" title="Espelhar na horizontal">⇋ Espelhar</button><button class="bt" id="bEspV" title="Virar de cabeça para baixo">⇵ Virar</button></div>
     <div class="info nota" style="margin-top:14px">Resultado: <b id="tamCorte">${Math.floor(cr.w + 0.02)} × ${Math.floor(cr.h + 0.02)} px</b><br>Arraste os cantos ou as bordas para cortar; arraste o centro para mover. As linhas mostram a regra dos terços.</div>
@@ -991,14 +1077,23 @@ function pintarCorte() {
   sa.sync = (o => () => { o(); sa.el.querySelector('.v').textContent = fmtAng(est.geo.angulo); })(sa.sync);
   sa.corte = true;
   sa.el.addEventListener('dblclick', () => { c0 = null; atualizarTamCorte(); });
+  let cp0 = null;
+  for (const [k, nome] of [['persV', 'Vertical'], ['persH', 'Horizontal']]) {
+    const s = criarSlider(c.querySelector('#slPersp'), { nome, chave: k, min: -100, max: 100, passo: 1, get: () => num(est.geo[k], 0), set: v => { if (!cp0) cp0 = { ...corteAtual() }; est.geo[k] = v; est.geo.corte = encaixar(cp0); } });
+    s.corte = true; const inp = s.el.querySelector('input');
+    inp.addEventListener('input', atualizarTamCorte); inp.addEventListener('change', () => { cp0 = null; }); s.el.addEventListener('dblclick', () => { cp0 = null; });
+  }
+  c.querySelector('#bGrade').onclick = e => { gradeFina = !gradeFina; e.currentTarget.classList.toggle('on', gradeFina); desenharSobre(); };
+  c.querySelector('#bPersp0').onclick = () => { est.geo.persV = 0; est.geo.persH = 0; est.geo.corte = maiorCorte(razao() || (dimsOri()[0] / dimsOri()[1])); depoisGeo(); };
   c.querySelector('#bHoriz').onclick = () => ativarFerramenta('horizonte');
   c.querySelector('#bAng0').onclick = () => { est.geo.angulo = 0; est.geo.corte = encaixar(est.geo.corte); depoisGeo(); };
   c.querySelector('#bGirE').onclick = () => girar90(-1); c.querySelector('#bGirD').onclick = () => girar90(1);
-  c.querySelector('#bEspH').onclick = () => { const g = est.geo; g.flipH = !g.flipH; g.angulo = -g.angulo; if (g.corte) g.corte.cx = -g.corte.cx; depoisGeo(); };
-  c.querySelector('#bEspV').onclick = () => { const g = est.geo; g.flipV = !g.flipV; g.angulo = -g.angulo; if (g.corte) g.corte.cy = -g.corte.cy; depoisGeo(); };
+  c.querySelector('#bEspH').onclick = () => { const g = est.geo; g.flipH = !g.flipH; g.angulo = -g.angulo; g.persH = -num(g.persH, 0); if (g.corte) g.corte.cx = -g.corte.cx; depoisGeo(); };
+  c.querySelector('#bEspV').onclick = () => { const g = est.geo; g.flipV = !g.flipV; g.angulo = -g.angulo; g.persV = -num(g.persV, 0); if (g.corte) g.corte.cy = -g.corte.cy; depoisGeo(); };
   c.querySelector('#bRestCorte').onclick = () => { est.geo = geoZero(); garantirCorte(); depoisGeo(); };
   c.querySelector('#bConcluirCorte').onclick = () => mudarAba('ajustar');
 }
+let gradeFina = false;
 function fmtAng(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',') + '°'; }
 function atualizarTamCorte() { const t = $('#tamCorte'); if (t) { const c = corteAtual(); t.textContent = `${Math.floor(c.w + 0.02)} × ${Math.floor(c.h + 0.02)} px`; } }
 function depoisGeo() { garantirCorte(); for (let i = sliders.length - 1; i >= 0; i--) if (sliders[i].corte) sliders.splice(i, 1); if (abaAtual === 'cortar') pintarCorte(); pedirRender(); registrar(); }
@@ -1019,13 +1114,14 @@ const svg = $('#sobre');
 function desenharSobre() {
   if (!doc || !lay) { svg.innerHTML = ''; return; }
   svg.setAttribute('viewBox', `0 0 ${lay.w} ${lay.h}`);
-  if (!modoCorte) { svg.innerHTML = abaAtual === 'camadas' ? svgCamadas() : ''; svg.style.cursor = abaAtual === 'camadas' && ferrCam ? 'crosshair' : ''; return; }
+  if (!modoCorte) { svg.innerHTML = abaAtual === 'camadas' ? svgCamadas() : abaAtual === 'retocar' ? svgRetoques() : ''; svg.style.cursor = (abaAtual === 'camadas' && ferrCam) || abaAtual === 'retocar' ? 'crosshair' : ''; return; }
   const v = lay.v, k = lay.k, cr = corteAtual();
   const x = (cr.cx - cr.w / 2 - (v.cx - v.w / 2)) * k, y = (cr.cy - cr.h / 2 - (v.cy - v.h / 2)) * k, w = cr.w * k, h = cr.h * k;
   const W = lay.w, H = lay.h, hs = 9;
   let s = `<path d="M-2000 -2000H${W + 2000}V${H + 2000}H-2000Z M${x} ${y}V${y + h}H${x + w}V${y}Z" fill="rgba(0,0,0,.58)" fill-rule="evenodd"/>`;
   s += `<g stroke="rgba(255,255,255,.55)" stroke-width="1">`;
   for (let i = 1; i < 3; i++) { s += `<line x1="${x + w * i / 3}" y1="${y}" x2="${x + w * i / 3}" y2="${y + h}"/><line x1="${x}" y1="${y + h * i / 3}" x2="${x + w}" y2="${y + h * i / 3}"/>`; }
+  if (gradeFina) { const passo = Math.max(18, Math.min(w, h) / 10); for (let gx = x + passo; gx < x + w - 1; gx += passo) s += `<line x1="${gx}" y1="${y}" x2="${gx}" y2="${y + h}" stroke-opacity=".35"/>`; for (let gy = y + passo; gy < y + h - 1; gy += passo) s += `<line x1="${x}" y1="${gy}" x2="${x + w}" y2="${gy}" stroke-opacity=".35"/>`; }
   s += `</g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="#fff" stroke-width="1.5" data-h="mover" style="cursor:move"/>`;
   const alcas = { nw: [x, y], n: [x + w / 2, y], ne: [x + w, y], e: [x + w, y + h / 2], se: [x + w, y + h], s: [x + w / 2, y + h], sw: [x, y + h], w: [x, y + h / 2] };
   const cursores = { nw: 'nwse', se: 'nwse', ne: 'nesw', sw: 'nesw', n: 'ns', s: 'ns', e: 'ew', w: 'ew' };
@@ -1061,12 +1157,14 @@ svg.addEventListener('pointerdown', e => {
   if (!doc || !lay) return;
   const rq = svg.getBoundingClientRect(), x = e.clientX - rq.left, y = e.clientY - rq.top;
   if (!modoCorte && abaAtual === 'camadas') { if (e.button === 0) camDown(e, x, y); return; }
+  if (!modoCorte && abaAtual === 'retocar') { if (e.button === 0 && !verOriginal) retDown(e, x, y); return; }
   if (ferramenta === 'horizonte') { linhaHoriz = { x1: x, y1: y, x2: x, y2: y }; arrCorte = { tipo: 'horiz' }; svg.setPointerCapture(e.pointerId); return; }
   const h = e.target.dataset && e.target.dataset.h; if (!h || !modoCorte) return;
   arrCorte = { tipo: h, x: e.clientX, y: e.clientY, c0: { ...corteAtual() } }; svg.setPointerCapture(e.pointerId); e.preventDefault();
 });
 svg.addEventListener('pointermove', e => {
   if (!modoCorte && abaAtual === 'camadas') { const rq = svg.getBoundingClientRect(); camMove(e, e.clientX - rq.left, e.clientY - rq.top); return; }
+  if (!modoCorte && abaAtual === 'retocar') { const rq = svg.getBoundingClientRect(); retMove(e, e.clientX - rq.left, e.clientY - rq.top); return; }
   if (!arrCorte) return;
   if (arrCorte.tipo === 'horiz') { const rq = svg.getBoundingClientRect(); linhaHoriz.x2 = e.clientX - rq.left; linhaHoriz.y2 = e.clientY - rq.top; desenharSobre(); return; }
   const dx = (e.clientX - arrCorte.x) / lay.k, dy = (e.clientY - arrCorte.y) / lay.k, c0 = arrCorte.c0;
@@ -1089,6 +1187,7 @@ svg.addEventListener('pointermove', e => {
 });
 const fimCorte = () => {
   if (arrCam) { camUp(); return; }
+  if (arrRet) { retUp(); return; }
   if (!arrCorte) return;
   if (arrCorte.tipo === 'horiz') {
     const l = linhaHoriz; linhaHoriz = null; arrCorte = null;
@@ -1105,7 +1204,7 @@ const fimCorte = () => {
   arrCorte = null; registrar(); if (abaAtual === 'cortar') atualizarTamCorte();
 };
 svg.addEventListener('pointerup', fimCorte); svg.addEventListener('pointercancel', fimCorte);
-svg.addEventListener('pointerleave', () => { if (cursorPinc && !arrCam) { cursorPinc = null; desenharSobre(); } });
+svg.addEventListener('pointerleave', () => { if ((cursorPinc && !arrCam) || (cursorRet && !arrRet)) { cursorPinc = null; cursorRet = null; desenharSobre(); } });
 
 /* =====================================================================
    ABAS
@@ -1114,13 +1213,15 @@ let abaAtual = 'ajustar';
 function mudarAba(a) {
   abaAtual = a;
   $$('.aba').forEach(b => b.classList.toggle('on', b.dataset.aba === a));
-  ['ajustar', 'cortar', 'camadas', 'estilos', 'claude'].forEach(k => $('#c' + k[0].toUpperCase() + k.slice(1)).hidden = k !== a);
+  ['ajustar', 'cortar', 'retocar', 'camadas', 'estilos', 'claude'].forEach(k => $('#c' + k[0].toUpperCase() + k.slice(1)).hidden = k !== a);
+  if (a !== 'retocar') { cursorRet = null; }
   if (a !== 'camadas') { ferrCam = null; cursorPinc = null; if (verMascara) verMascara = false; }
   const corte = a === 'cortar';
   if (corte !== modoCorte) { modoCorte = corte; if (ferramenta) ativarFerramenta(null); }
-  $('#sobre').classList.toggle('ativo', modoCorte || a === 'camadas');
+  $('#sobre').classList.toggle('ativo', modoCorte || a === 'camadas' || a === 'retocar');
   if (corte) pintarCorte();
   if (a === 'camadas') pintarCamadas();
+  if (a === 'retocar') pintarRetocar();
   else for (let i = sliders.length - 1; i >= 0; i--) if (sliders[i].corte) sliders.splice(i, 1);
   if (a === 'estilos') pintarEstilos();
   if (a === 'claude') setTimeout(() => $('#chatTx').focus(), 50);
@@ -1149,7 +1250,7 @@ function adjDeEstilo(p) { const a = adjZero(); Object.entries(p).forEach(([k, v]
 let estilosSujos = true;
 function miniatura(adj, cv) {
   const c = corteAtual(), [W0, H0] = dimsOri(), k = 220 / Math.max(c.w, c.h);
-  motorAux.desenhar({ adj, geo: est.geo, vista: c, W0, H0, locais: locaisParaMotor() }, c.w * k, c.h * k);
+  motorAux.desenhar({ adj, geo: est.geo, vista: c, W0, H0, locais: locaisParaMotor(), retoques: est.retoques }, c.w * k, c.h * k);
   cv.width = motorAux.cv.width; cv.height = motorAux.cv.height; cv.getContext('2d').drawImage(motorAux.cv, 0, 0);
 }
 function pintarEstilos() {
@@ -1260,7 +1361,7 @@ async function exportar(tw, th, mime, q, nome, dpi) {
     const lim = Math.min(m.max, 16384), kk = Math.min(1, lim / Math.max(rw, rh), Math.sqrt(180e6 / (rw * rh)));
     rw = Math.round(rw * kk); rh = Math.round(rh * kk);
     await new Promise(r => setTimeout(r, 30));
-    m.desenhar({ adj: est.adj, geo: est.geo, vista: c, W0, H0, locais: locaisParaMotor(Math.min(4096, Math.max(doc.W, doc.H))) }, rw, rh);
+    m.desenhar({ adj: est.adj, geo: est.geo, vista: c, W0, H0, locais: locaisParaMotor(Math.min(4096, Math.max(doc.W, doc.H))), retoques: est.retoques }, rw, rh);
     const jpeg = mime === 'image/jpeg';
     let base = cv;
     if (temSobreposicao()) {
@@ -1357,14 +1458,15 @@ Regras:
 - "mensagem": sua análise e explicação, em no máximo 120 palavras (pode usar quebras de linha e listas com "•"; para destacar, use **negrito**).
 - "ajustes": VALORES FINAIS (absolutos, não diferenças) só dos controles que devem mudar. Controles: exposicao (-5 a 5, em EV, passos de 0.05); contraste, realces, sombras, brancos, pretos, clareza, temperatura (+ quente/amarelado, − frio/azulado), matiz (+ magenta, − verde), vibracao, saturacao, vinheta (− escurece as bordas, + clareia) — todos de -100 a 100; nitidez de 0 a 100.
 - "misturador": por cor (vermelho, laranja, amarelo, verde, agua, azul, roxo, magenta) um objeto com h (matiz), s (saturação), l (luminância), de -100 a 100, valores finais.
-- "geometria" (opcional): "angulo" = ângulo final em graus (-45 a 45; positivo gira no sentido horário) para endireitar horizonte ou linhas; "corte" = {"x","y","w","h"} em frações (0 a 1) da imagem que você está vendo (x,y = canto superior esquerdo); "proporcao" = "1:1", "4:5", "9:16", "16:9", "3:2", "4:3" ou "livre".
+- "geometria" (opcional): "perspectivaVertical" e "perspectivaHorizontal" = valores finais de -100 a 100 para corrigir paredes, prédios e colunas que "tombam" (positivo na vertical alarga o topo; positivo na horizontal amplia o lado direito); "angulo" = ângulo final em graus (-45 a 45; positivo gira no sentido horário) para endireitar horizonte ou linhas; "corte" = {"x","y","w","h"} em frações (0 a 1) da imagem que você está vendo (x,y = canto superior esquerdo); "proporcao" = "1:1", "4:5", "9:16", "16:9", "3:2", "4:3" ou "livre".
 - Omita "ajustes", "misturador" e "geometria" quando for só pergunta ou conversa. Inclua apenas o que realmente muda.
 - Prefira ajustes sutis e naturais, a menos que ele peça algo forte. Em retratos, preserve tons de pele naturais (cuidado com laranjas e vermelhos). Fotos de igreja costumam ter luz amarelada de lâmpadas e sombras fortes no rosto.
 - "ajustesLocais" (opcional, até 4): ajustes só numa região, cada um {"nome":"Céu","mascara":{...},"ajustes":{...}}. Máscara linear: {"tipo":"linear","x1":0.5,"y1":0,"x2":0.5,"y2":0.45} — efeito total em (x1,y1) e some até (x2,y2). Máscara radial: {"tipo":"radial","cx":0.5,"cy":0.4,"r":0.2,"inverter":false} — r em fração da largura; "inverter":true faz o ajuste agir FORA do círculo (bom para escurecer ou desfocar o fundo em volta de uma pessoa). Coordenadas em frações da imagem que você vê (0,0 = canto superior esquerdo). Os "ajustes" de região são valores do próprio ajuste local (0 = nada) e aceitam os mesmos controles da lista, mais "desfoque" (0 a 100). Use para: escurecer/recuperar céu, iluminar rostos, vinheta personalizada, desfocar o fundo.
 - "textos" (opcional, só quando o Bispo pedir texto, título ou arte): lista de textos novos {"texto":"...","x":0.5,"y":0.15,"tamanho":80,"fonte":"Cinzel","cor":"#FFFFFF","negrito":true,"italico":false,"alinhamento":"center","largura":0.85,"sombra":true,"caixa":null}. x,y = centro do texto em frações; "tamanho" em pixels numa imagem de 1080 de largura; "largura" = fração da largura para quebrar linhas; "caixa" = cor hexadecimal de um fundo atrás do texto, ou null. Fontes disponíveis: Cinzel, Cormorant Garamond, Inter, Montserrat, Playfair Display, Lora, Merriweather, EB Garamond, Libre Baskerville, Oswald, Bebas Neue, Poppins, Raleway, Great Vibes, Dancing Script. Escolha lugar onde o texto fique legível (área calma da foto) e não cubra rostos.
 - "imagens" (opcional): ajustes nas fotos/logos que estão como CAMADA de imagem, cada um {"id":"<id da camada>","brilho":0,"contraste":0,"saturacao":0,"desfoque":0} com valores finais de -100 a 100 (desfoque de 0 a 100; saturacao -100 = preto e branco). Os ids vêm nos valores atuais. Esses são os únicos ajustes possíveis numa foto em camada.
 - As demais camadas que já existem vêm listadas nos valores atuais; você ainda não consegue alterá-las, só criar novas.
-- Se o pedido exigir algo que o app ainda não faz (remover objetos, retocar pele, seleção automática de pessoas ou do céu), diga com franqueza que essa função chega nas próximas fases e sugira o que dá para fazer agora (por exemplo, um gradiente ou um radial).`;
+- Retoques de manchas, espinhas, reflexos e olhos vermelhos o Bispo faz à mão na aba "Retocar" (pincel corretor, carimbo, olhos vermelhos): você pode apontar ONDE estão os defeitos e recomendar essa aba, mas não consegue aplicá-los.
+- Se o pedido exigir algo que o app ainda não faz (remover objetos grandes com IA, seleção automática de pessoas ou do céu), diga com franqueza que essa função chega nas próximas fases e sugira o que dá para fazer agora (por exemplo, um gradiente ou um radial).`;
 function pintarChips() { $('#chips').innerHTML = CHIPS.map(c => `<button>${esc(c)}</button>`).join(''); $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) enviarChat(b.textContent); }; }
 const NOMES_AJ = { exposicao: 'Exposição', contraste: 'Contraste', realces: 'Realces', sombras: 'Sombras', brancos: 'Brancos', pretos: 'Pretos', clareza: 'Clareza', temperatura: 'Temperatura', matiz: 'Matiz', vibracao: 'Vibração', saturacao: 'Saturação', nitidez: 'Nitidez', vinheta: 'Vinheta' };
 const NOMES_MIX = { h: 'matiz', s: 'saturação', l: 'luminância' };
@@ -1393,7 +1495,7 @@ $('#msgs').addEventListener('click', e => {
 });
 function fotoParaClaude() {
   const c = corteAtual(), [W0, H0] = dimsOri(), k = Math.min(1, 1092 / Math.max(c.w, c.h));
-  motorAux.desenhar({ adj: est.adj, geo: est.geo, vista: c, W0, H0, locais: locaisParaMotor() }, Math.max(1, c.w * k), Math.max(1, c.h * k));
+  motorAux.desenhar({ adj: est.adj, geo: est.geo, vista: c, W0, H0, locais: locaisParaMotor(), retoques: est.retoques }, Math.max(1, c.w * k), Math.max(1, c.h * k));
   const o = document.createElement('canvas'); o.width = motorAux.cv.width; o.height = motorAux.cv.height;
   const x = o.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); x.drawImage(motorAux.cv, 0, 0); desenharCamadasSobre(x, o.width, o.height);
   return o.toDataURL('image/jpeg', 0.85).split(',')[1];
@@ -1404,7 +1506,7 @@ function resumoValores() {
   const mx = {}; CORES.forEach(([k]) => { const m = a.mix[k]; if (m.h || m.s || m.l) mx[k] = m; });
   const cams = est.camadas.map(k => k.tipo === 'texto' ? `texto "${k.texto.slice(0, 60)}" em (${k.x.toFixed(2)}, ${k.y.toFixed(2)})` : k.tipo === 'ajuste' ? `ajuste local "${nomeCamada(k)}"` : k.tipo === 'imagem' ? `imagem id "${k.id}" "${nomeCamada(k)}" ocupando ${Math.round(k.w * 100)}% da largura, centro em (${k.x.toFixed(2)}, ${k.y.toFixed(2)}), brilho ${k.brilho}, contraste ${k.contraste}, saturacao ${k.saturacao}, desfoque ${k.desfoque}` : `${k.tipo} "${nomeCamada(k)}"`);
   const nota = doc.arte ? 'ATENÇÃO: esta é uma ARTE EM BRANCO. O fundo é só cor/degradê e fica ATRÁS das fotos; "ajustes", "misturador" e "ajustesLocais" agem apenas nesse fundo, então NÃO os use. As fotos são camadas de imagem: ajuste-as somente pelo campo "imagens" (brilho, contraste, saturação, desfoque). Você também pode propor "textos" se o pedido envolver texto. Seja honesto: diga que numa arte o tratamento da foto é mais simples e que, para um tratamento completo (luz, sombras, cor da pele, ajustes por região), o melhor é abrir a foto pelo botão "Abrir foto" e depois usá-la na arte.' : '';
-  return nota + ` Valores atuais — ajustes: ${JSON.stringify(aj)}; misturador (só os alterados): ${JSON.stringify(mx)}; geometria: ângulo ${g.angulo}°, proporção ${g.proporcao}, corte ${Math.round(c.w)}×${Math.round(c.h)} px (foto original ${doc.W}×${doc.H} px); camadas: ${cams.length ? cams.join('; ') : 'nenhuma'}.`;
+  return nota + ` Valores atuais — ajustes: ${JSON.stringify(aj)}; misturador (só os alterados): ${JSON.stringify(mx)}; geometria: ângulo ${g.angulo}°, perspectiva vertical ${num(g.persV, 0)} e horizontal ${num(g.persH, 0)}, retoques feitos: ${est.retoques.length}, proporção ${g.proporcao}, corte ${Math.round(c.w)}×${Math.round(c.h)} px (foto original ${doc.W}×${doc.H} px); camadas: ${cams.length ? cams.join('; ') : 'nenhuma'}.`;
 }
 async function enviarChat(texto) {
   texto = (texto || '').trim();
@@ -1479,6 +1581,10 @@ function montarProposta(r) {
     }
   }
   const g = r.geometria || {};
+  for (const [k, ch, nome] of [['perspectivaVertical', 'persV', 'Perspectiva vertical'], ['perspectivaHorizontal', 'persH', 'Perspectiva horizontal']]) {
+    if (typeof g[k] !== 'number' || !isFinite(g[k])) continue; const v = Math.round(clamp(g[k], -100, 100));
+    if (v !== num(est.geo[ch], 0)) { novo.geo[ch] = v; itens.push(`<b>${nome}</b>: ${fmt('', num(est.geo[ch], 0))} → ${fmt('', v)}`); }
+  }
   if (typeof g.angulo === 'number' && isFinite(g.angulo) && Math.abs(g.angulo - est.geo.angulo) > 0.05) { novo.geo.angulo = clamp(Math.round(g.angulo * 10) / 10, -45, 45); itens.push(`<b>Ângulo</b>: ${fmtAng(est.geo.angulo)} → ${fmtAng(novo.geo.angulo)}`); }
   if (g.corte && ['x', 'y', 'w', 'h'].every(k => typeof g.corte[k] === 'number')) {
     const x = clamp(g.corte.x, 0, 1), y = clamp(g.corte.y, 0, 1), w = clamp(g.corte.w, .05, 1 - x), h = clamp(g.corte.h, .05, 1 - y);
@@ -1533,6 +1639,8 @@ function aplicarProposta(i) {
     if (r) { const cr = corteAtual(); let w = cr.w, h = cr.h; if (w / h > r) w = h * r; else h = w / r; g.corte = { cx: cr.cx, cy: cr.cy, w, h }; }
   }
   if (typeof novo.geo.angulo === 'number') { g.angulo = novo.geo.angulo; }
+  if (typeof novo.geo.persV === 'number') g.persV = novo.geo.persV;
+  if (typeof novo.geo.persH === 'number') g.persH = novo.geo.persH;
   if (g.corte) g.corte = encaixar(g.corte);
   garantirCorte();
   if (novas.length) { est.camadas.push(...novas); selId = novas[novas.length - 1].id; }
@@ -1644,7 +1752,8 @@ function locaisParaMotor(ladoExport) {
 function paraFonte(v, fx, fy) {
   const [W0, H0] = dimsOri(), g = est.geo, q = [v.cx + (fx - .5) * v.w, v.cy + (fy - .5) * v.h];
   const a = rad(g.angulo), c = Math.cos(a), s = Math.sin(a), r = [q[0] * c + q[1] * s, -q[0] * s + q[1] * c];
-  const u = [r[0] / W0 + .5, r[1] / H0 + .5];
+  const [ph, pg] = persp(), s0 = r[0] / W0, s1 = r[1] / H0, w = Math.max(.05, 1 + ph * s0 + pg * s1);
+  const u = [s0 / w + .5, s1 / w + .5];
   if (g.flipH) u[0] = 1 - u[0]; if (g.flipV) u[1] = 1 - u[1];
   const k = g.rot90 % 4;
   return k === 1 ? [u[1], 1 - u[0]] : k === 2 ? [1 - u[0], 1 - u[1]] : k === 3 ? [1 - u[1], u[0]] : u;
@@ -1653,7 +1762,8 @@ function fonteParaTela(t) {
   const [W0, H0] = dimsOri(), g = est.geo, k = g.rot90 % 4;
   const u = k === 1 ? [1 - t[1], t[0]] : k === 2 ? [1 - t[0], 1 - t[1]] : k === 3 ? [t[1], 1 - t[0]] : [t[0], t[1]];
   if (g.flipH) u[0] = 1 - u[0]; if (g.flipV) u[1] = 1 - u[1];
-  const r = [(u[0] - .5) * W0, (u[1] - .5) * H0], a = rad(g.angulo), c = Math.cos(a), s = Math.sin(a);
+  const [ph, pg] = persp(), p0 = u[0] - .5, p1 = u[1] - .5, w = 1 / Math.max(.05, 1 - ph * p0 - pg * p1);
+  const r = [p0 * w * W0, p1 * w * H0], a = rad(g.angulo), c = Math.cos(a), s = Math.sin(a);
   const q = [r[0] * c - r[1] * s, r[0] * s + r[1] * c], v = lay.v;
   return [((q[0] - v.cx) / v.w + .5) * lay.w, ((q[1] - v.cy) / v.h + .5) * lay.h];
 }
@@ -2120,6 +2230,129 @@ function pintarProps() {
 }
 
 /* =====================================================================
+   RETOQUE (Fase 3): pincel corretor, carimbo e olhos vermelhos
+   Cada retoque guarda o destino (d), a origem (s) e o raio, em
+   coordenadas da foto original — não destrutivo, segue o corte e o giro.
+   ===================================================================== */
+const TIPOS_RET = [['corretor', '🩹 Corretor', 0], ['carimbo', '⎘ Carimbo', 1], ['olhos', '👁 Olhos vermelhos', 2]];
+const retP = Object.assign({ ferr: 'corretor', tam: 3, suav: 50, opac: 100, marcas: true }, lerLS('imago.retoque', {}));
+let selRet = null, arrRet = null, cursorRet = null;
+const salvarRetP = () => gravarLS('imago.retoque', retP);
+const retSel = () => est.retoques.find(r => r.id === selRet) || null;
+function normalizarRetoque(r) {
+  if (!r || !Array.isArray(r.d) || !Array.isArray(r.s)) return null;
+  return { id: r.id || novoId(), tipo: [0, 1, 2].includes(r.tipo) ? r.tipo : 0, d: [num(r.d[0], .5), num(r.d[1], .5)], s: [num(r.s[0], .5), num(r.s[1], .5)], r: clamp(num(r.r, .015), .001, .3), suav: clamp(num(r.suav, 50), 0, 100), opac: clamp(num(r.opac, 100), 0, 100) };
+}
+/* escolhe de onde copiar: uma área vizinha parecida com a pele/fundo ao redor e sem detalhes */
+function escolherOrigem(d, r) {
+  const { w, h, data } = doc.cpu, L = Math.max(w, h), R = Math.max(1.5, r * L), cx = d[0] * w, cy = d[1] * h;
+  const media = (x, y, ri, ro) => {
+    let n = 0, m0 = 0, m1 = 0, m2 = 0, q = 0; const N = 6, ext = ro || ri;
+    for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) {
+      const dx = i / N * ext, dy = j / N * ext, dd = Math.hypot(dx, dy);
+      if (ro ? (dd < ri || dd > ro) : dd > ri) continue;
+      const X = Math.round(x + dx), Y = Math.round(y + dy);
+      if (X < 0 || Y < 0 || X >= w || Y >= h) return null;
+      const k = (Y * w + X) * 4, l = .2126 * data[k] + .7152 * data[k + 1] + .0722 * data[k + 2];
+      m0 += data[k]; m1 += data[k + 1]; m2 += data[k + 2]; q += l * l; n++;
+    }
+    if (!n) return null; m0 /= n; m1 /= n; m2 /= n; const ml = .2126 * m0 + .7152 * m1 + .0722 * m2;
+    return { m: [m0, m1, m2], dp: Math.sqrt(Math.max(0, q / n - ml * ml)) };
+  };
+  const anel = media(cx, cy, R * 1.1, R * 1.8);
+  let melhor = null;
+  for (const dist of [2.3, 3.2]) for (let a = 0; a < 8; a++) {
+    const ang = a * Math.PI / 4, ox = Math.cos(ang) * R * dist, oy = Math.sin(ang) * R * dist, p = media(cx + ox, cy + oy, R);
+    if (!p) continue;
+    const dif = anel ? Math.hypot(p.m[0] - anel.m[0], p.m[1] - anel.m[1], p.m[2] - anel.m[2]) : 0, nota = dif + p.dp * .9 + dist * 2;
+    if (!melhor || nota < melhor.nota) melhor = { nota, s: [(cx + ox) / w, (cy + oy) / h] };
+  }
+  return melhor ? melhor.s : [clamp(d[0] + r * 2.5 * L / w, 0, 1), d[1]];
+}
+function criarRetoque(x, y) {
+  const d = pontoFonte(x, y); if (d[0] < 0 || d[0] > 1 || d[1] < 0 || d[1] > 1) return;
+  const tipo = TIPOS_RET.find(t => t[0] === retP.ferr)[2], r = retP.tam / 200;
+  const ret = { id: novoId(), tipo, d, s: tipo === 2 ? d.slice() : escolherOrigem(d, r), r, suav: retP.suav, opac: retP.opac };
+  est.retoques.push(ret); selRet = ret.id; registrar(); pintarRetocar(); pedirRender();
+}
+/* ---------- marcadores sobre a foto ---------- */
+function svgRetoques() {
+  if (!lay || !doc) return '';
+  let s = ''; const L = Math.max(doc.W, doc.H) * lay.k;
+  if (retP.marcas) for (const r of est.retoques) {
+    const d = fonteParaTela(r.d), R = r.r * L, sel = r.id === selRet, cor = sel ? '#C9A227' : '#fff', lw = sel ? 2.2 : 1.4;
+    if (r.tipo !== 2) {
+      const o = fonteParaTela(r.s), dx = d[0] - o[0], dy = d[1] - o[1], dd = Math.hypot(dx, dy) || 1;
+      if (sel || dd > R * 2) s += `<line x1="${o[0] + dx / dd * R}" y1="${o[1] + dy / dd * R}" x2="${d[0] - dx / dd * R}" y2="${d[1] - dy / dd * R}" stroke="${cor}" stroke-width="1.2" opacity=".8" pointer-events="none"/>`;
+      s += `<circle cx="${o[0]}" cy="${o[1]}" r="${R}" fill="rgba(0,0,0,.001)" stroke="${cor}" stroke-width="${lw}" stroke-dasharray="4 3" data-h="rs-${r.id}" style="cursor:move"><title>Origem (de onde copia) — arraste para trocar</title></circle>`;
+    }
+    s += `<circle cx="${d[0]}" cy="${d[1]}" r="${R}" fill="rgba(0,0,0,.001)" stroke="${cor}" stroke-width="${lw}" data-h="rd-${r.id}" style="cursor:move"><title>${TIPOS_RET[r.tipo][1].slice(2)} — arraste para mover</title></circle>`;
+    if (sel) s += `<circle cx="${d[0]}" cy="${d[1]}" r="2.5" fill="${cor}" pointer-events="none"/>`;
+  }
+  if (cursorRet && !arrRet) { const R = retP.tam / 200 * L; s += `<circle cx="${cursorRet[0]}" cy="${cursorRet[1]}" r="${R}" fill="none" stroke="#fff" stroke-width="1.5" pointer-events="none"/><circle cx="${cursorRet[0]}" cy="${cursorRet[1]}" r="${R}" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="3 3" opacity=".6" pointer-events="none"/>`; }
+  return s;
+}
+function retDown(e, x, y) {
+  const h = e.target && e.target.dataset ? e.target.dataset.h : null;
+  if (h && (h.startsWith('rd-') || h.startsWith('rs-'))) {
+    const id = h.slice(3), r = est.retoques.find(k => k.id === id); if (!r) return;
+    if (selRet !== id) { selRet = id; pintarRetocar(); }
+    arrRet = { tipo: h.slice(0, 2), r, x0: x, y0: y, d0: r.d.slice(), s0: r.s.slice(), p0: pontoFonte(x, y) };
+    svg.setPointerCapture(e.pointerId); desenharSobre(); return;
+  }
+  if (zoom > 1 && e.shiftKey) { arrRet = { tipo: 'pan', x: e.clientX, y: e.clientY, px: panX, py: panY }; svg.setPointerCapture(e.pointerId); return; }
+  criarRetoque(x, y);
+}
+function retMove(e, x, y) {
+  if (!arrRet) { cursorRet = [x, y]; desenharSobre(); return; }
+  const a = arrRet;
+  if (a.tipo === 'pan') { panX = a.px + e.clientX - a.x; panY = a.py + e.clientY - a.y; pedirRender(); return; }
+  const p = pontoFonte(x, y), du = p[0] - a.p0[0], dv = p[1] - a.p0[1];
+  if (a.tipo === 'rd') { a.r.d = [clamp(a.d0[0] + du, 0, 1), clamp(a.d0[1] + dv, 0, 1)]; if (a.r.tipo === 2) a.r.s = a.r.d.slice(); else a.r.s = [clamp(a.s0[0] + du, 0, 1), clamp(a.s0[1] + dv, 0, 1)]; }
+  else a.r.s = [clamp(a.s0[0] + du, 0, 1), clamp(a.s0[1] + dv, 0, 1)];
+  pedirRender();
+}
+function retUp() { const a = arrRet; arrRet = null; if (a && a.tipo !== 'pan') registrar(); desenharSobre(); }
+/* ---------- painel da aba Retocar ---------- */
+function pintarRetocar() {
+  const box = $('#cRetocar');
+  for (let i = sliders.length - 1; i >= 0; i--) if (sliders[i].ret) sliders.splice(i, 1);
+  if (!doc) { box.innerHTML = '<p class="nota">Abra uma foto para retocar manchas, espinhas, reflexos e olhos vermelhos.</p>'; return; }
+  if (selRet && !retSel()) selRet = null;
+  const sel = retSel(), dicas = {
+    corretor: 'Clique em cima da mancha ou espinha. O app copia a textura de uma área vizinha e ajusta a cor para combinar com a pele em volta. Se não ficar bom, arraste o círculo tracejado (a origem) para outro lugar.',
+    carimbo: 'Copia exatamente outra área, sem misturar a cor — bom para apagar fios, objetos pequenos e repetir texturas (parede, céu, grama). Clique no que quer cobrir e arraste o círculo tracejado até a área que vai por cima.',
+    olhos: 'Clique em cada olho vermelho, com o círculo do tamanho da pupila. Só o vermelho dentro do círculo é escurecido.' };
+  box.innerHTML = `
+    <div class="secao">Ferramenta</div>
+    <div class="grade" id="gRet">${TIPOS_RET.map(([k, n]) => `<button class="bt ${retP.ferr === k ? 'on' : ''}" data-f="${k}">${n}</button>`).join('')}</div>
+    <p class="nota" style="margin:10px 2px">${dicas[retP.ferr]}</p>
+    <div id="retSl"></div>
+    <div class="secao">Retoques nesta foto: ${est.retoques.length}</div>
+    <div class="linhaBts" style="padding:0">
+      <button class="bt mini ${retP.marcas ? 'on' : ''}" id="bRetMarcas" title="Mostrar ou esconder os círculos (tecla H)">◎ Marcadores</button>
+      <button class="bt mini" id="bRetDel" ${sel ? '' : 'disabled'} title="Excluir o retoque selecionado (Delete)">🗑 Excluir selecionado</button>
+      <button class="bt mini" id="bRetTodos" ${est.retoques.length ? '' : 'disabled'}>🧹 Limpar todos</button>
+    </div>
+    <div class="info nota" style="margin-top:12px">${sel ? `<b>Selecionado:</b> ${TIPOS_RET[sel.tipo][1]}. Os controles acima mudam este retoque.` : 'Os controles acima valem para os próximos cliques. Clique num círculo para editar um retoque já feito.'}<br>Dica: aproxime a foto (⌘ + rolagem ou o botão 1:1) para retocar com precisão; com zoom, <b>Shift + arrastar</b> move a foto.</div>`;
+  box.querySelector('#gRet').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; retP.ferr = b.dataset.f; salvarRetP(); selRet = null; pintarRetocar(); desenharSobre(); };
+  const alvo = () => retSel();
+  const sl = (nome, k, min, max, passo, padrao, f) => {
+    const s = criarSlider(box.querySelector('#retSl'), { nome, chave: 'r', min, max, passo, padrao, fmtF: f,
+      get: () => { const r = alvo(); return r ? (k === 'tam' ? r.r * 200 : r[k]) : retP[k]; },
+      set: v => { const r = alvo(); if (r) { if (k === 'tam') r.r = v / 200; else r[k] = v; } retP[k] = v; salvarRetP(); desenharSobre(); } });
+    s.ret = true; return s;
+  };
+  sl('Tamanho', 'tam', .3, 20, .1, 3, v => v.toFixed(1).replace('.', ',') + '%');
+  sl('Suavidade da borda', 'suav', 0, 100, 1, 50, v => Math.round(v) + '%');
+  sl('Opacidade', 'opac', 0, 100, 1, 100, v => Math.round(v) + '%');
+  box.querySelector('#bRetMarcas').onclick = () => { retP.marcas = !retP.marcas; salvarRetP(); pintarRetocar(); desenharSobre(); };
+  box.querySelector('#bRetDel').onclick = excluirRetoque;
+  box.querySelector('#bRetTodos').onclick = () => { if (!confirm(`Apagar os ${est.retoques.length} retoques desta foto? (⌘Z desfaz)`)) return; est.retoques = []; selRet = null; registrar(); pintarRetocar(); pedirRender(); };
+}
+function excluirRetoque() { const r = retSel(); if (!r) return; est.retoques = est.retoques.filter(k => k !== r); selRet = null; registrar(); pintarRetocar(); pedirRender(); }
+
+/* =====================================================================
    NOVA ARTE EM BRANCO
    ===================================================================== */
 const TAMANHOS_ARTE = [['1080x1350', 'Instagram Feed 4:5 — 1080 × 1350'], ['1080x1080', 'Instagram quadrado — 1080 × 1080'], ['1080x1920', 'Stories / Reels 9:16 — 1080 × 1920'], ['1920x1080', 'Telão / Full HD 16:9 — 1920 × 1080'], ['1280x720', 'Miniatura do YouTube — 1280 × 720'], ['2480x3508', 'A4 retrato (impressão 300 DPI)'], ['3508x2480', 'A4 paisagem (impressão 300 DPI)'], ['1748x1240', 'Cartão / convite 15 × 10 cm (300 DPI)'], ['px', 'Personalizado…']];
@@ -2174,6 +2407,49 @@ $('#bNovaArte').onclick = novaArte; $('#bNovaArte2').onclick = novaArte; $('#bFe
 /* =====================================================================
    AJUSTES DO APP, ATALHOS
    ===================================================================== */
+/* =====================================================================
+   AJUDA — como usar o Imago
+   ===================================================================== */
+const AJUDA = [
+  ['Por onde começar', `<p><b>📂 Abrir foto</b> — para <b>tratar uma foto</b>: luz, cor, corte, retoque, ajustes por região. A foto vira a base de tudo e todos os controles agem nela.</p>
+   <p><b>✚ Nova arte</b> — para <b>montar uma peça</b> (post, convite, telão) com fundo de cor, várias fotos, logo e textos. As fotos entram como camadas que você move e redimensiona livremente.</p>
+   <p><b>Dica:</b> os dois se combinam. Trate a foto primeiro com “Abrir foto”, exporte, e depois coloque o arquivo tratado numa arte.</p>
+   <p><b>💾 Salvar projeto</b> guarda um arquivo <b>.imago</b> no Mac com a foto original e todas as edições, para continuar depois. <b>⬇ Exportar</b> gera a imagem final (JPEG, PNG ou WebP) no tamanho que você escolher. <b>✕ Fechar</b> volta ao início e pergunta se quer salvar.</p>
+   <p>Nada é destrutivo: a foto original nunca é alterada. <b>⌘Z</b> desfaz qualquer passo e o botão <b>◐ Antes</b> (segure) mostra a foto sem as edições.</p>`],
+  ['Por que não consigo mover a foto?', `<p>Ao <b>abrir uma foto</b>, ela é o <b>fundo</b> — fica travada, como o “Plano de fundo” do Photoshop. Para mudar o enquadramento use a aba <b>Cortar</b>: arraste o retângulo pelo meio para escolher a parte da foto e pelos cantos para mudar o tamanho.</p>
+   <p>Se quer uma foto que se mova livremente sobre um fundo, use <b>✚ Nova arte</b> e coloque a foto com <b>🖼 Imagem / logo</b> na aba Camadas.</p>`],
+  ['As abas', `<p><b>Ajustar</b> — luz (exposição, contraste, realces, sombras…), cor (temperatura, conta-gotas de branco, vibração), misturador de cores, nitidez e vinheta. Duplo clique num controle volta ao padrão.</p>
+   <p><b>Cortar</b> — proporções prontas (Feed, Stories, YouTube, A4…), regra dos terços, endireitar (ou “Traçar horizonte”), <b>perspectiva</b> (paredes e prédios que tombam) e girar/espelhar.</p>
+   <p><b>Retocar</b> — tira manchas e espinhas, cobre fios e objetos pequenos, corrige olhos vermelhos.</p>
+   <p><b>Camadas</b> — textos, imagens/logos, formas e ajustes que agem só numa região da foto.</p>
+   <p><b>Estilos</b> — visuais prontos (e os seus) com prévia na própria foto.</p>
+   <p><b>✦ Claude</b> — converse sobre a foto e aplique as sugestões com um toque.</p>`],
+  ['Camadas: textos, imagens e ajustes por região', `<p>A camada <b>de cima da lista fica na frente</b>. Na foto, arraste para mover (guias vermelhas no centro e nos terços; segure <b>Alt</b> para soltar livre), use os quadradinhos para o tamanho e a bolinha de cima para girar.</p>
+   <p><b>Modelos rápidos</b> (Versículo, Título, Faixa, Legenda) já vêm formatados — é só trocar o texto.</p>
+   <p><b>Ajustes por região</b>: <b>Pincel</b> (você pinta onde quer o efeito), <b>Gradiente linear</b> (ex.: escurecer o céu, arrastando do alto até o horizonte) e <b>Gradiente radial</b> (ex.: iluminar um rosto; invertido + Desfoque deixa o fundo desfocado). A tecla <b>O</b> pinta de vermelho a área atingida.</p>
+   <p>Fotos em camada aceitam só ajustes simples (brilho, contraste, saturação e desfoque) e têm os botões <b>Preencher</b> e <b>Caber</b>.</p>`],
+  ['Retoque', `<p>Na aba <b>Retocar</b>, escolha a ferramenta e <b>clique em cima do defeito</b>, com o círculo um pouco maior que ele (teclas <b>[</b> e <b>]</b> mudam o tamanho).</p>
+   <p><b>🩹 Corretor</b> — para manchas e espinhas: copia a textura de perto e ajusta a cor para combinar com a pele em volta. <b>⎘ Carimbo</b> — copia exatamente outra área (fios, sujeiras na parede, objetos pequenos). <b>👁 Olhos vermelhos</b> — clique em cada pupila.</p>
+   <p>O círculo cheio é onde o retoque foi feito; o tracejado é de onde ele copia. Se ficou estranho, <b>arraste o tracejado</b> para outra área parecida. Para retocar com precisão, aproxime (⌘ + rolagem ou 1:1); com zoom, <b>Shift + arrastar</b> move a foto. <b>H</b> esconde os círculos.</p>`],
+  ['Conversando com o Claude', `<p>O Claude <b>vê a foto</b> do jeito que ela está agora e propõe valores concretos. Confira a lista e toque em <b>✓ Aplicar sugestão</b>; se não gostar, <b>↶ Desfazer sugestão</b>.</p>
+   <p><b>Pedidos que funcionam melhor</b> dizem <b>para onde vai</b> a foto e <b>o clima</b> que você quer: “Vai para o feed do Instagram; quero algo quente e acolhedor, com o rosto bem iluminado”, “Foto do batismo para o telão: corrija a luz amarela e escureça o fundo”.</p>
+   <p>Ele ajusta luz, cor, corte, ângulo e perspectiva, cria ajustes por região e textos, e ajusta fotos em camada. Ainda <b>não altera</b> camadas que já existem nem faz retoques — mas pode apontar onde estão as manchas para você retocar.</p>
+   <p>Numa <b>arte em branco</b>, o tratamento da foto pelo Claude é mais simples. Para um tratamento completo, abra a foto com “Abrir foto”.</p>`],
+  ['Atalhos de teclado', `<p><b>⌘O</b> abrir foto · <b>⇧⌘O</b> abrir projeto · <b>⌘N</b> nova arte · <b>⌘S</b> salvar · <b>⇧⌘S</b> salvar como · <b>⌘E</b> exportar · <b>⌘W</b> fechar</p>
+   <p><b>⌘Z</b> desfazer · <b>⇧⌘Z</b> refazer · segure <b>\\</b> para ver o antes</p>
+   <p>Abas: <b>A</b> ajustar · <b>C</b> cortar · <b>R</b> retocar · <b>L</b> camadas · <b>Esc</b> sai da ferramenta</p>
+   <p>Zoom: <b>0</b> encaixar · <b>1</b> tamanho real · pinça ou ⌘ + rolagem</p>
+   <p>Camadas: <b>⌘J</b> duplicar · <b>Delete</b> excluir · setas empurram (Shift = 10 px) · <b>O</b> ver a máscara</p>
+   <p>Retoque: <b>[ ]</b> tamanho · <b>Delete</b> excluir o selecionado · <b>H</b> esconder os círculos</p>`]
+];
+function abrirAjuda(secao) {
+  const f = dialogo(`<h3>Como usar o Imago</h3><div class="ajuda">${AJUDA.map(([t, h], i) => `<details ${i === (secao || 0) ? 'open' : ''}><summary>${t}</summary><div class="tx">${h}</div></details>`).join('')}</div>
+    <div class="acoes"><button class="bt pri" id="ajOk">Fechar</button></div>`);
+  f.querySelector('.dlg').classList.add('largo'); f.querySelector('#ajOk').onclick = () => f.remove();
+}
+$('#bAjuda').onclick = () => abrirAjuda(0); $('#bAjuda2').onclick = () => abrirAjuda(0);
+document.addEventListener('keydown', e => { if (e.key === 'F1') { e.preventDefault(); abrirAjuda(0); } });
+
 $('#bConfig').onclick = () => {
   const f = dialogo(`<h3>Imago</h3>
     <p style="color:var(--tx2);margin-top:-6px">Editor de imagens com sugestões do Claude · <b style="color:var(--tx)">v${APP_VERSION}</b></p>
@@ -2204,6 +2480,12 @@ document.addEventListener('keydown', e => {
   if (cmd && k === 'y') { e.preventDefault(); refazer(); return; }
   if (cmd && k === 'j' && camSel()) { e.preventDefault(); acaoCamada('dup'); return; }
   if (cmd) return;
+  if (abaAtual === 'retocar' && doc) {
+    if (retSel() && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); excluirRetoque(); return; }
+    if (e.key === 'Escape' && selRet) { selRet = null; pintarRetocar(); desenharSobre(); return; }
+    if (k === 'h') { retP.marcas = !retP.marcas; salvarRetP(); pintarRetocar(); desenharSobre(); return; }
+    if (e.key === '[' || e.key === ']') { retP.tam = clamp(retP.tam * (e.key === ']' ? 1.15 : 1 / 1.15), .3, 20); salvarRetP(); const r = retSel(); if (r) { r.r = retP.tam / 200; registrarDepois(); pedirRender(); } pintarRetocar(); desenharSobre(); return; }
+  }
   if (abaAtual === 'camadas' && doc) {
     const c = camSel();
     if (c && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); acaoCamada('del'); return; }
@@ -2218,7 +2500,7 @@ document.addEventListener('keydown', e => {
   if (e.key === '\\') { e.preventDefault(); antes(true); return; }
   if (e.key === 'Escape') { if (ferramenta) ativarFerramenta(null); else if (modoCorte) mudarAba('ajustar'); return; }
   if (!doc) return;
-  if (k === 'c') mudarAba('cortar'); else if (k === 'a') mudarAba('ajustar'); else if (k === 'l') mudarAba('camadas');
+  if (k === 'c') mudarAba('cortar'); else if (k === 'a') mudarAba('ajustar'); else if (k === 'l') mudarAba('camadas'); else if (k === 'r') mudarAba('retocar');
   else if (e.key === 'Enter' && modoCorte) mudarAba('ajustar');
   else if (e.key === '0') definirZoom(1); else if (e.key === '1') $('#b100').click();
 });
