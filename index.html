@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;700&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
-<script src="porteiro.js" data-app="Imago" data-versao="1.1.1" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
+<script src="porteiro.js" data-app="Imago" data-versao="1.1.2" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
 <style>
 :root{--bg:#141518;--painel:#1C1D21;--painel2:#232429;--painel3:#2B2C32;--linha:#34353C;--tx:#ECE9E2;--tx2:#A7A49D;--tx3:#6F6D69;--ouro:#C9A227;--ouro2:#E2C25A;--navy:#16233F;--palco:#0F1012;--perigo:#D9694F;--ok:#62AE7E;--sombra:0 12px 34px rgba(0,0,0,.5);--xadrez1:#1a1b1e;--xadrez2:#222327}
 [data-tema=claro]{--bg:#E7E5E0;--painel:#F8F7F4;--painel2:#F0EEEA;--painel3:#E6E3DD;--linha:#D8D4CB;--tx:#1D2230;--tx2:#5C5A55;--tx3:#8F8B83;--ouro:#A38110;--ouro2:#C9A227;--palco:#CFCDC8;--sombra:0 12px 30px rgba(0,0,0,.16);--xadrez1:#d9d7d2;--xadrez2:#cfccc6}
@@ -243,9 +243,10 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
    Fase 1: corte, rotação, luz, cor, misturador, nitidez, vinheta,
    estilos, exportação, projeto salvo no Mac e chat com o Claude.
    ===================================================================== */
-const APP_VERSION = '1.1.1';            // manter igual ao data-versao do porteiro.js
+const APP_VERSION = '1.1.2';            // manter igual ao data-versao do porteiro.js
 const WORKER = 'https://imago-ia.eneaspr.workers.dev';   // Worker do Claude (o porteiro entrega o login a ele)
 const VERSOES = [
+  ['1.1.2', 'Claude: respostas mais curtas e sempre lidas corretamente (sem o código aparecendo), e agora ele ajusta também as fotos e logos em camada (brilho, contraste, saturação, desfoque) — inclusive na arte em branco.'],
   ['1.1.1', 'Botão Fechar (pergunta se quer salvar antes), aviso antes de substituir um trabalho não salvo, Nova arte em branco (Feed, Stories, YouTube, telão, A4…) com fundo de cor ou degradê, e ajustes de brilho, contraste, saturação e desfoque nas imagens das camadas, com botões Preencher e Caber.'],
   ['1.1.0', 'Etapa 2 — Camadas: textos (15 fontes, sombra, contorno, fundo), imagens e logos, retângulos e elipses com degradê, modos de mistura, ajustes locais com máscara de pincel, gradiente linear e radial (com desfoque local), modelos rápidos (Versículo, Título, Faixa, Legenda) e o Claude propondo ajustes por região e textos.'],
   ['1.0.1', 'Chat com o Claude: diagnóstico mais claro quando a conexão com o servidor falha.'],
@@ -1349,11 +1350,11 @@ const SISTEMA = `Você é o assistente de edição de fotos do Imago, um app do 
 
 Você enxerga a foto JÁ com os ajustes atuais aplicados (os valores atuais vêm na mensagem).
 
-Responda SEMPRE com um único objeto JSON válido, sem nenhum texto fora dele, neste formato:
+Responda SEMPRE com um único objeto JSON válido e NADA MAIS: comece a resposta com { e termine com }. Não escreva explicação fora do JSON, não use blocos de código e não repita a mensagem. Formato:
 {"mensagem":"texto para o Bispo","ajustes":{},"misturador":{},"geometria":{}}
 
 Regras:
-- "mensagem": sua análise e explicação (pode usar quebras de linha e listas com "•"). Seja objetivo: no máximo uns 8 itens curtos.
+- "mensagem": sua análise e explicação, em no máximo 120 palavras (pode usar quebras de linha e listas com "•"; para destacar, use **negrito**).
 - "ajustes": VALORES FINAIS (absolutos, não diferenças) só dos controles que devem mudar. Controles: exposicao (-5 a 5, em EV, passos de 0.05); contraste, realces, sombras, brancos, pretos, clareza, temperatura (+ quente/amarelado, − frio/azulado), matiz (+ magenta, − verde), vibracao, saturacao, vinheta (− escurece as bordas, + clareia) — todos de -100 a 100; nitidez de 0 a 100.
 - "misturador": por cor (vermelho, laranja, amarelo, verde, agua, azul, roxo, magenta) um objeto com h (matiz), s (saturação), l (luminância), de -100 a 100, valores finais.
 - "geometria" (opcional): "angulo" = ângulo final em graus (-45 a 45; positivo gira no sentido horário) para endireitar horizonte ou linhas; "corte" = {"x","y","w","h"} em frações (0 a 1) da imagem que você está vendo (x,y = canto superior esquerdo); "proporcao" = "1:1", "4:5", "9:16", "16:9", "3:2", "4:3" ou "livre".
@@ -1361,7 +1362,8 @@ Regras:
 - Prefira ajustes sutis e naturais, a menos que ele peça algo forte. Em retratos, preserve tons de pele naturais (cuidado com laranjas e vermelhos). Fotos de igreja costumam ter luz amarelada de lâmpadas e sombras fortes no rosto.
 - "ajustesLocais" (opcional, até 4): ajustes só numa região, cada um {"nome":"Céu","mascara":{...},"ajustes":{...}}. Máscara linear: {"tipo":"linear","x1":0.5,"y1":0,"x2":0.5,"y2":0.45} — efeito total em (x1,y1) e some até (x2,y2). Máscara radial: {"tipo":"radial","cx":0.5,"cy":0.4,"r":0.2,"inverter":false} — r em fração da largura; "inverter":true faz o ajuste agir FORA do círculo (bom para escurecer ou desfocar o fundo em volta de uma pessoa). Coordenadas em frações da imagem que você vê (0,0 = canto superior esquerdo). Os "ajustes" de região são valores do próprio ajuste local (0 = nada) e aceitam os mesmos controles da lista, mais "desfoque" (0 a 100). Use para: escurecer/recuperar céu, iluminar rostos, vinheta personalizada, desfocar o fundo.
 - "textos" (opcional, só quando o Bispo pedir texto, título ou arte): lista de textos novos {"texto":"...","x":0.5,"y":0.15,"tamanho":80,"fonte":"Cinzel","cor":"#FFFFFF","negrito":true,"italico":false,"alinhamento":"center","largura":0.85,"sombra":true,"caixa":null}. x,y = centro do texto em frações; "tamanho" em pixels numa imagem de 1080 de largura; "largura" = fração da largura para quebrar linhas; "caixa" = cor hexadecimal de um fundo atrás do texto, ou null. Fontes disponíveis: Cinzel, Cormorant Garamond, Inter, Montserrat, Playfair Display, Lora, Merriweather, EB Garamond, Libre Baskerville, Oswald, Bebas Neue, Poppins, Raleway, Great Vibes, Dancing Script. Escolha lugar onde o texto fique legível (área calma da foto) e não cubra rostos.
-- As camadas que já existem vêm listadas nos valores atuais; você ainda não consegue alterá-las, só criar novas.
+- "imagens" (opcional): ajustes nas fotos/logos que estão como CAMADA de imagem, cada um {"id":"<id da camada>","brilho":0,"contraste":0,"saturacao":0,"desfoque":0} com valores finais de -100 a 100 (desfoque de 0 a 100; saturacao -100 = preto e branco). Os ids vêm nos valores atuais. Esses são os únicos ajustes possíveis numa foto em camada.
+- As demais camadas que já existem vêm listadas nos valores atuais; você ainda não consegue alterá-las, só criar novas.
 - Se o pedido exigir algo que o app ainda não faz (remover objetos, retocar pele, seleção automática de pessoas ou do céu), diga com franqueza que essa função chega nas próximas fases e sugira o que dá para fazer agora (por exemplo, um gradiente ou um radial).`;
 function pintarChips() { $('#chips').innerHTML = CHIPS.map(c => `<button>${esc(c)}</button>`).join(''); $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) enviarChat(b.textContent); }; }
 const NOMES_AJ = { exposicao: 'Exposição', contraste: 'Contraste', realces: 'Realces', sombras: 'Sombras', brancos: 'Brancos', pretos: 'Pretos', clareza: 'Clareza', temperatura: 'Temperatura', matiz: 'Matiz', vibracao: 'Vibração', saturacao: 'Saturação', nitidez: 'Nitidez', vinheta: 'Vinheta' };
@@ -1376,7 +1378,7 @@ function pintarChat() {
   box.innerHTML = chat.map((m, i) => {
     if (m.papel === 'eu') return `<div class="msg eu">${esc(m.texto)}</div>`;
     if (m.papel === 'pensando') return `<div class="msg ele"><div class="quem">CLAUDE</div><span class="digitando">Olhando a foto</span></div>`;
-    let h = `<div class="msg ele${m.erro ? ' erro' : ''}"><div class="quem">CLAUDE</div>${esc(m.texto)}`;
+    let h = `<div class="msg ele${m.erro ? ' erro' : ''}"><div class="quem">CLAUDE</div>${esc(m.texto).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}`;
     if (m.proposta && m.proposta.itens.length) {
       h += `<div class="proposta"><ul>${m.proposta.itens.map(t => `<li>${t}</li>`).join('')}</ul><div class="bts">` +
         (m.aplicada ? `<button class="bt mini" data-desf="${i}">↶ Desfazer sugestão</button><span class="nota" style="margin:4px 0">✓ Aplicada</span>` : `<button class="bt mini pri" data-apl="${i}">✓ Aplicar sugestão</button>`) + `</div></div>`;
@@ -1400,8 +1402,8 @@ function resumoValores() {
   const a = est.adj, g = est.geo, c = corteAtual();
   const aj = {}; CHAVES_AJ.forEach(k => aj[k] = a[k]);
   const mx = {}; CORES.forEach(([k]) => { const m = a.mix[k]; if (m.h || m.s || m.l) mx[k] = m; });
-  const cams = est.camadas.map(k => k.tipo === 'texto' ? `texto "${k.texto.slice(0, 60)}" em (${k.x.toFixed(2)}, ${k.y.toFixed(2)})` : k.tipo === 'ajuste' ? `ajuste local "${nomeCamada(k)}"` : `${k.tipo} "${nomeCamada(k)}"`);
-  const nota = doc.arte ? ' ATENÇÃO: esta é uma ARTE EM BRANCO: o fundo é só cor/degradê; os controles de "ajustes" agem apenas nesse fundo, e as fotos são camadas de imagem (você ainda não consegue ajustá-las). Concentre-se em composição, textos e ajustes locais.' : '';
+  const cams = est.camadas.map(k => k.tipo === 'texto' ? `texto "${k.texto.slice(0, 60)}" em (${k.x.toFixed(2)}, ${k.y.toFixed(2)})` : k.tipo === 'ajuste' ? `ajuste local "${nomeCamada(k)}"` : k.tipo === 'imagem' ? `imagem id "${k.id}" "${nomeCamada(k)}" ocupando ${Math.round(k.w * 100)}% da largura, centro em (${k.x.toFixed(2)}, ${k.y.toFixed(2)}), brilho ${k.brilho}, contraste ${k.contraste}, saturacao ${k.saturacao}, desfoque ${k.desfoque}` : `${k.tipo} "${nomeCamada(k)}"`);
+  const nota = doc.arte ? 'ATENÇÃO: esta é uma ARTE EM BRANCO. O fundo é só cor/degradê e fica ATRÁS das fotos; "ajustes", "misturador" e "ajustesLocais" agem apenas nesse fundo, então NÃO os use. As fotos são camadas de imagem: ajuste-as somente pelo campo "imagens" (brilho, contraste, saturação, desfoque). Você também pode propor "textos" se o pedido envolver texto. Seja honesto: diga que numa arte o tratamento da foto é mais simples e que, para um tratamento completo (luz, sombras, cor da pele, ajustes por região), o melhor é abrir a foto pelo botão "Abrir foto" e depois usá-la na arte.' : '';
   return nota + ` Valores atuais — ajustes: ${JSON.stringify(aj)}; misturador (só os alterados): ${JSON.stringify(mx)}; geometria: ângulo ${g.angulo}°, proporção ${g.proporcao}, corte ${Math.round(c.w)}×${Math.round(c.h)} px (foto original ${doc.W}×${doc.H} px); camadas: ${cams.length ? cams.join('; ') : 'nenhuma'}.`;
 }
 async function enviarChat(texto) {
@@ -1417,7 +1419,7 @@ async function enviarChat(texto) {
     const msgs = [...hist, { role: 'user', content: [
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: fotoParaClaude() } },
       { type: 'text', text: resumoValores() + '\n\nPedido do Bispo: ' + texto }] }];
-    const r = await fetch(WORKER + '/sugerir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ system: SISTEMA, messages: msgs, max_tokens: 1800 }) });
+    const r = await fetch(WORKER + '/sugerir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ system: SISTEMA, messages: msgs, max_tokens: 3500 }) });
     const tx = await r.text(); let j; try { j = JSON.parse(tx); } catch { throw new Error('Resposta inesperada do servidor (' + r.status + ').'); }
     if (!r.ok) throw new Error(j.erro || j.error || ('O servidor respondeu ' + r.status));
     const resp = interpretar(j.texto || '');
@@ -1435,13 +1437,33 @@ async function enviarChat(texto) {
   } finally { pensando = false; pintarChat(); }
 }
 function interpretar(t) {
-  let s = t.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
-  const i = s.indexOf('{'), f = s.lastIndexOf('}');
-  if (i >= 0 && f > i) { try { const o = JSON.parse(s.slice(i, f + 1)); if (o && typeof o === 'object') return { mensagem: String(o.mensagem || ''), ajustes: o.ajustes || {}, misturador: o.misturador || {}, geometria: o.geometria || {}, ajustesLocais: Array.isArray(o.ajustesLocais) ? o.ajustesLocais : [], textos: Array.isArray(o.textos) ? o.textos : [] }; } catch {} }
-  return { mensagem: t, ajustes: {}, misturador: {}, geometria: {}, ajustesLocais: [], textos: [] };
+  const vazio = m => ({ mensagem: m, ajustes: {}, misturador: {}, geometria: {}, ajustesLocais: [], textos: [], imagens: [] });
+  const montar = o => ({ mensagem: String(o.mensagem || ''), ajustes: o.ajustes || {}, misturador: o.misturador || {}, geometria: o.geometria || {}, ajustesLocais: Array.isArray(o.ajustesLocais) ? o.ajustesLocais : [], textos: Array.isArray(o.textos) ? o.textos : [], imagens: Array.isArray(o.imagens) ? o.imagens : [] });
+  const tentar = s => { try { const o = JSON.parse(s); return o && typeof o === 'object' && !Array.isArray(o) ? montar(o) : null; } catch { return null; } };
+  const s = String(t || '').trim();
+  const bloco = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  let r = (bloco && tentar(bloco[1].trim())) || tentar(s);
+  if (!r) { const i = s.indexOf('{"'), f = s.lastIndexOf('}'); if (i >= 0 && f > i) r = tentar(s.slice(i, f + 1)); }
+  if (r) return r;
+  /* resposta cortada ou malformada: aproveita só a mensagem, sem mostrar código */
+  const m = s.match(/"mensagem"\s*:\s*"((?:[^"\\]|\\.)*)/);
+  if (m) { let txt; try { txt = JSON.parse('"' + m[1] + '"'); } catch { txt = m[1].replace(/\\n/g, '\n'); } return vazio(txt + '\n\n(A resposta veio incompleta, por isso não há ajustes para aplicar. Peça de novo, se quiser.)'); }
+  const antes = s.split(/```|\{"/)[0].trim();
+  return vazio(antes || s);
 }
 function montarProposta(r) {
-  const itens = [], novo = { adj: {}, mix: {}, geo: {}, locais: [], textos: [] }, a = est.adj;
+  const itens = [], novo = { adj: {}, mix: {}, geo: {}, locais: [], textos: [], imagens: [] }, a = est.adj;
+  if (doc && doc.arte) { r.ajustes = {}; r.misturador = {}; r.ajustesLocais = []; }
+  for (const x of (r.imagens || [])) {
+    const c = x && est.camadas.find(k => k.id === x.id && k.tipo === 'imagem'); if (!c) continue;
+    const vals = {}, mud = [];
+    for (const [k, nome] of [['brilho', 'Brilho'], ['contraste', 'Contraste'], ['saturacao', 'Saturação'], ['desfoque', 'Desfoque']]) {
+      if (typeof x[k] !== 'number' || !isFinite(x[k])) continue;
+      const v = Math.round(clamp(x[k], k === 'desfoque' ? 0 : -100, 100)); if (v === c[k]) continue;
+      vals[k] = v; mud.push(`${nome} ${fmt('', c[k])} → ${fmt('', v)}`);
+    }
+    if (mud.length) { novo.imagens.push({ id: c.id, vals }); itens.push(`<b>Imagem “${esc(nomeCamada(c))}”</b>: ${mud.join(', ')}`); }
+  }
   for (const [k, v0] of Object.entries(r.ajustes || {})) {
     if (!CHAVES_AJ.includes(k) || typeof v0 !== 'number' || !isFinite(v0)) continue;
     const v = k === 'exposicao' ? Math.round(clamp(v0, -5, 5) * 20) / 20 : Math.round(clamp(v0, k === 'nitidez' ? 0 : -100, 100));
@@ -1498,6 +1520,7 @@ function aplicarProposta(i) {
     novas.push(c);
   }
   Object.assign(est.adj, novo.adj);
+  for (const x of novo.imagens || []) { const c = est.camadas.find(k => k.id === x.id); if (c) Object.assign(c, x.vals); }
   for (const [c, v] of Object.entries(novo.mix)) Object.assign(est.adj.mix[c], v);
   const g = est.geo;
   if (novo.geo.corte) {
