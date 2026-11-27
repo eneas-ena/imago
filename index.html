@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="porteiro.js" data-app="Imago" data-versao="1.0.0" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
+<script src="porteiro.js" data-app="Imago" data-versao="1.0.1" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
 <style>
 :root{--bg:#141518;--painel:#1C1D21;--painel2:#232429;--painel3:#2B2C32;--linha:#34353C;--tx:#ECE9E2;--tx2:#A7A49D;--tx3:#6F6D69;--ouro:#C9A227;--ouro2:#E2C25A;--navy:#16233F;--palco:#0F1012;--perigo:#D9694F;--ok:#62AE7E;--sombra:0 12px 34px rgba(0,0,0,.5);--xadrez1:#1a1b1e;--xadrez2:#222327}
 [data-tema=claro]{--bg:#E7E5E0;--painel:#F8F7F4;--painel2:#F0EEEA;--painel3:#E6E3DD;--linha:#D8D4CB;--tx:#1D2230;--tx2:#5C5A55;--tx3:#8F8B83;--ouro:#A38110;--ouro2:#C9A227;--palco:#CFCDC8;--sombra:0 12px 30px rgba(0,0,0,.16);--xadrez1:#d9d7d2;--xadrez2:#cfccc6}
@@ -214,9 +214,10 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;bac
    Fase 1: corte, rotação, luz, cor, misturador, nitidez, vinheta,
    estilos, exportação, projeto salvo no Mac e chat com o Claude.
    ===================================================================== */
-const APP_VERSION = '1.0.0';            // manter igual ao data-versao do porteiro.js
+const APP_VERSION = '1.0.1';            // manter igual ao data-versao do porteiro.js
 const WORKER = 'https://imago-ia.eneaspr.workers.dev';   // Worker do Claude (o porteiro entrega o login a ele)
 const VERSOES = [
+  ['1.0.1', 'Chat com o Claude: diagnóstico mais claro quando a conexão com o servidor falha.'],
   ['1.0.0', 'Primeira versão: corte com proporções prontas e regra dos terços, rotação e endireitar horizonte, luz (exposição, contraste, realces, sombras, brancos, pretos, clareza), cor (temperatura, matiz, vibração, saturação, conta-gotas), misturador de cores, nitidez, vinheta, estilos prontos e seus, exportação JPEG/PNG/WebP com redimensionamento, projeto salvo no Mac e chat com o Claude com o botão "Aplicar sugestão".']
 ];
 
@@ -1281,7 +1282,13 @@ async function enviarChat(texto) {
     chat.pop(); chat.push({ papel: 'ele', texto: resp.mensagem, proposta: montarProposta(resp), bruto: j.texto });
   } catch (e) {
     chat.pop();
-    const msg = /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'Não consegui falar com o servidor do Claude (imago-ia). Confira a internet e se o Worker "imago-ia" foi criado no Cloudflare.' : e.message;
+    let msg = e.message;
+    if (/Failed to fetch|NetworkError|Load failed/i.test(e.message)) {
+      let noAr = false; try { const t = await fetch(WORKER + '/', { cache: 'no-store' }); noAr = t.ok; } catch {}
+      msg = noAr
+        ? `O servidor do Claude está no ar, mas recusou a conexão vinda deste endereço (${location.protocol === 'file:' ? 'arquivo aberto direto do Mac' : location.origin}). Publique o worker.js atualizado no Cloudflare e abra o app pelo endereço do GitHub.`
+        : 'Não consegui falar com o servidor do Claude (imago-ia). Confira a internet e se o Worker "imago-ia" está publicado no Cloudflare.';
+    }
     chat.push({ papel: 'ele', texto: msg, erro: true });
   } finally { pensando = false; pintarChat(); }
 }
