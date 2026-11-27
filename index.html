@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;700&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
-<script src="porteiro.js" data-app="Imago" data-versao="1.2.0" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
+<script src="porteiro.js" data-app="Imago" data-versao="1.2.1" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
 <style>
 :root{--bg:#141518;--painel:#1C1D21;--painel2:#232429;--painel3:#2B2C32;--linha:#34353C;--tx:#ECE9E2;--tx2:#A7A49D;--tx3:#6F6D69;--ouro:#C9A227;--ouro2:#E2C25A;--navy:#16233F;--palco:#0F1012;--perigo:#D9694F;--ok:#62AE7E;--sombra:0 12px 34px rgba(0,0,0,.5);--xadrez1:#1a1b1e;--xadrez2:#222327}
 [data-tema=claro]{--bg:#E7E5E0;--painel:#F8F7F4;--painel2:#F0EEEA;--painel3:#E6E3DD;--linha:#D8D4CB;--tx:#1D2230;--tx2:#5C5A55;--tx3:#8F8B83;--ouro:#A38110;--ouro2:#C9A227;--palco:#CFCDC8;--sombra:0 12px 30px rgba(0,0,0,.16);--xadrez1:#d9d7d2;--xadrez2:#cfccc6}
@@ -32,7 +32,7 @@ header{display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--p
 .bt.mini{padding:3px 8px;font-size:12px;border-radius:7px}
 .ver{font-size:11px;color:var(--tx3);padding:0 4px;font-variant-numeric:tabular-nums}
 #zoomTx{font-size:12px;color:var(--tx2);min-width:62px;font-variant-numeric:tabular-nums}
-main{display:grid;grid-template-columns:1fr 344px;min-height:0}
+main{display:grid;grid-template-columns:1fr var(--painelW,344px);min-height:0}
 #palco{position:relative;background:var(--palco);overflow:hidden}
 #quadro{position:absolute;display:none;background-color:var(--xadrez1);background-image:linear-gradient(45deg,var(--xadrez2) 25%,transparent 25%,transparent 75%,var(--xadrez2) 75%),linear-gradient(45deg,var(--xadrez2) 25%,transparent 25%,transparent 75%,var(--xadrez2) 75%);background-size:16px 16px;background-position:0 0,8px 8px;box-shadow:0 4px 24px rgba(0,0,0,.35)}
 #quadro.semfundo{background:none;box-shadow:none}
@@ -55,7 +55,21 @@ main{display:grid;grid-template-columns:1fr 344px;min-height:0}
 #dicaFerr{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid var(--ouro);border-radius:12px;padding:8px 14px;font-size:12.5px;display:none;z-index:5;box-shadow:var(--sombra);white-space:nowrap}
 #dicaFerr button{margin-left:10px}
 #antesTag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;display:none;z-index:4;letter-spacing:.5px}
-aside{background:var(--painel);border-left:1px solid var(--linha);display:flex;flex-direction:column;min-height:0}
+aside{background:var(--painel);border-left:1px solid var(--linha);display:flex;flex-direction:column;min-height:0;position:relative}
+#divisor{position:absolute;left:-4px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:20}
+#divisor::after{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+#divisor:hover::after,#divisor.arrastando::after{background:var(--ouro)}
+body.redimensionando{cursor:col-resize}
+body.redimensionando *{cursor:col-resize!important}
+#zoomBar{position:absolute;right:12px;bottom:32px;display:none;align-items:center;gap:2px;background:color-mix(in srgb,var(--painel) 92%,transparent);border:1px solid var(--linha);border-radius:11px;padding:3px;box-shadow:var(--sombra);z-index:6}
+#zoomBar button{background:none;border:none;color:var(--tx);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:14px;line-height:1}
+#zoomBar button:hover:not(:disabled){background:var(--painel3)}
+#zoomBar button:disabled{opacity:.35;cursor:default}
+#zoomBar #zPct{font-size:12px;min-width:74px;font-variant-numeric:tabular-nums;color:var(--tx2)}
+#zoomMenu{position:absolute;right:12px;bottom:72px;background:var(--painel);border:1px solid var(--linha);border-radius:11px;padding:4px;box-shadow:var(--sombra);z-index:7;display:none;min-width:210px}
+#zoomMenu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--tx);padding:7px 12px;border-radius:7px;cursor:pointer;font-size:12.5px}
+#zoomMenu button:hover{background:var(--painel3)}
+#zoomMenu kbd{float:right;margin-left:12px;color:var(--tx3);font:11px ui-monospace,Menlo,monospace}
 .abas{display:flex;border-bottom:1px solid var(--linha);flex:none}
 .aba{flex:1;padding:11px 1px 10px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--tx2);font-weight:600;font-size:11.5px;white-space:nowrap}
 .aba:hover{color:var(--tx)}
@@ -178,7 +192,7 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
 #toast.on{opacity:1;transform:translateX(-50%)}
 #carregando{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:1500;color:#fff;font-size:15px}
 #carregando div{background:var(--navy);border:1px solid var(--ouro);border-radius:14px;padding:16px 22px}
-@media (max-width:980px){main{grid-template-columns:1fr 300px}.esconde-estreito{display:none!important}}
+@media (max-width:980px){.esconde-estreito{display:none!important}}
 </style>
 </head>
 <body>
@@ -218,9 +232,12 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
     <div id="quadro"><canvas id="tela"></canvas><canvas id="tela2"></canvas><svg id="sobre"></svg></div>
     <div id="antesTag">ANTES</div>
     <div id="dicaFerr"></div>
+    <div id="zoomBar"><button id="zMenos" title="Afastar (⌘−)">−</button><button id="zPct" title="Escolher o zoom">Encaixado</button><button id="zMais" title="Aproximar (⌘+)">+</button><button id="zFit" title="Encaixar na tela (⌘0)">⤢</button></div>
+    <div id="zoomMenu"><button data-z="fit">Encaixar na tela <kbd>⌘0</kbd></button><button data-z="50">50%</button><button data-z="100">100% (tamanho real) <kbd>1</kbd></button><button data-z="200">200%</button><button data-z="400">400%</button></div>
     <div id="rodape"><span id="rodInfo"></span><span class="flex"></span><span id="rodDica"></span></div>
   </section>
   <aside>
+    <div id="divisor" title="Arraste para mudar a largura do painel · duplo clique volta ao normal"></div>
     <div class="abas">
       <button class="aba on" data-aba="ajustar">Ajustar</button>
       <button class="aba" data-aba="cortar">Cortar</button>
@@ -256,9 +273,10 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
    Fase 1: corte, rotação, luz, cor, misturador, nitidez, vinheta,
    estilos, exportação, projeto salvo no Mac e chat com o Claude.
    ===================================================================== */
-const APP_VERSION = '1.2.0';            // manter igual ao data-versao do porteiro.js
+const APP_VERSION = '1.2.1';            // manter igual ao data-versao do porteiro.js
 const WORKER = 'https://imago-ia.eneaspr.workers.dev';   // Worker do Claude (o porteiro entrega o login a ele)
 const VERSOES = [
+  ['1.2.1', 'Barra de zoom visível sobre a foto (−, +, menu de porcentagens, encaixar), atalhos ⌘+ / ⌘− / ⌘0, e o painel da direita com largura ajustável (arraste a borda; duplo clique volta ao normal).'],
   ['1.2.0', 'Fase 3 — aba Retocar (pincel corretor que imita a pele em volta, carimbo e olhos vermelhos, com marcadores arrastáveis), correção de perspectiva vertical e horizontal na aba Cortar (com grade de apoio), e o botão de Ajuda com o guia de uso.'],
   ['1.1.2', 'Claude: respostas mais curtas e sempre lidas corretamente (sem o código aparecendo), e agora ele ajusta também as fotos e logos em camada (brilho, contraste, saturação, desfoque) — inclusive na arte em branco.'],
   ['1.1.1', 'Botão Fechar (pergunta se quer salvar antes), aviso antes de substituir um trabalho não salvo, Nova arte em branco (Feed, Stories, YouTube, telão, A4…) com fundo de cor ou degradê, e ajustes de brilho, contraste, saturação e desfoque nas imagens das camadas, com botões Preencher e Caber.'],
@@ -713,11 +731,14 @@ function renderizar() {
   histDepois();
 }
 function atualizarRodape() {
-  if (!doc) { $('#rodInfo').textContent = ''; $('#zoomTx').textContent = ''; return; }
+  if (!doc) { $('#rodInfo').textContent = ''; $('#zoomTx').textContent = ''; $('#zoomBar').style.display = 'none'; return; }
+  $('#zoomBar').style.display = 'flex';
+  ['#zMenos', '#zMais', '#zFit', '#zPct'].forEach(s => { $(s).disabled = modoCorte; });
+  $('#zoomBar').title = modoCorte ? 'No corte a foto fica inteira na tela; o zoom volta ao concluir' : '';
   const c = corteAtual();
   $('#rodInfo').textContent = `${doc.nome} · ${doc.arte ? 'arte em branco' : 'original'} ${doc.W} × ${doc.H} px · resultado ${Math.floor(c.w + 0.02)} × ${Math.floor(c.h + 0.02)} px`;
-  if (lay && !modoCorte) { const pct = lay.k * (window.devicePixelRatio || 1) * 100; $('#zoomTx').textContent = zoom <= 1.0001 ? 'Encaixado' : Math.round(pct) + '%'; }
-  else $('#zoomTx').textContent = '';
+  if (lay && !modoCorte) { const pct = Math.round(lay.k * (window.devicePixelRatio || 1) * 100), tx = zoom <= 1.0001 ? `Encaixado (${pct}%)` : pct + '%'; $('#zoomTx').textContent = zoom <= 1.0001 ? 'Encaixado' : pct + '%'; $('#zPct').textContent = tx; $('#zMenos').disabled = zoom <= 1.0001; }
+  else { $('#zoomTx').textContent = ''; $('#zPct').textContent = 'Encaixado'; }
 }
 window.addEventListener('resize', pedirRender);
 
@@ -1029,9 +1050,35 @@ palco.addEventListener('wheel', e => {
   } else if (zoom > 1) { panX -= e.deltaX; panY -= e.deltaY; }
   palco.classList.toggle('mover', zoom > 1); pedirRender();
 }, { passive: false });
-function definirZoom(z) { zoom = Math.max(1, z); panX = panY = 0; palco.classList.toggle('mover', zoom > 1); pedirRender(); }
+function definirZoom(z) { zoom = clamp(z, 1, 64); panX = panY = 0; palco.classList.toggle('mover', zoom > 1); pedirRender(); }
+/* zoom pelo centro da tela, mantendo o ponto central no lugar */
+function zoomPor(f) {
+  if (!doc || modoCorte) return;
+  const z0 = zoom, z1 = clamp(zoom * f, 1, 64); panX *= z1 / z0; panY *= z1 / z0; zoom = z1;
+  palco.classList.toggle('mover', zoom > 1); pedirRender();
+}
+/* zoom em porcentagem do tamanho real (100% = 1 pixel da foto por pixel da tela) */
+function zoomPct(p) { if (!lay || modoCorte) return; definirZoom(p / 100 / (lay.fit * (window.devicePixelRatio || 1))); }
 $('#bEncaixar').onclick = () => definirZoom(1);
-$('#b100').onclick = () => { if (!lay) return; definirZoom(1 / (lay.fit * (window.devicePixelRatio || 1))); };
+$('#b100').onclick = () => zoomPct(100);
+$('#zMenos').onclick = () => zoomPor(1 / 1.5); $('#zMais').onclick = () => zoomPor(1.5); $('#zFit').onclick = () => definirZoom(1);
+$('#zPct').onclick = e => { e.stopPropagation(); const m = $('#zoomMenu'); m.style.display = m.style.display === 'block' ? 'none' : 'block'; };
+$('#zoomMenu').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; $('#zoomMenu').style.display = 'none'; if (b.dataset.z === 'fit') definirZoom(1); else zoomPct(+b.dataset.z); };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#zoomMenu,#zPct')) $('#zoomMenu').style.display = 'none'; });
+
+/* ---------- largura do painel da direita ---------- */
+const PAINEL_PADRAO = 344;
+function aplicarLarguraPainel(w) { w = clamp(Math.round(w), 280, Math.max(320, Math.min(760, window.innerWidth - 420))); document.documentElement.style.setProperty('--painelW', w + 'px'); return w; }
+aplicarLarguraPainel(lerLS('imago.painelW', PAINEL_PADRAO));
+(() => {
+  const d = $('#divisor'); let ini = null;
+  d.addEventListener('pointerdown', e => { e.preventDefault(); ini = { x: e.clientX, w: $('aside').getBoundingClientRect().width }; d.setPointerCapture(e.pointerId); d.classList.add('arrastando'); document.body.classList.add('redimensionando'); });
+  d.addEventListener('pointermove', e => { if (!ini) return; aplicarLarguraPainel(ini.w - (e.clientX - ini.x)); pedirRender(); desenharHistograma(); });
+  const fim = () => { if (!ini) return; ini = null; d.classList.remove('arrastando'); document.body.classList.remove('redimensionando'); gravarLS('imago.painelW', $('aside').getBoundingClientRect().width); pedirRender(); };
+  d.addEventListener('pointerup', fim); d.addEventListener('pointercancel', fim);
+  d.addEventListener('dblclick', () => { aplicarLarguraPainel(PAINEL_PADRAO); gravarLS('imago.painelW', PAINEL_PADRAO); pedirRender(); });
+  window.addEventListener('resize', () => aplicarLarguraPainel(lerLS('imago.painelW', PAINEL_PADRAO)));
+})();
 
 /* ---------- antes / depois ---------- */
 function antes(on) { if (!doc || verOriginal === on) return; verOriginal = on; $('#antesTag').style.display = on ? 'block' : 'none'; $('#bAntes').classList.toggle('on', on); pedirRender(); }
@@ -2438,7 +2485,8 @@ const AJUDA = [
   ['Atalhos de teclado', `<p><b>⌘O</b> abrir foto · <b>⇧⌘O</b> abrir projeto · <b>⌘N</b> nova arte · <b>⌘S</b> salvar · <b>⇧⌘S</b> salvar como · <b>⌘E</b> exportar · <b>⌘W</b> fechar</p>
    <p><b>⌘Z</b> desfazer · <b>⇧⌘Z</b> refazer · segure <b>\\</b> para ver o antes</p>
    <p>Abas: <b>A</b> ajustar · <b>C</b> cortar · <b>R</b> retocar · <b>L</b> camadas · <b>Esc</b> sai da ferramenta</p>
-   <p>Zoom: <b>0</b> encaixar · <b>1</b> tamanho real · pinça ou ⌘ + rolagem</p>
+   <p>Zoom: barra no canto inferior direito da foto · <b>⌘+</b> aproximar · <b>⌘−</b> afastar · <b>⌘0</b> ou <b>0</b> encaixar · <b>1</b> tamanho real · pinça ou ⌘ + rolagem · com zoom, a rolagem do trackpad move a foto</p>
+   <p>Painel da direita: arraste a borda esquerda dele para alargar; duplo clique volta ao normal</p>
    <p>Camadas: <b>⌘J</b> duplicar · <b>Delete</b> excluir · setas empurram (Shift = 10 px) · <b>O</b> ver a máscara</p>
    <p>Retoque: <b>[ ]</b> tamanho · <b>Delete</b> excluir o selecionado · <b>H</b> esconder os círculos</p>`]
 ];
@@ -2473,6 +2521,9 @@ document.addEventListener('keydown', e => {
   if (cmd && k === 'o') { e.preventDefault(); e.shiftKey ? escolherProjeto() : escolherFoto(); return; }
   if (cmd && k === 's') { e.preventDefault(); salvarProjeto(e.shiftKey); return; }
   if (cmd && k === 'e') { e.preventDefault(); abrirExportar(); return; }
+  if (cmd && (e.key === '=' || e.key === '+')) { e.preventDefault(); zoomPor(1.5); return; }
+  if (cmd && (e.key === '-' || e.key === '_')) { e.preventDefault(); zoomPor(1 / 1.5); return; }
+  if (cmd && e.key === '0') { e.preventDefault(); definirZoom(1); return; }
   if (cmd && k === 'n') { e.preventDefault(); novaArte(); return; }
   if (cmd && k === 'w' && doc) { e.preventDefault(); fecharDoc(); return; }
   if (dig) return;
