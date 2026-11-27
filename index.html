@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;700&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
-<script src="porteiro.js" data-app="Imago" data-versao="1.1.0" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
+<script src="porteiro.js" data-app="Imago" data-versao="1.1.1" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
 <style>
 :root{--bg:#141518;--painel:#1C1D21;--painel2:#232429;--painel3:#2B2C32;--linha:#34353C;--tx:#ECE9E2;--tx2:#A7A49D;--tx3:#6F6D69;--ouro:#C9A227;--ouro2:#E2C25A;--navy:#16233F;--palco:#0F1012;--perigo:#D9694F;--ok:#62AE7E;--sombra:0 12px 34px rgba(0,0,0,.5);--xadrez1:#1a1b1e;--xadrez2:#222327}
 [data-tema=claro]{--bg:#E7E5E0;--painel:#F8F7F4;--painel2:#F0EEEA;--painel3:#E6E3DD;--linha:#D8D4CB;--tx:#1D2230;--tx2:#5C5A55;--tx3:#8F8B83;--ouro:#A38110;--ouro2:#C9A227;--palco:#CFCDC8;--sombra:0 12px 30px rgba(0,0,0,.16);--xadrez1:#d9d7d2;--xadrez2:#cfccc6}
@@ -177,8 +177,10 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
 <header>
   <div class="logo"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 5 L44 26 M59 32 L38 44 M32 59 L20 38 M5 32 L26 20 M51 13 L45 37 M13 51 L19 27" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>IMAGO</div>
   <button class="bt" id="bAbrir" title="Abrir foto (⌘O)">📂 <span class="esconde-estreito">Abrir foto</span></button>
+  <button class="bt" id="bNovaArte" title="Nova arte em branco (⌘N)">✚ <span class="esconde-estreito">Nova arte</span></button>
   <button class="bt" id="bProjAbrir" title="Abrir projeto .imago (⇧⌘O)">🗂 <span class="esconde-estreito">Abrir projeto</span></button>
   <button class="bt" id="bProjSalvar" title="Salvar projeto no Mac (⌘S)" disabled>💾 <span class="esconde-estreito">Salvar projeto</span></button>
+  <button class="bt" id="bFechar" title="Fechar e voltar ao início (⌘W)" disabled>✕ <span class="esconde-estreito">Fechar</span></button>
   <span class="sep"></span>
   <button class="bt ic" id="bDesfazer" title="Desfazer (⌘Z)" disabled>↶</button>
   <button class="bt ic" id="bRefazer" title="Refazer (⇧⌘Z)" disabled>↷</button>
@@ -199,7 +201,7 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
       <svg width="58" height="58" viewBox="0 0 64 64" style="color:var(--ouro)" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 5 L44 26 M59 32 L38 44 M32 59 L20 38 M5 32 L26 20 M51 13 L45 37 M13 51 L19 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
       <h1>IMAGO</h1>
       <p>Arraste uma foto para cá, cole com <b>⌘V</b>, ou escolha abaixo.</p>
-      <div class="acoes"><button class="bt pri" id="bAbrir2">📂 Abrir foto</button><button class="bt" id="bProjAbrir2">🗂 Abrir projeto</button></div>
+      <div class="acoes"><button class="bt pri" id="bAbrir2">📂 Abrir foto</button><button class="bt" id="bNovaArte2">✚ Nova arte em branco</button><button class="bt" id="bProjAbrir2">🗂 Abrir projeto</button></div>
       <small>JPEG, PNG, WebP, GIF, AVIF e BMP. Fotos HEIC do iPhone: exporte como JPEG antes. RAW chega numa próxima fase.</small>
     </div></div>
     <div id="quadro"><canvas id="tela"></canvas><canvas id="tela2"></canvas><svg id="sobre"></svg></div>
@@ -241,9 +243,10 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
    Fase 1: corte, rotação, luz, cor, misturador, nitidez, vinheta,
    estilos, exportação, projeto salvo no Mac e chat com o Claude.
    ===================================================================== */
-const APP_VERSION = '1.1.0';            // manter igual ao data-versao do porteiro.js
+const APP_VERSION = '1.1.1';            // manter igual ao data-versao do porteiro.js
 const WORKER = 'https://imago-ia.eneaspr.workers.dev';   // Worker do Claude (o porteiro entrega o login a ele)
 const VERSOES = [
+  ['1.1.1', 'Botão Fechar (pergunta se quer salvar antes), aviso antes de substituir um trabalho não salvo, Nova arte em branco (Feed, Stories, YouTube, telão, A4…) com fundo de cor ou degradê, e ajustes de brilho, contraste, saturação e desfoque nas imagens das camadas, com botões Preencher e Caber.'],
   ['1.1.0', 'Etapa 2 — Camadas: textos (15 fontes, sombra, contorno, fundo), imagens e logos, retângulos e elipses com degradê, modos de mistura, ajustes locais com máscara de pincel, gradiente linear e radial (com desfoque local), modelos rápidos (Versículo, Título, Faixa, Legenda) e o Claude propondo ajustes por região e textos.'],
   ['1.0.1', 'Chat com o Claude: diagnóstico mais claro quando a conexão com o servidor falha.'],
   ['1.0.0', 'Primeira versão: corte com proporções prontas e regra dos terços, rotação e endireitar horizonte, luz (exposição, contraste, realces, sombras, brancos, pretos, clareza), cor (temperatura, matiz, vibração, saturação, conta-gotas), misturador de cores, nitidez, vinheta, estilos prontos e seus, exportação JPEG/PNG/WebP com redimensionamento, projeto salvo no Mac e chat com o Claude com o botão "Aplicar sugestão".']
@@ -629,7 +632,7 @@ function renderizar() {
 function atualizarRodape() {
   if (!doc) { $('#rodInfo').textContent = ''; $('#zoomTx').textContent = ''; return; }
   const c = corteAtual();
-  $('#rodInfo').textContent = `${doc.nome} · original ${doc.W} × ${doc.H} px · resultado ${Math.floor(c.w + 0.02)} × ${Math.floor(c.h + 0.02)} px`;
+  $('#rodInfo').textContent = `${doc.nome} · ${doc.arte ? 'arte em branco' : 'original'} ${doc.W} × ${doc.H} px · resultado ${Math.floor(c.w + 0.02)} × ${Math.floor(c.h + 0.02)} px`;
   if (lay && !modoCorte) { const pct = lay.k * (window.devicePixelRatio || 1) * 100; $('#zoomTx').textContent = zoom <= 1.0001 ? 'Encaixado' : Math.round(pct) + '%'; }
   else $('#zoomTx').textContent = '';
 }
@@ -686,12 +689,40 @@ const idb = {
   async set(k, v) { try { const db = await this.abrir(); await new Promise(ok => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = ok; }); } catch {} }
 };
 let salvarT;
-function salvarDepois() { clearTimeout(salvarT); salvarT = setTimeout(() => { if (doc) idb.set('estado', { est, nome: doc.nome }); }, 800); }
+function salvarDepois() { clearTimeout(salvarT); salvarT = setTimeout(() => { if (doc) idb.set('estado', { est, nome: doc.nome, salvo: salvoRef }); }, 800); }
+let salvoRef = null;
+const sujo = () => !!doc && salvoRef !== null && JSON.stringify(est) !== salvoRef;
+/* pergunta se quer salvar antes de fechar ou substituir o trabalho atual */
+function podeSubstituir() {
+  return new Promise(ok => {
+    if (!sujo()) return ok(true);
+    let feito = false; const fim = v => { if (feito) return; feito = true; f.remove(); ok(v); };
+    const f = dialogo(`<h3>Salvar antes?</h3><p style="color:var(--tx2);margin-top:-4px">As alterações em <b style="color:var(--tx)">${esc(doc.nome)}</b> ainda não foram salvas num projeto.</p>
+      <div class="acoes"><button class="bt" id="pCanc">Cancelar</button><button class="bt" id="pDesc">Não salvar</button><button class="bt pri" id="pSalv">💾 Salvar projeto</button></div>`);
+    f.addEventListener('pointerdown', e => { if (e.target === f) fim(false); });
+    f.querySelector('#pCanc').onclick = () => fim(false);
+    f.querySelector('#pDesc').onclick = () => fim(true);
+    f.querySelector('#pSalv').onclick = async () => { f.style.display = 'none'; const s = await salvarProjeto(false); fim(!!s); };
+  });
+}
+async function fecharDoc() {
+  if (!doc || !(await podeSubstituir())) return;
+  try { doc.prev.close(); } catch {}
+  recursos.forEach(r => { try { r.bmp.close(); } catch {} }); recursos.clear(); mascCache.clear();
+  doc = null; est = { adj: adjZero(), geo: geoZero(), camadas: [] }; hist = []; hi = -1; botoesHist(); salvoRef = null;
+  selId = null; ferrCam = null; verMascara = false; chat = []; pintarChat(); projHandle = null; zoom = 1; panX = panY = 0;
+  if (abaAtual !== 'ajustar') mudarAba('ajustar');
+  $('#quadro').style.display = 'none'; $('#tela2').style.display = 'none'; svg.innerHTML = ''; $('#vazio').style.display = '';
+  ['#bProjSalvar', '#bFechar', '#bAntes', '#bEncaixar', '#b100', '#bExportar'].forEach(s => $(s).disabled = true);
+  histDados = null; desenharHistograma(); atualizarRodape(); sincronizarUI(); pintarCorte();
+  idb.set('foto', null); idb.set('estado', null); idb.set('recursos', {});
+  document.title = 'Imago';
+}
 
 /* =====================================================================
    ABRIR FOTO
    ===================================================================== */
-async function carregarFoto(blob, nome, estado, manterChat, recDados) {
+async function carregarFoto(blob, nome, estado, manterChat, recDados, arte) {
   if (!motor) { toast('Este navegador não consegue mostrar a foto (falta WebGL2). Use o Google Chrome.'); return; }
   ocupado('Abrindo a foto…');
   try {
@@ -705,27 +736,28 @@ async function carregarFoto(blob, nome, estado, manterChat, recDados) {
     const cc = document.createElement('canvas'); cc.width = cw; cc.height = ch;
     const cx = cc.getContext('2d', { willReadFrequently: true }); cx.drawImage(prev, 0, 0, cw, ch);
     if (doc && doc.prev) try { doc.prev.close(); } catch {}
-    doc = { nome: nome || 'foto', mime: blob.type || 'image/jpeg', blob, W, H, prev, cpu: { w: cw, h: ch, data: cx.getImageData(0, 0, cw, ch).data } };
+    doc = { nome: nome || 'foto', mime: blob.type || 'image/jpeg', blob, W, H, prev, cpu: { w: cw, h: ch, data: cx.getImageData(0, 0, cw, ch).data }, arte: arte || null };
     motor.carregar(prev); motorAux.carregar(prev);
     recursos.forEach(r => { try { r.bmp.close(); } catch {} }); recursos.clear(); mascCache.clear();
     for (const [id, r] of Object.entries(recDados || {})) { try { await registrarRecurso(r.blob, r.nome, id); } catch {} }
     selId = null; ferrCam = null; verMascara = false;
     est = normalizarEstado(estado);
     garantirCorte();
-    hist = []; hi = -1; registrar();
+    hist = []; hi = -1; registrar(); salvoRef = JSON.stringify(est);
     zoom = 1; panX = panY = 0;
     if (!manterChat) { chat = []; pintarChat(); }
     projHandle = null;
     $('#vazio').style.display = 'none';
-    ['#bProjSalvar', '#bAntes', '#bEncaixar', '#b100', '#bExportar'].forEach(s => $(s).disabled = false);
+    ['#bProjSalvar', '#bFechar', '#bAntes', '#bEncaixar', '#b100', '#bExportar'].forEach(s => $(s).disabled = false);
     sincronizarUI(); pedirRender(); estilosSujos = true; if (abaAtual === 'estilos') pintarEstilos();
-    idb.set('foto', { blob, nome: doc.nome }); salvarRecursosIDB(); salvarDepois();
+    idb.set('foto', { blob, nome: doc.nome, arte: doc.arte }); salvarRecursosIDB(); salvarDepois();
     if (abaAtual === 'camadas') pintarCamadas();
     document.title = doc.nome + ' · Imago';
   } catch (e) { toast(e.message || String(e), 7000); }
   finally { ocupado(); }
 }
 async function escolherFoto() {
+  if (!(await podeSubstituir())) return;
   if (window.showOpenFilePicker) {
     try { const [h] = await showOpenFilePicker({ id: 'imago-foto', types: [{ description: 'Imagens', accept: { 'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.bmp'] } }] }); const f = await h.getFile(); carregarFoto(f, f.name); }
     catch (e) { if (e.name !== 'AbortError') $('#arqFoto').click(); }
@@ -739,7 +771,7 @@ const palco = $('#palco');
 ['dragleave', 'drop'].forEach(ev => palco.addEventListener(ev, e => { if (ev === 'dragleave' && palco.contains(e.relatedTarget)) return; palco.classList.remove('arrastando'); }));
 palco.addEventListener('drop', e => {
   e.preventDefault(); const f = [...e.dataTransfer.files][0]; if (!f) return;
-  if (/\.imago$/i.test(f.name)) abrirProjetoArquivo(f); else destinoImagem(f, f.name);
+  if (/\.imago$/i.test(f.name)) podeSubstituir().then(s => { if (s) abrirProjetoArquivo(f); }); else destinoImagem(f, f.name);
 });
 document.addEventListener('paste', e => {
   if (e.target.closest && e.target.closest('textarea,input')) return;
@@ -1265,12 +1297,13 @@ $('#bExportar').onclick = abrirExportar;
 let projHandle = null;
 const blobParaDataURL = b => new Promise((ok, er) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => er(r.error); r.readAsDataURL(b); });
 async function salvarProjeto(como) {
-  if (!doc) return;
+  if (!doc) return false;
+  const ref = JSON.stringify(est);
   ocupado('Salvando o projeto…');
   try {
     const usados = new Set(est.camadas.filter(c => c.tipo === 'imagem').map(c => c.recurso)), recs = {};
     for (const id of usados) { const r = recursos.get(id); if (r) recs[id] = { nome: r.nome, imagem: await blobParaDataURL(r.blob) }; }
-    const dados = { app: 'Imago', formato: 2, versao: APP_VERSION, salvo: new Date().toISOString(), nome: doc.nome, mime: doc.mime, estado: est, imagem: await blobParaDataURL(doc.blob), recursos: recs };
+    const dados = { arte: doc.arte || null, app: 'Imago', formato: 2, versao: APP_VERSION, salvo: new Date().toISOString(), nome: doc.nome, mime: doc.mime, estado: est, imagem: await blobParaDataURL(doc.blob), recursos: recs };
     const blob = new Blob([JSON.stringify(dados)], { type: 'application/json' });
     ocupado();
     const nome = doc.nome.replace(/\.[^.]+$/, '') + '.imago';
@@ -1278,7 +1311,9 @@ async function salvarProjeto(como) {
     try { h = await salvarBlob(blob, nome, { description: 'Projeto do Imago', accept: { 'application/json': ['.imago'] } }, 'imago-proj', como ? null : projHandle); }
     catch (e) { h = await salvarBlob(blob, nome, { description: 'Projeto do Imago', accept: { 'application/json': ['.imago'] } }, 'imago-proj', null); }
     if (h) projHandle = h;
-  } catch (e) { toast('Não foi possível salvar o projeto: ' + (e.message || e), 6000); }
+    if (h || !window.showSaveFilePicker) { salvoRef = ref; salvarDepois(); return true; }
+    return false;
+  } catch (e) { toast('Não foi possível salvar o projeto: ' + (e.message || e), 6000); return false; }
   finally { ocupado(); }
 }
 async function abrirProjetoArquivo(file, handle) {
@@ -1289,12 +1324,13 @@ async function abrirProjetoArquivo(file, handle) {
     const blob = await (await fetch(d.imagem)).blob(), recs = {};
     for (const [id, r] of Object.entries(d.recursos || {})) { try { recs[id] = { nome: r.nome, blob: await (await fetch(r.imagem)).blob() }; } catch {} }
     ocupado();
-    await carregarFoto(new Blob([blob], { type: d.mime || blob.type }), d.nome || file.name, d.estado, false, recs);
+    await carregarFoto(new Blob([blob], { type: d.mime || blob.type }), d.nome || file.name, d.estado, false, recs, d.arte || null);
     projHandle = handle || null;
     toast('Projeto aberto: ' + (d.nome || file.name));
   } catch (e) { ocupado(); toast(e.message || 'Não consegui abrir o projeto.', 6000); }
 }
 async function escolherProjeto() {
+  if (!(await podeSubstituir())) return;
   if (window.showOpenFilePicker) {
     try { const [h] = await showOpenFilePicker({ id: 'imago-proj', types: [{ description: 'Projeto do Imago', accept: { 'application/json': ['.imago'] } }] }); abrirProjetoArquivo(await h.getFile(), h); }
     catch (e) { if (e.name !== 'AbortError') $('#arqProj').click(); }
@@ -1365,7 +1401,8 @@ function resumoValores() {
   const aj = {}; CHAVES_AJ.forEach(k => aj[k] = a[k]);
   const mx = {}; CORES.forEach(([k]) => { const m = a.mix[k]; if (m.h || m.s || m.l) mx[k] = m; });
   const cams = est.camadas.map(k => k.tipo === 'texto' ? `texto "${k.texto.slice(0, 60)}" em (${k.x.toFixed(2)}, ${k.y.toFixed(2)})` : k.tipo === 'ajuste' ? `ajuste local "${nomeCamada(k)}"` : `${k.tipo} "${nomeCamada(k)}"`);
-  return `Valores atuais — ajustes: ${JSON.stringify(aj)}; misturador (só os alterados): ${JSON.stringify(mx)}; geometria: ângulo ${g.angulo}°, proporção ${g.proporcao}, corte ${Math.round(c.w)}×${Math.round(c.h)} px (foto original ${doc.W}×${doc.H} px); camadas: ${cams.length ? cams.join('; ') : 'nenhuma'}.`;
+  const nota = doc.arte ? ' ATENÇÃO: esta é uma ARTE EM BRANCO: o fundo é só cor/degradê; os controles de "ajustes" agem apenas nesse fundo, e as fotos são camadas de imagem (você ainda não consegue ajustá-las). Concentre-se em composição, textos e ajustes locais.' : '';
+  return nota + ` Valores atuais — ajustes: ${JSON.stringify(aj)}; misturador (só os alterados): ${JSON.stringify(mx)}; geometria: ângulo ${g.angulo}°, proporção ${g.proporcao}, corte ${Math.round(c.w)}×${Math.round(c.h)} px (foto original ${doc.W}×${doc.H} px); camadas: ${cams.length ? cams.join('; ') : 'nenhuma'}.`;
 }
 async function enviarChat(texto) {
   texto = (texto || '').trim();
@@ -1507,7 +1544,7 @@ function camadaPadrao(tipo) {
   const c = { id: novoId(), tipo, nome: '', nomeFixo: false, visivel: true, opac: 100, mistura: 'normal', x: .5, y: .5, rot: 0 };
   if (tipo === 'texto') Object.assign(c, { texto: 'Seu texto aqui', fonte: 'Montserrat', tam: 72, cor: '#FFFFFF', negrito: true, italico: false, alinh: 'center', entrelinha: 1.2, espaco: 0, maiusc: false, w: .8,
     sombra: { on: true, cor: '#000000', desf: 18, dist: 4, opac: 55 }, contorno: { on: false, cor: '#000000', esp: 3 }, caixa: { on: false, cor: '#000000', opac: 55, margem: 24, raio: 12 } });
-  if (tipo === 'imagem') Object.assign(c, { recurso: null, w: .35, flipH: false });
+  if (tipo === 'imagem') Object.assign(c, { recurso: null, w: .35, flipH: false, brilho: 0, contraste: 0, saturacao: 0, desfoque: 0 });
   if (tipo === 'forma') Object.assign(c, { forma: 'ret', w: .5, h: .3, cor: '#16233F', raio: 0, degrade: 'nenhum', borda: { on: false, cor: '#C9A227', esp: 4 } });
   if (tipo === 'ajuste') { const a = {}; CHAVES_LOCAL.forEach(k => a[k] = 0); Object.assign(c, { adj: a, masc: { forma: 'pincel', linear: null, radial: null, inverter: false, pinc: [], v: novoId() } }); }
   return c;
@@ -1652,7 +1689,11 @@ function desenharCamadasSobre(ctx, W, H) {
     ctx.translate(c.x * W, c.y * H); ctx.rotate(rad(c.rot));
     if (c.tipo === 'texto') desenharTexto(ctx, c, W);
     else if (c.tipo === 'forma') desenharForma(ctx, c, W);
-    else { const b = recursos.get(c.recurso).bmp, w = c.w * W, h = w * b.height / b.width; if (c.flipH) ctx.scale(-1, 1); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(b, -w / 2, -h / 2, w, h); }
+    else {
+      const b = recursos.get(c.recurso).bmp, w = c.w * W, h = w * b.height / b.width; if (c.flipH) ctx.scale(-1, 1); ctx.imageSmoothingQuality = 'high';
+      if (c.brilho || c.contraste || c.saturacao || c.desfoque) ctx.filter = `brightness(${1 + c.brilho / 100}) contrast(${1 + c.contraste / 100}) saturate(${1 + c.saturacao / 100}) blur(${(c.desfoque / 100 * W * .02).toFixed(2)}px)`;
+      ctx.drawImage(b, -w / 2, -h / 2, w, h);
+    }
     ctx.restore();
   }
 }
@@ -1829,7 +1870,7 @@ function selecionarCamada(id) {
 function pintarListaCam() {
   const l = $('#camLista'); if (!l) return;
   l.innerHTML = [...est.camadas].reverse().map(c => `<div class="cam ${c.id === selId ? 'sel' : ''}" data-id="${c.id}"><button class="olho ${c.visivel ? '' : 'off'}" data-olho="${c.id}" title="Mostrar / ocultar">${c.visivel ? '👁' : '◌'}</button><span class="ic">${ICONES[c.tipo]}</span><span class="nm">${esc(nomeCamada(c))}</span></div>`).join('')
-    + `<div class="cam fotoBase ${selId ? '' : 'sel'}" data-id=""><span class="olho"></span><span class="ic">📷</span><span class="nm">Foto (fundo)</span></div>`;
+    + `<div class="cam fotoBase ${selId ? '' : 'sel'}" data-id=""><span class="olho"></span><span class="ic">${doc && doc.arte ? '🎨' : '📷'}</span><span class="nm">${doc && doc.arte ? 'Fundo da arte' : 'Foto (fundo)'}</span></div>`;
   const a = $('#camAcoes'), c = camSel();
   a.innerHTML = c ? `<button class="bt mini" data-ac="subir" title="Trazer para a frente">↑ Subir</button><button class="bt mini" data-ac="descer" title="Mandar para trás">↓ Descer</button><button class="bt mini" data-ac="dup" title="Duplicar (⌘J)">⧉ Duplicar</button><button class="bt mini" data-ac="ren">✎ Nome</button><button class="bt mini" data-ac="del" title="Excluir (Delete)">🗑</button>` : '';
 }
@@ -1896,7 +1937,7 @@ function destinoImagem(blob, nome) {
   const f = dialogo(`<h3>O que fazer com esta imagem?</h3><p style="color:var(--tx2);margin-top:-6px">${esc(nome)}</p>
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><button class="bt pri" id="dCam">＋ Colocar como camada sobre a foto (logo, outra foto)</button><button class="bt" id="dNova">📂 Abrir como nova foto (fecha a atual)</button><button class="bt" id="dCanc">Cancelar</button></div>`);
   f.querySelector('#dCam').onclick = () => { f.remove(); adicionarImagemCamada(blob, nome); };
-  f.querySelector('#dNova').onclick = () => { f.remove(); carregarFoto(blob, nome); };
+  f.querySelector('#dNova').onclick = async () => { f.remove(); if (await podeSubstituir()) carregarFoto(blob, nome); };
   f.querySelector('#dCanc').onclick = () => f.remove();
 }
 
@@ -1932,6 +1973,14 @@ function pintarProps() {
   const P = $('#camProps'); if (!P) return;
   for (let i = sliders.length - 1; i >= 0; i--) if (sliders[i].cam) sliders.splice(i, 1);
   const c = camSel();
+  if (!c && doc && doc.arte) {
+    P.innerHTML = ''; const gx = grupo(P, 'cam-arte', 'Fundo da arte', true, null), a = doc.arte;
+    campoSelect(gx, 'Tipo', a, 'tipo', [['solido', 'Cor sólida'], ['vertical', 'Degradê de cima para baixo'], ['diagonal', 'Degradê na diagonal'], ['radial', 'Degradê do centro']], trocarFundoArte);
+    campoCor(gx, a.tipo === 'solido' ? 'Cor' : 'Cor 1', a, 'c1', trocarFundoArteDepois);
+    if (a.tipo !== 'solido') campoCor(gx, 'Cor 2', a, 'c2', trocarFundoArteDepois);
+    const n = document.createElement('p'); n.className = 'nota'; n.style.padding = '0 12px'; n.innerHTML = `Arte de ${doc.W} × ${doc.H} px. Use <b>🖼 Imagem / logo</b> para colocar fotos; elas se movem e mudam de tamanho livremente.`; gx.appendChild(n);
+    return;
+  }
   if (!c) { P.innerHTML = `<p class="nota" style="margin-top:12px">Selecionada: <b>Foto (fundo)</b>. Os ajustes dela ficam na aba <b>Ajustar</b>. Toque numa camada da lista, ou num texto ou imagem na foto, para editar.</p>`; return; }
   P.innerHTML = '';
   const g = (id, nome, aberto = true) => grupo(P, 'cam-' + id, nome, aberto, null);
@@ -1970,10 +2019,20 @@ function pintarProps() {
   }
   if (c.tipo === 'imagem') {
     const gx = g('img', 'Imagem');
-    slProp(gx, 'Tamanho', () => Math.round(c.w * 100), v => c.w = v / 100, 2, 200, 1, 35, pct);
+    slProp(gx, 'Tamanho', () => Math.round(c.w * 100), v => c.w = v / 100, 2, 300, 1, 35, pct);
+    const encaixe = cobrir => { const r = recursos.get(c.recurso); if (!r) return; const cr = corteAtual(), asp = r.bmp.height / r.bmp.width, alvo = cr.h / cr.w; c.w = cobrir ? Math.max(1, alvo / asp) : Math.min(1, alvo / asp); c.x = .5; c.y = .5; c.rot = 0; sliders.filter(s => s.cam).forEach(s => s.sync()); pedirRender(); registrar(); };
+    campoBotoes(gx, 'Encaixar', [{ rot: '⬛ Preencher', titulo: 'Cobre a arte inteira (pode cortar as bordas da imagem)', fazer: () => encaixe(true) }, { rot: '▣ Caber', titulo: 'Mostra a imagem inteira dentro da arte', fazer: () => encaixe(false) }]);
     campoBotoes(gx, 'Ações', [
       { rot: '⇋ Espelhar', on: c.flipH, fazer: b => alternar(c, 'flipH', b) },
       { rot: '↻ Trocar imagem', fazer: async () => { const f = await pedirArquivoImagem(); if (!f) return; try { c.recurso = await registrarRecurso(f, f.name); if (!c.nomeFixo) c.nome = f.name; salvarRecursosIDB(); registrar(); pintarListaCam(); pedirRender(); } catch { toast('Não consegui abrir essa imagem.'); } } }]);
+  }
+  if (c.tipo === 'imagem') {
+    const gx = g('imgAj', 'Ajustes da imagem', false);
+    slProp(gx, 'Brilho', () => c.brilho, v => c.brilho = v, -100, 100, 1, 0, v => fmt('', v));
+    slProp(gx, 'Contraste', () => c.contraste, v => c.contraste = v, -100, 100, 1, 0, v => fmt('', v));
+    slProp(gx, 'Saturação', () => c.saturacao, v => c.saturacao = v, -100, 100, 1, 0, v => fmt('', v));
+    slProp(gx, 'Desfoque', () => c.desfoque, v => c.desfoque = v, 0, 100, 1, 0);
+    const n = document.createElement('p'); n.className = 'nota'; n.style.padding = '0 12px'; n.textContent = 'Saturação −100 deixa a imagem em preto e branco.'; gx.appendChild(n);
   }
   if (c.tipo === 'forma') {
     const gx = g('forma', 'Forma');
@@ -2038,6 +2097,58 @@ function pintarProps() {
 }
 
 /* =====================================================================
+   NOVA ARTE EM BRANCO
+   ===================================================================== */
+const TAMANHOS_ARTE = [['1080x1350', 'Instagram Feed 4:5 — 1080 × 1350'], ['1080x1080', 'Instagram quadrado — 1080 × 1080'], ['1080x1920', 'Stories / Reels 9:16 — 1080 × 1920'], ['1920x1080', 'Telão / Full HD 16:9 — 1920 × 1080'], ['1280x720', 'Miniatura do YouTube — 1280 × 720'], ['2480x3508', 'A4 retrato (impressão 300 DPI)'], ['3508x2480', 'A4 paisagem (impressão 300 DPI)'], ['1748x1240', 'Cartão / convite 15 × 10 cm (300 DPI)'], ['px', 'Personalizado…']];
+function desenharFundo(w, h, a) {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d');
+  if (a.tipo === 'solido') x.fillStyle = a.c1;
+  else { const g = a.tipo === 'vertical' ? x.createLinearGradient(0, 0, 0, h) : a.tipo === 'diagonal' ? x.createLinearGradient(0, 0, w, h) : x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) / 2); g.addColorStop(0, a.c1); g.addColorStop(1, a.c2); x.fillStyle = g; }
+  x.fillRect(0, 0, w, h); return cv;
+}
+const blobDe = cv => new Promise(ok => cv.toBlob(ok, 'image/png'));
+async function novaArte() {
+  if (!(await podeSubstituir())) return;
+  const u = lerLS('imago.arte', { tam: '1080x1350', w: 1080, h: 1350, tipo: 'vertical', c1: '#16233F', c2: '#0B1426' });
+  const f = dialogo(`<h3>Nova arte em branco</h3>
+    <div class="lin"><label>Tamanho</label><select id="naT">${TAMANHOS_ARTE.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></div>
+    <div class="lin" id="naPx" hidden><label>Pixels</label><div class="duas"><input type="number" id="naW" min="64" max="10000" style="width:96px"> × <input type="number" id="naH" min="64" max="10000" style="width:96px"></div></div>
+    <div class="lin"><label>Fundo</label><select id="naF"><option value="solido">Cor sólida</option><option value="vertical">Degradê de cima para baixo</option><option value="diagonal">Degradê na diagonal</option><option value="radial">Degradê do centro</option></select></div>
+    <div class="lin"><label>Cores</label><div class="duas"><input type="color" id="naC1"><input type="color" id="naC2"><span class="nota" style="margin:0">a 2ª só no degradê</span></div></div>
+    <div class="lin"><label>Nome</label><input type="text" id="naN" value="Arte ${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}"></div>
+    <div class="info">Depois de criar, vá em <b>Camadas</b> e use <b>🖼 Imagem / logo</b> para colocar fotos (elas se movem e mudam de tamanho) e os modelos de texto. Você pode trocar o fundo depois tocando em “Fundo da arte” na lista.</div>
+    <div class="acoes"><button class="bt" id="naCanc">Cancelar</button><button class="bt pri" id="naOk">✚ Criar arte</button></div>`);
+  const T = f.querySelector('#naT'), W = f.querySelector('#naW'), H = f.querySelector('#naH'), F = f.querySelector('#naF'), C1 = f.querySelector('#naC1'), C2 = f.querySelector('#naC2');
+  T.value = u.tam; W.value = u.w; H.value = u.h; F.value = u.tipo; C1.value = u.c1; C2.value = u.c2;
+  const mostrar = () => { f.querySelector('#naPx').hidden = T.value !== 'px'; C2.style.display = F.value === 'solido' ? 'none' : ''; };
+  T.onchange = mostrar; F.onchange = mostrar; mostrar();
+  f.querySelector('#naCanc').onclick = () => f.remove();
+  f.querySelector('#naOk').onclick = async () => {
+    let w, h; if (T.value === 'px') { w = clamp(Math.round(+W.value || 1080), 64, 10000); h = clamp(Math.round(+H.value || 1080), 64, 10000); } else [w, h] = T.value.split('x').map(Number);
+    const arte = { tipo: F.value, c1: C1.value.toUpperCase(), c2: C2.value.toUpperCase() }, nome = (f.querySelector('#naN').value.trim() || 'Arte') + '.png';
+    gravarLS('imago.arte', { tam: T.value, w, h, ...arte }); f.remove();
+    const blob = await blobDe(desenharFundo(w, h, arte));
+    await carregarFoto(blob, nome, null, false, null, arte);
+    if (doc) { mudarAba('camadas'); toast('Arte criada. Agora coloque fotos com “🖼 Imagem / logo” e textos com os modelos.', 6000); }
+  };
+}
+let fundoT;
+function trocarFundoArteDepois() { clearTimeout(fundoT); fundoT = setTimeout(trocarFundoArte, 120); }
+async function trocarFundoArte() {
+  if (!doc || !doc.arte) return;
+  const cv = desenharFundo(doc.W, doc.H, doc.arte), blob = await blobDe(cv);
+  let prev = await createImageBitmap(cv); const lado = Math.max(doc.W, doc.H), lim = Math.min(4096, motor.max);
+  if (lado > lim) { const k = lim / lado, p2 = await createImageBitmap(cv, { resizeWidth: Math.round(doc.W * k), resizeHeight: Math.round(doc.H * k), resizeQuality: 'high' }); prev.close(); prev = p2; }
+  try { doc.prev.close(); } catch {}
+  doc.blob = blob; doc.prev = prev; motor.carregar(prev); motorAux.carregar(prev);
+  const kc = Math.min(1, 512 / lado), cc = document.createElement('canvas'); cc.width = Math.max(1, Math.round(doc.W * kc)); cc.height = Math.max(1, Math.round(doc.H * kc));
+  const x = cc.getContext('2d', { willReadFrequently: true }); x.drawImage(prev, 0, 0, cc.width, cc.height); doc.cpu = { w: cc.width, h: cc.height, data: x.getImageData(0, 0, cc.width, cc.height).data };
+  idb.set('foto', { blob, nome: doc.nome, arte: doc.arte }); salvoRef = salvoRef === null ? null : '*'; pedirRender();
+  if (abaAtual === 'camadas') pintarProps();
+}
+$('#bNovaArte').onclick = novaArte; $('#bNovaArte2').onclick = novaArte; $('#bFechar').onclick = fecharDoc;
+
+/* =====================================================================
    AJUSTES DO APP, ATALHOS
    ===================================================================== */
 $('#bConfig').onclick = () => {
@@ -2045,7 +2156,7 @@ $('#bConfig').onclick = () => {
     <p style="color:var(--tx2);margin-top:-6px">Editor de imagens com sugestões do Claude · <b style="color:var(--tx)">v${APP_VERSION}</b></p>
     <div class="info"><b>Atalhos</b><ul>
       <li><kbd>⌘O</kbd> abrir foto · <kbd>⇧⌘O</kbd> abrir projeto · <kbd>⌘S</kbd> salvar projeto · <kbd>⇧⌘S</kbd> salvar como</li>
-      <li><kbd>⌘E</kbd> exportar · <kbd>⌘Z</kbd> desfazer · <kbd>⇧⌘Z</kbd> refazer</li>
+      <li><kbd>⌘E</kbd> exportar · <kbd>⌘N</kbd> nova arte · <kbd>⌘W</kbd> fechar · <kbd>⌘Z</kbd> desfazer · <kbd>⇧⌘Z</kbd> refazer</li>
       <li><kbd>\\</kbd> segure para ver o antes · <kbd>A</kbd> ajustar · <kbd>C</kbd> cortar · <kbd>L</kbd> camadas · <kbd>Esc</kbd> sair da ferramenta</li>
       <li>Camadas: <kbd>⌘J</kbd> duplicar · <kbd>Delete</kbd> excluir · setas empurram (Shift = 10 px) · <kbd>O</kbd> mostrar a máscara</li>
       <li><kbd>0</kbd> encaixar na tela · <kbd>1</kbd> 100% · pinça ou ⌘ + rolagem = zoom</li>
@@ -2063,6 +2174,8 @@ document.addEventListener('keydown', e => {
   if (cmd && k === 'o') { e.preventDefault(); e.shiftKey ? escolherProjeto() : escolherFoto(); return; }
   if (cmd && k === 's') { e.preventDefault(); salvarProjeto(e.shiftKey); return; }
   if (cmd && k === 'e') { e.preventDefault(); abrirExportar(); return; }
+  if (cmd && k === 'n') { e.preventDefault(); novaArte(); return; }
+  if (cmd && k === 'w' && doc) { e.preventDefault(); fecharDoc(); return; }
   if (dig) return;
   if (cmd && k === 'z') { e.preventDefault(); e.shiftKey ? refazer() : desfazer(); return; }
   if (cmd && k === 'y') { e.preventDefault(); refazer(); return; }
@@ -2095,7 +2208,7 @@ aplicarTema(lerLS('imago.tema', 'escuro'));
 montarAjustar(); pintarCorte(); pintarChat();
 (async () => {
   const f = await idb.get('foto'), s = await idb.get('estado'), r = await idb.get('recursos');
-  if (f && f.blob) { await carregarFoto(f.blob, f.nome, s && s.nome === f.nome ? s.est : null, false, r || {}); if (doc) toast('Continuando a edição de "' + doc.nome + '".'); }
+  if (f && f.blob) { await carregarFoto(f.blob, f.nome, s && s.nome === f.nome ? s.est : null, false, r || {}, f.arte || null); if (doc) { if (s && s.nome === f.nome && s.salvo !== undefined) salvoRef = s.salvo; toast('Continuando a edição de "' + doc.nome + '".'); } }
 })();
 </script>
 </body>
