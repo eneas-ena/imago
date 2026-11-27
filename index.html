@@ -8,16 +8,20 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Imago">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;700&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
-<script src="porteiro.js" data-app="Imago" data-versao="1.3.0" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
+<script src="porteiro.js" data-app="Imago" data-versao="1.4.0" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
 <style>
 :root{--bg:#141518;--painel:#1C1D21;--painel2:#232429;--painel3:#2B2C32;--linha:#34353C;--tx:#ECE9E2;--tx2:#A7A49D;--tx3:#6F6D69;--ouro:#C9A227;--ouro2:#E2C25A;--navy:#16233F;--palco:#0F1012;--perigo:#D9694F;--ok:#62AE7E;--sombra:0 12px 34px rgba(0,0,0,.5);--xadrez1:#1a1b1e;--xadrez2:#222327}
 [data-tema=claro]{--bg:#E7E5E0;--painel:#F8F7F4;--painel2:#F0EEEA;--painel3:#E6E3DD;--linha:#D8D4CB;--tx:#1D2230;--tx2:#5C5A55;--tx3:#8F8B83;--ouro:#A38110;--ouro2:#C9A227;--palco:#CFCDC8;--sombra:0 12px 30px rgba(0,0,0,.16);--xadrez1:#d9d7d2;--xadrez2:#cfccc6}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;touch-action:manipulation;overflow:hidden;-webkit-user-select:none;user-select:none}
+html,body{-webkit-touch-callout:none;margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;touch-action:manipulation;overflow:hidden;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit}
-#app{display:grid;grid-template-rows:50px 1fr;height:100vh}
+#app{display:grid;grid-template-rows:50px 1fr;height:100vh;height:100dvh}
 header{display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--painel);border-bottom:1px solid var(--linha);min-width:0}
 .logo{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:3px;color:var(--ouro);font-size:17px;margin-right:8px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .flex{flex:1}
@@ -33,7 +37,7 @@ header{display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--p
 .ver{font-size:11px;color:var(--tx3);padding:0 4px;font-variant-numeric:tabular-nums}
 #zoomTx{font-size:12px;color:var(--tx2);min-width:62px;font-variant-numeric:tabular-nums}
 main{display:grid;grid-template-columns:1fr var(--painelW,344px);min-height:0}
-#palco{position:relative;background:var(--palco);overflow:hidden}
+#palco{position:relative;background:var(--palco);overflow:hidden;touch-action:none}
 #quadro{position:absolute;display:none;background-color:var(--xadrez1);background-image:linear-gradient(45deg,var(--xadrez2) 25%,transparent 25%,transparent 75%,var(--xadrez2) 75%),linear-gradient(45deg,var(--xadrez2) 25%,transparent 25%,transparent 75%,var(--xadrez2) 75%);background-size:16px 16px;background-position:0 0,8px 8px;box-shadow:0 4px 24px rgba(0,0,0,.35)}
 #quadro.semfundo{background:none;box-shadow:none}
 #tela,#tela2{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -195,6 +199,29 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
 #carregando{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:1500;color:#fff;font-size:15px}
 #carregando div{background:var(--navy);border:1px solid var(--ouro);border-radius:14px;padding:16px 22px}
 @media (max-width:980px){.esconde-estreito{display:none!important}}
+/* iPad e telas de toque */
+@media (pointer:coarse){
+  .bt{padding:8px 12px}.bt.ic{min-width:40px}.bt.mini{padding:6px 10px}
+  header{overflow-x:auto;scrollbar-width:none}header::-webkit-scrollbar{display:none}
+  input[type=range]{height:30px}
+  input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}
+  .aba{padding:14px 1px 13px}
+  #divisor{left:-12px;width:24px}
+  #zoomBar button{padding:9px 14px;font-size:17px}
+  .cam{padding:10px 8px}
+  .amostras button{width:26px;height:26px}
+  input[type=color]{width:42px;height:32px}
+}
+@media (pointer:coarse) and (max-width:1250px){.esconde-estreito{display:none!important}}
+@media (pointer:coarse){#bEncaixar,#b100,#zoomTx,header .sep{display:none!important}.logo{margin-right:2px}}
+@media (pointer:coarse) and (orientation:portrait){.logo{font-size:0;gap:0}.logo svg{width:26px;height:26px}}
+/* iPad em pé: painel embaixo da foto */
+@media (orientation:portrait) and (max-width:1100px){
+  main{grid-template-columns:1fr;grid-template-rows:1fr 44%}
+  aside{border-left:none;border-top:1px solid var(--linha)}
+  #divisor{display:none}
+  #histo{display:none}
+}
 </style>
 </head>
 <body>
@@ -276,9 +303,10 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
    Fase 1: corte, rotação, luz, cor, misturador, nitidez, vinheta,
    estilos, exportação, projeto salvo no Mac e chat com o Claude.
    ===================================================================== */
-const APP_VERSION = '1.3.0';            // manter igual ao data-versao do porteiro.js
+const APP_VERSION = '1.4.0';            // manter igual ao data-versao do porteiro.js
 const WORKER = 'https://imago-ia.eneaspr.workers.dev';   // Worker do Claude (o porteiro entrega o login a ele)
 const VERSOES = [
+  ['1.4.0', 'iPad: pinça para zoom e dois dedos para mover a foto em todas as abas, botões e alças maiores para o dedo, duplo toque num controle para zerar, painel embaixo da foto no modo retrato, salvar e exportar pelo menu Compartilhar (direto para o app Fotos ou para Arquivos), limites de memória do iPad e alternativas para recursos que o Safari não tem.'],
   ['1.3.0', 'Fase 4 — Remover objeto com IA (Stability) na aba Retocar: pinte por cima e o app reconstrói o fundo, sem perder resolução; e Edição em lote (botão ⧉ Lote): copia os ajustes de uma foto para várias e exporta todas para uma pasta do Mac.'],
   ['1.2.1', 'Barra de zoom visível sobre a foto (−, +, menu de porcentagens, encaixar), atalhos ⌘+ / ⌘− / ⌘0, e o painel da direita com largura ajustável (arraste a borda; duplo clique volta ao normal).'],
   ['1.2.0', 'Fase 3 — aba Retocar (pincel corretor que imita a pele em volta, carimbo e olhos vermelhos, com marcadores arrastáveis), correção de perspectiva vertical e horizontal na aba Cortar (com grade de apoio), e o botão de Ajuda com o guia de uso.'],
@@ -296,6 +324,27 @@ const lerLS = (k, d) => { try { const v = localStorage.getItem(k); return v ? JS
 const gravarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const clone = o => JSON.parse(JSON.stringify(o));
 const rad = d => d * Math.PI / 180;
+/* ---------- aparelho: iPad/Safari ---------- */
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const TOQUE = IOS || matchMedia('(pointer: coarse)').matches;
+const SUPORTA_FILTRO = (() => { try { const x = document.createElement('canvas').getContext('2d'); x.filter = 'blur(2px)'; return x.filter === 'blur(2px)'; } catch { return false; } })();
+const AREA_MAX = IOS ? 16e6 : 180e6;          /* o Safari do iPad não aceita imagens muito grandes na memória */
+const LADO_PREVIA = IOS ? 3072 : 4096;
+const ALCA = TOQUE ? 1.6 : 1;                  /* alças maiores para o dedo */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* reduz uma imagem sem depender de recursos exclusivos do Chrome */
+async function redimensionarBitmap(src, w, h) {
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+  try { return await createImageBitmap(c); } catch { return c; }
+}
+/* cabe no limite do aparelho (lado máximo e área máxima) */
+async function caberNoLimite(bmp, ladoMax, area = AREA_MAX) {
+  const k = Math.min(1, ladoMax / Math.max(bmp.width, bmp.height), Math.sqrt(area / (bmp.width * bmp.height)));
+  if (k >= .999) return bmp;
+  const r = await redimensionarBitmap(bmp, bmp.width * k, bmp.height * k); try { bmp.close(); } catch {} return r;
+}
+function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 let toastT;
 function toast(msg, ms = 3500) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
 function ocupado(msg) { const c = $('#carregando'); if (msg) { $('#carregandoTx').textContent = msg; c.style.display = 'flex'; } else c.style.display = 'none'; }
@@ -315,7 +364,7 @@ $('#bTema').onclick = () => aplicarTema(document.documentElement.dataset.tema ==
 $('#bAtualizar').onclick = () => { if (window.porteiroAtualizar) window.porteiroAtualizar(); else location.reload(); };
 ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
 let ultimoToque = 0;
-document.addEventListener('touchend', e => { const a = Date.now(); if (a - ultimoToque < 320 && !e.target.closest('input,textarea')) e.preventDefault(); ultimoToque = a; }, { passive: false });
+document.addEventListener('touchend', e => { const a = Date.now(); if (a - ultimoToque < 320 && !e.target.closest('input,textarea,select,button,label,a,svg,canvas,.sl,.cam,.estilo')) e.preventDefault(); ultimoToque = a; }, { passive: false });
 
 /* =====================================================================
    MODELO DE DADOS (tudo não destrutivo: a foto original nunca muda)
@@ -839,9 +888,9 @@ async function carregarFoto(blob, nome, estado, manterChat, recDados, arte) {
     let bmp;
     try { bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' }); }
     catch (e) { throw new Error(/heic|heif/i.test(blob.type + nome) ? 'O Chrome não abre fotos HEIC. No Mac, abra a foto no Pré-Visualização e exporte como JPEG.' : 'Não consegui abrir este arquivo como imagem.'); }
-    const W = bmp.width, H = bmp.height, lado = Math.max(W, H), lim = Math.min(4096, motor.max);
+    const W = bmp.width, H = bmp.height, lado = Math.max(W, H), lim = Math.min(LADO_PREVIA, motor.max);
     let prev = bmp;
-    if (lado > lim) { const k = lim / lado; prev = await createImageBitmap(bmp, { resizeWidth: Math.round(W * k), resizeHeight: Math.round(H * k), resizeQuality: 'high' }); bmp.close(); }
+    if (lado > lim) { const k = lim / lado; prev = await redimensionarBitmap(bmp, W * k, H * k); bmp.close(); }
     const kc = Math.min(1, 512 / lado), cw = Math.max(1, Math.round(W * kc)), ch = Math.max(1, Math.round(H * kc));
     const cc = document.createElement('canvas'); cc.width = cw; cc.height = ch;
     const cx = cc.getContext('2d', { willReadFrequently: true }); cx.drawImage(prev, 0, 0, cw, ch);
@@ -903,6 +952,8 @@ function criarSlider(cont, { nome, chave, min = -100, max = 100, passo = 1, tril
   inp.addEventListener('input', () => { if (!doc) return; set(+inp.value); sp.textContent = fv(+inp.value); d.classList.toggle('mudou', Math.abs(+inp.value - padrao) > 1e-6); pedirRender(); });
   inp.addEventListener('change', () => registrar());
   d.addEventListener('dblclick', () => { if (!doc) return; set(padrao); sync(); pedirRender(); registrar(); });
+  let ultToque = 0;
+  d.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || e.target === inp || !doc) return; const a = Date.now(); if (a - ultToque < 380) { set(padrao); sync(); pedirRender(); registrar(); ultToque = 0; } else ultToque = a; });
   d.title = 'Duplo clique para voltar ao padrão';
   cont.appendChild(d); const s = { sync, el: d }; sliders.push(s); sync(); return s;
 }
@@ -1045,6 +1096,41 @@ palco.addEventListener('wheel', e => {
   } else if (zoom > 1) { panX -= e.deltaX; panY -= e.deltaY; }
   palco.classList.toggle('mover', zoom > 1); pedirRender();
 }, { passive: false });
+/* ---------- gestos de toque (iPad): pinça = zoom, dois dedos = mover a foto ---------- */
+const toques = new Map(); let gesto = null;
+function cancelarOperacoes() {
+  if (arrRet && arrRet.tipo === 'ia') { const i = pincelIA.indexOf(arrRet.p); if (i >= 0 && arrRet.p.pts.length < 8) pincelIA.splice(i, 1); }
+  if (arrCam) {
+    if (arrCam.tipo === 'pintar') { const m = arrCam.c.masc, i = m.pinc.indexOf(arrCam.p); if (i >= 0 && arrCam.p.pts.length < 8) { m.pinc.splice(i, 1); mascMudou(arrCam.c); } }
+    else if (arrCam.orig) Object.assign(arrCam.c, arrCam.orig);
+  }
+  if (arrCorte && arrCorte.c0) est.geo.corte = arrCorte.c0;
+  arrCam = null; arrRet = null; arrCorte = null; arrasto = null; guias = []; linhaHoriz = null; palco.classList.remove('movendo');
+}
+palco.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') return;
+  toques.set(e.pointerId, [e.clientX, e.clientY]);
+  if (toques.size === 2 && doc) {
+    cancelarOperacoes();
+    const [a, b] = [...toques.values()];
+    gesto = { d0: Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1])), m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], z0: zoom, px0: panX, py0: panY };
+    e.stopPropagation(); e.preventDefault(); pedirRender();
+  } else if (gesto) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+palco.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'touch' || !toques.has(e.pointerId)) return;
+  toques.set(e.pointerId, [e.clientX, e.clientY]);
+  if (!gesto) return;
+  e.stopPropagation();
+  if (toques.size < 2 || modoCorte) return;
+  const [a, b] = [...toques.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const r = palco.getBoundingClientRect(), cx = gesto.m0[0] - r.left - r.width / 2, cy = gesto.m0[1] - r.top - (r.height - 24) / 2;
+  const z1 = clamp(gesto.z0 * d / gesto.d0, 1, 64), f = z1 / gesto.z0;
+  zoom = z1; panX = cx - (cx - gesto.px0) * f + (m[0] - gesto.m0[0]); panY = cy - (cy - gesto.py0) * f + (m[1] - gesto.m0[1]);
+  palco.classList.toggle('mover', zoom > 1); pedirRender();
+}, true);
+const fimToque = e => { if (e.pointerType !== 'touch') return; toques.delete(e.pointerId); if (gesto) { e.stopPropagation(); if (!toques.size) { gesto = null; desenharSobre(); } } };
+palco.addEventListener('pointerup', fimToque, true); palco.addEventListener('pointercancel', fimToque, true);
 function definirZoom(z) { zoom = clamp(z, 1, 64); panX = panY = 0; palco.classList.toggle('mover', zoom > 1); pedirRender(); }
 /* zoom pelo centro da tela, mantendo o ponto central no lugar */
 function zoomPor(f) {
@@ -1159,7 +1245,7 @@ function desenharSobre() {
   if (!modoCorte) { svg.innerHTML = abaAtual === 'camadas' ? svgCamadas() : abaAtual === 'retocar' ? svgRetoques() : ''; svg.style.cursor = (abaAtual === 'camadas' && ferrCam) || abaAtual === 'retocar' ? 'crosshair' : ''; return; }
   const v = lay.v, k = lay.k, cr = corteAtual();
   const x = (cr.cx - cr.w / 2 - (v.cx - v.w / 2)) * k, y = (cr.cy - cr.h / 2 - (v.cy - v.h / 2)) * k, w = cr.w * k, h = cr.h * k;
-  const W = lay.w, H = lay.h, hs = 9;
+  const W = lay.w, H = lay.h, hs = 9 * ALCA;
   let s = `<path d="M-2000 -2000H${W + 2000}V${H + 2000}H-2000Z M${x} ${y}V${y + h}H${x + w}V${y}Z" fill="rgba(0,0,0,.58)" fill-rule="evenodd"/>`;
   s += `<g stroke="rgba(255,255,255,.55)" stroke-width="1">`;
   for (let i = 1; i < 3; i++) { s += `<line x1="${x + w * i / 3}" y1="${y}" x2="${x + w * i / 3}" y2="${y + h}"/><line x1="${x}" y1="${y + h * i / 3}" x2="${x + w}" y2="${y + h * i / 3}"/>`; }
@@ -1395,12 +1481,12 @@ async function exportar(tw, th, mime, q, nome, dpi) {
   try {
     const cv = document.createElement('canvas'); m = new Motor(cv);
     let bmp = await createImageBitmap(doc.blob, { imageOrientation: 'from-image' });
-    if (Math.max(bmp.width, bmp.height) > m.max) { const k = m.max / Math.max(bmp.width, bmp.height); const b2 = await createImageBitmap(bmp, { resizeWidth: Math.round(bmp.width * k), resizeHeight: Math.round(bmp.height * k), resizeQuality: 'high' }); bmp.close(); bmp = b2; }
+    bmp = await caberNoLimite(bmp, m.max);
     m.carregar(est.remocoes.length ? comporRemocoes(bmp, bmp.width, bmp.height) : bmp); const kb = bmp.width / doc.W; bmp.close();
     const c = corteAtual(), [W0, H0] = dimsOri();
     let rw = c.w * kb, rh = c.h * kb;
     if (tw > rw) { rw = tw; rh = th; }                              /* ampliação: renderiza direto no tamanho final */
-    const lim = Math.min(m.max, 16384), kk = Math.min(1, lim / Math.max(rw, rh), Math.sqrt(180e6 / (rw * rh)));
+    const lim = Math.min(m.max, 16384), kk = Math.min(1, lim / Math.max(rw, rh), Math.sqrt(AREA_MAX / (rw * rh)));
     rw = Math.round(rw * kk); rh = Math.round(rh * kk);
     await new Promise(r => setTimeout(r, 30));
     m.desenhar({ adj: est.adj, geo: est.geo, vista: c, W0, H0, locais: locaisParaMotor(Math.min(4096, Math.max(doc.W, doc.H))), retoques: est.retoques }, rw, rh);
@@ -1422,7 +1508,25 @@ async function exportar(tw, th, mime, q, nome, dpi) {
   } catch (e) { if (e.name !== 'AbortError') toast('Não foi possível exportar: ' + (e.message || e), 7000); }
   finally { ocupado(); if (m) m.destruir(); }
 }
+const USAR_COMPARTILHAR = !window.showSaveFilePicker && TOQUE && !!navigator.canShare;
+function entregar(arquivos, titulo) {
+  return new Promise(ok => {
+    let podeComp = false; try { podeComp = !!navigator.canShare && navigator.canShare({ files: arquivos }); } catch {}
+    const nome = arquivos.length === 1 ? esc(arquivos[0].name) : arquivos.length + ' arquivos';
+    const f = dialogo(`<h3>${esc(titulo || 'Pronto!')}</h3><p style="color:var(--tx2);margin-top:-4px">${nome}</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        ${podeComp ? `<button class="bt pri" id="eComp">📤 Salvar ou compartilhar…</button><span class="nota" style="margin:0 2px 6px">No menu que abrir: <b>Salvar Imagem</b> manda para o app Fotos; <b>Salvar em Arquivos</b> escolhe uma pasta.</span>` : ''}
+        <button class="bt ${podeComp ? '' : 'pri'}" id="eBaixar">⬇ ${arquivos.length > 1 ? 'Baixar um por um' : 'Baixar o arquivo'}</button>
+        <button class="bt" id="eFechar">Fechar</button></div>`);
+    let feito = false, acabou = false; const fim = () => { if (acabou) return; acabou = true; f.remove(); ok(feito); };
+    if (podeComp) f.querySelector('#eComp').onclick = async () => { try { await navigator.share({ files: arquivos }); feito = true; fim(); } catch (e) { if (e.name !== 'AbortError') toast('Não deu para compartilhar: ' + e.message, 6000); } };
+    f.querySelector('#eBaixar').onclick = async () => { for (const a of arquivos) { baixar(a, a.name); await sleep(450); } feito = true; toast(arquivos.length > 1 ? 'Arquivos baixados.' : 'Arquivo baixado: ' + arquivos[0].name); fim(); };
+    f.querySelector('#eFechar').onclick = fim;
+    f.addEventListener('pointerdown', e => { if (e.target === f) fim(); });
+  });
+}
 async function salvarBlob(blob, nome, tipo, id, handle) {
+  if (USAR_COMPARTILHAR) { const ok = await entregar([new File([blob], nome, { type: blob.type || 'application/octet-stream' })]); return ok ? { name: nome } : null; }
   if (window.showSaveFilePicker) {
     try {
       const h = handle || await showSaveFilePicker({ id, suggestedName: nome, types: [tipo] });
@@ -1456,7 +1560,7 @@ async function salvarProjeto(como) {
     try { h = await salvarBlob(blob, nome, { description: 'Projeto do Imago', accept: { 'application/json': ['.imago'] } }, 'imago-proj', como ? null : projHandle); }
     catch (e) { h = await salvarBlob(blob, nome, { description: 'Projeto do Imago', accept: { 'application/json': ['.imago'] } }, 'imago-proj', null); }
     if (h) projHandle = h;
-    if (h || !window.showSaveFilePicker) { salvoRef = ref; salvarDepois(); return true; }
+    if (h || (!window.showSaveFilePicker && !USAR_COMPARTILHAR)) { salvoRef = ref; salvarDepois(); return true; }
     return false;
   } catch (e) { toast('Não foi possível salvar o projeto: ' + (e.message || e), 6000); return false; }
   finally { ocupado(); }
@@ -1738,7 +1842,7 @@ const camSel = () => est.camadas.find(c => c.id === selId) || null;
 async function registrarRecurso(blob, nome, id = novoId()) {
   let bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' });
   const lado = Math.max(bmp.width, bmp.height);
-  if (lado > 4096) { const k = 4096 / lado; const b2 = await createImageBitmap(bmp, { resizeWidth: Math.round(bmp.width * k), resizeHeight: Math.round(bmp.height * k), resizeQuality: 'high' }); bmp.close(); bmp = b2; }
+  if (lado > LADO_PREVIA) bmp = await caberNoLimite(bmp, LADO_PREVIA);
   recursos.set(id, { blob, nome: nome || 'imagem', bmp });
   return id;
 }
@@ -1868,11 +1972,31 @@ function desenharCamadasSobre(ctx, W, H, camadas = est.camadas) {
     else if (c.tipo === 'forma') desenharForma(ctx, c, W);
     else {
       const b = recursos.get(c.recurso).bmp, w = c.w * W, h = w * b.height / b.width; if (c.flipH) ctx.scale(-1, 1); ctx.imageSmoothingQuality = 'high';
-      if (c.brilho || c.contraste || c.saturacao || c.desfoque) ctx.filter = `brightness(${1 + c.brilho / 100}) contrast(${1 + c.contraste / 100}) saturate(${1 + c.saturacao / 100}) blur(${(c.desfoque / 100 * W * .02).toFixed(2)}px)`;
-      ctx.drawImage(b, -w / 2, -h / 2, w, h);
+      let fonteImg = b;
+      if (c.brilho || c.contraste || c.saturacao || c.desfoque) {
+        if (SUPORTA_FILTRO) ctx.filter = `brightness(${1 + c.brilho / 100}) contrast(${1 + c.contraste / 100}) saturate(${1 + c.saturacao / 100}) blur(${(c.desfoque / 100 * W * .02).toFixed(2)}px)`;
+        else fonteImg = imagemComFiltro(c, b);
+      }
+      ctx.drawImage(fonteImg, -w / 2, -h / 2, w, h);
     }
     ctx.restore();
   }
+}
+/* brilho/contraste/saturação/desfoque feitos “à mão” para o Safari (que não tem ctx.filter) */
+const cacheFiltro = new Map();
+function imagemComFiltro(c, b) {
+  const chave = [c.recurso, c.brilho, c.contraste, c.saturacao, c.desfoque].join('|'); let r = cacheFiltro.get(chave); if (r) return r;
+  const k = Math.min(1, 1600 / Math.max(b.width, b.height)), w = Math.max(1, Math.round(b.width * k)), h = Math.max(1, Math.round(b.height * k));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(b, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h), p = d.data, br = 1 + c.brilho / 100, ct = 1 + c.contraste / 100, sa = 1 + c.saturacao / 100;
+  for (let i = 0; i < p.length; i += 4) {
+    let R = p[i] * br, G = p[i + 1] * br, B = p[i + 2] * br;
+    R = (R - 128) * ct + 128; G = (G - 128) * ct + 128; B = (B - 128) * ct + 128;
+    const l = .2126 * R + .7152 * G + .0722 * B; p[i] = l + (R - l) * sa; p[i + 1] = l + (G - l) * sa; p[i + 2] = l + (B - l) * sa;
+  }
+  x.putImageData(d, 0, 0);
+  if (c.desfoque > 0) { const f = 1 / (1 + c.desfoque / 6), s = document.createElement('canvas'); s.width = Math.max(1, Math.round(w * f)); s.height = Math.max(1, Math.round(h * f)); const sx = s.getContext('2d'); sx.imageSmoothingQuality = 'high'; sx.drawImage(cv, 0, 0, s.width, s.height); x.clearRect(0, 0, w, h); x.imageSmoothingQuality = 'high'; x.drawImage(s, 0, 0, w, h); }
+  if (cacheFiltro.size > 24) cacheFiltro.clear(); cacheFiltro.set(chave, cv); return cv;
 }
 const temSobreposicao = () => est.camadas.some(c => c.visivel && c.tipo !== 'ajuste');
 
@@ -1894,23 +2018,23 @@ function svgCamadas() {
     const cantos = [P(-hw, -hh), P(hw, -hh), P(hw, hh), P(-hw, hh)];
     s += `<polygon points="${cantos.map(p => p.join(',')).join(' ')}" fill="transparent" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="5 4" data-h="mover" style="cursor:move"/>`;
     const topo = P(0, -hh), rp = P(0, -hh - 28);
-    s += `<line x1="${topo[0]}" y1="${topo[1]}" x2="${rp[0]}" y2="${rp[1]}" stroke="#C9A227" stroke-width="1.5" pointer-events="none"/><circle cx="${rp[0]}" cy="${rp[1]}" r="7" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="rot" style="cursor:grab"><title>Girar (Shift = de 15 em 15°)</title></circle>`;
+    s += `<line x1="${topo[0]}" y1="${topo[1]}" x2="${rp[0]}" y2="${rp[1]}" stroke="#C9A227" stroke-width="1.5" pointer-events="none"/><circle cx="${rp[0]}" cy="${rp[1]}" r="${7 * ALCA}" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="rot" style="cursor:grab"><title>Girar (Shift = de 15 em 15°)</title></circle>`;
     const alcas = { nw: [-hw, -hh], ne: [hw, -hh], se: [hw, hh], sw: [-hw, hh] };
     if (c.tipo !== 'imagem') { alcas.e = [hw, 0]; alcas.w = [-hw, 0]; }
     if (c.tipo === 'forma') { alcas.n = [0, -hh]; alcas.s = [0, hh]; }
-    for (const [n, [lx, ly]] of Object.entries(alcas)) { const [x, y] = P(lx, ly); s += `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="${n}" style="cursor:pointer"/>`; }
+    for (const [n, [lx, ly]] of Object.entries(alcas)) { const [x, y] = P(lx, ly); const a = 6 * ALCA; s += `<rect x="${x - a}" y="${y - a}" width="${a * 2}" height="${a * 2}" rx="2" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="${n}" style="cursor:pointer"/>`; }
   }
   if (c && c.tipo === 'ajuste' && c.visivel) {
     const m = c.masc;
     if (m.forma === 'linear' && m.linear) {
       const a = fonteParaTela([m.linear.x1, m.linear.y1]), z = fonteParaTela([m.linear.x2, m.linear.y2]), dx = z[0] - a[0], dy = z[1] - a[1], d = Math.hypot(dx, dy) || 1, px = -dy / d * 3000, py = dx / d * 3000;
       s += `<line x1="${a[0] - px}" y1="${a[1] - py}" x2="${a[0] + px}" y2="${a[1] + py}" stroke="#fff" stroke-width="1.5" opacity=".85" pointer-events="none"/><line x1="${z[0] - px}" y1="${z[1] - py}" x2="${z[0] + px}" y2="${z[1] + py}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5" opacity=".85" pointer-events="none"/><line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}" stroke="#C9A227" stroke-width="2" pointer-events="none"/>`;
-      s += `<circle cx="${a[0]}" cy="${a[1]}" r="8" fill="#C9A227" stroke="#fff" stroke-width="2" data-h="m-l1" style="cursor:move"><title>Efeito total aqui</title></circle><circle cx="${z[0]}" cy="${z[1]}" r="8" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="m-l2" style="cursor:move"><title>O efeito some aqui</title></circle>`;
+      s += `<circle cx="${a[0]}" cy="${a[1]}" r="${8 * ALCA}" fill="#C9A227" stroke="#fff" stroke-width="2" data-h="m-l1" style="cursor:move"><title>Efeito total aqui</title></circle><circle cx="${z[0]}" cy="${z[1]}" r="${8 * ALCA}" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="m-l2" style="cursor:move"><title>O efeito some aqui</title></circle>`;
     }
     if (m.forma === 'radial' && m.radial) {
       const cc = fonteParaTela([m.radial.cx, m.radial.cy]), R = m.radial.r * Math.max(doc.W, doc.H) * lay.k, Ri = R * (1 - clamp(num(m.radial.suav, 50) / 100, 0, 1));
       s += `<circle cx="${cc[0]}" cy="${cc[1]}" r="${R}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5" pointer-events="none"/><circle cx="${cc[0]}" cy="${cc[1]}" r="${Ri}" fill="none" stroke="#fff" stroke-width="1" opacity=".6" pointer-events="none"/>`;
-      s += `<circle cx="${cc[0]}" cy="${cc[1]}" r="8" fill="#C9A227" stroke="#fff" stroke-width="2" data-h="m-rc" style="cursor:move"/><circle cx="${cc[0] + R}" cy="${cc[1]}" r="7" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="m-rr" style="cursor:ew-resize"/>`;
+      s += `<circle cx="${cc[0]}" cy="${cc[1]}" r="${8 * ALCA}" fill="#C9A227" stroke="#fff" stroke-width="2" data-h="m-rc" style="cursor:move"/><circle cx="${cc[0] + R}" cy="${cc[1]}" r="${7 * ALCA}" fill="#fff" stroke="#C9A227" stroke-width="2" data-h="m-rr" style="cursor:ew-resize"/>`;
     }
   }
   guias.forEach(g => { s += g.v ? `<line x1="${g.p}" y1="-4000" x2="${g.p}" y2="4000" stroke="#E5484D" stroke-width="1" pointer-events="none"/>` : `<line x1="-4000" y1="${g.p}" x2="4000" y2="${g.p}" stroke="#E5484D" stroke-width="1" pointer-events="none"/>`; });
@@ -2356,19 +2480,20 @@ function retDown(e, x, y) {
     const pz = { tam: num(retP.tamIA, 4) / 100, pts: [pontoFonte(x, y)] }; pincelIA.push(pz);
     arrRet = { tipo: 'ia', p: pz, ult: [x, y] }; svg.setPointerCapture(e.pointerId); desenharSobre(); return;
   }
-  criarRetoque(x, y);
+  arrRet = { tipo: 'novo', x0: x, y0: y }; svg.setPointerCapture(e.pointerId);
 }
 function retMove(e, x, y) {
   if (!arrRet) { cursorRet = [x, y]; desenharSobre(); return; }
   const a = arrRet;
   if (a.tipo === 'pan') { panX = a.px + e.clientX - a.x; panY = a.py + e.clientY - a.y; pedirRender(); return; }
+  if (a.tipo === 'novo') { cursorRet = [x, y]; desenharSobre(); return; }
   if (a.tipo === 'ia') { cursorRet = [x, y]; if (Math.hypot(x - a.ult[0], y - a.ult[1]) >= 2) { a.ult = [x, y]; a.p.pts.push(pontoFonte(x, y)); } desenharSobre(); return; }
   const p = pontoFonte(x, y), du = p[0] - a.p0[0], dv = p[1] - a.p0[1];
   if (a.tipo === 'rd') { a.r.d = [clamp(a.d0[0] + du, 0, 1), clamp(a.d0[1] + dv, 0, 1)]; if (a.r.tipo === 2) a.r.s = a.r.d.slice(); else a.r.s = [clamp(a.s0[0] + du, 0, 1), clamp(a.s0[1] + dv, 0, 1)]; }
   else a.r.s = [clamp(a.s0[0] + du, 0, 1), clamp(a.s0[1] + dv, 0, 1)];
   pedirRender();
 }
-function retUp() { const a = arrRet; arrRet = null; if (a && a.tipo === 'ia') { pintarRetocar(); desenharSobre(); return; } if (a && a.tipo !== 'pan') registrar(); desenharSobre(); }
+function retUp() { const a = arrRet; arrRet = null; if (a && a.tipo === 'novo') { criarRetoque(a.x0, a.y0); return; } if (a && a.tipo === 'ia') { pintarRetocar(); desenharSobre(); return; } if (a && a.tipo !== 'pan') registrar(); desenharSobre(); }
 /* ---------- painel da aba Retocar ---------- */
 function pintarRetocar() {
   const box = $('#cRetocar');
@@ -2458,8 +2583,9 @@ function comporRemocoes(base, W, H) {
     const t = document.createElement('canvas'); t.width = pw; t.height = ph; const tx = t.getContext('2d');
     tx.imageSmoothingQuality = 'high'; tx.drawImage(rec.bmp, 0, 0, pw, ph);
     const m = document.createElement('canvas'); m.width = pw; m.height = ph; const mx = m.getContext('2d');
-    const pena = Math.max(1.5, L * .004); mx.filter = `blur(${pena.toFixed(1)}px)`;
-    desenharPinceladasIA(mx, r.pinc, px, py, W, H, L, pena * 2.5);
+    const pena = Math.max(1.5, L * .004);
+    if (SUPORTA_FILTRO) { mx.filter = `blur(${pena.toFixed(1)}px)`; desenharPinceladasIA(mx, r.pinc, px, py, W, H, L, pena * 2.5); }
+    else { mx.globalAlpha = .3; for (let i = 4; i >= 0; i--) desenharPinceladasIA(mx, r.pinc, px, py, W, H, L, pena * (1.5 + i)); mx.globalAlpha = 1; desenharPinceladasIA(mx, r.pinc, px, py, W, H, L, pena); }
     tx.globalCompositeOperation = 'destination-in'; tx.drawImage(m, 0, 0);
     x.drawImage(t, px, py);
   }
@@ -2482,7 +2608,7 @@ async function removerComIA() {
   iaOcupada = true; ocupado('Removendo com IA… (leva alguns segundos)');
   let full = null;
   try {
-    full = await createImageBitmap(doc.blob, { imageOrientation: 'from-image' });
+    full = await caberNoLimite(await createImageBitmap(doc.blob, { imageOrientation: 'from-image' }), 16384);
     const W = full.width, H = full.height, L = Math.max(W, H);
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const p of pincelIA) { const r = p.tam * L / 2; for (const [u, v] of p.pts) { x0 = Math.min(x0, u * W - r); y0 = Math.min(y0, v * H - r); x1 = Math.max(x1, u * W + r); y1 = Math.max(y1, v * H + r); } }
@@ -2580,7 +2706,7 @@ function abrirLote() {
   };
 }
 async function processarLote(arquivos, pasta, op) {
-  let parar = false, ok = 0; const falhas = [];
+  let parar = false, ok = 0; const falhas = [], coletados = [], coletar = !pasta && USAR_COMPARTILHAR;
   const p = dialogo(`<h3>Edição em lote</h3><p id="lpTx" style="color:var(--tx2)">Preparando…</p>
     <div style="height:8px;background:var(--painel3);border-radius:5px;overflow:hidden"><div id="lpBar" style="height:100%;width:0;background:var(--ouro);transition:width .2s"></div></div>
     <div class="acoes"><button class="bt" id="lpParar">Parar</button></div>`);
@@ -2598,12 +2724,12 @@ async function processarLote(arquivos, pasta, op) {
     try {
       let bmp = await createImageBitmap(a, { imageOrientation: 'from-image' });
       const W = bmp.width, H = bmp.height;
-      if (Math.max(W, H) > m.max) { const k = m.max / Math.max(W, H), b2 = await createImageBitmap(bmp, { resizeWidth: Math.round(W * k), resizeHeight: Math.round(H * k), resizeQuality: 'high' }); bmp.close(); bmp = b2; }
+      bmp = await caberNoLimite(bmp, m.max);
       const adj = op.luz ? clone(base.adj) : adjZero();
       if (op.auto) Object.assign(adj, luzAutomatica(luminanciasDe(bmp)));
       m.carregar(bmp); const kb = bmp.width / W; bmp.close();
       const c = { cx: 0, cy: 0, w: W, h: H }; if (r) { if (W / H > r) c.w = H * r; else c.h = W / r; }
-      let rw = c.w * kb, rh = c.h * kb; const kk = Math.min(1, Math.min(m.max, 16384) / Math.max(rw, rh), Math.sqrt(120e6 / (rw * rh)));
+      let rw = c.w * kb, rh = c.h * kb; const kk = Math.min(1, Math.min(m.max, 16384) / Math.max(rw, rh), Math.sqrt(Math.min(120e6, AREA_MAX) / (rw * rh)));
       rw = Math.round(rw * kk); rh = Math.round(rh * kk);
       m.desenhar({ adj, geo: { ...geoZero(), corte: c }, vista: c, W0: W, H0: H, locais: [], retoques: [] }, rw, rh);
       let img = cv;
@@ -2614,14 +2740,20 @@ async function processarLote(arquivos, pasta, op) {
       if (jpeg) blob = await fixarDpiJpeg(blob, 72);
       const nome = a.name.replace(/\.[^.]+$/, '') + (op.suf || '') + ext;
       if (pasta) { const fh = await pasta.getFileHandle(nome, { create: true }); const w = await fh.createWritable(); await w.write(blob); await w.close(); }
-      else { const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = nome; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); await new Promise(z => setTimeout(z, 350)); }
+      else if (coletar) coletados.push(new File([blob], nome, { type: blob.type }));
+      else { baixar(blob, nome); await sleep(350); }
       ok++;
     } catch (e) { falhas.push(a.name); }
   }
   m.destruir();
   p.querySelector('#lpBar').style.width = '100%';
   p.querySelector('#lpTx').innerHTML = `<b style="color:var(--tx)">${ok} foto${ok === 1 ? '' : 's'} exportada${ok === 1 ? '' : 's'}</b>${pasta ? ` na pasta <b style="color:var(--tx)">${esc(pasta.name)}</b>` : ' (Downloads)'}.` + (falhas.length ? `<br><span style="color:var(--perigo)">Não consegui abrir: ${falhas.map(esc).join(', ')}</span>` : '') + (parar ? '<br>Parado antes do fim.' : '');
-  const b = p.querySelector('#lpParar'); b.disabled = false; b.textContent = 'Fechar'; b.classList.add('pri'); b.onclick = () => p.remove();
+  const b = p.querySelector('#lpParar'); b.disabled = false; b.textContent = 'Fechar'; b.onclick = () => p.remove();
+  if (coletados.length) {
+    p.querySelector('#lpTx').innerHTML = p.querySelector('#lpTx').innerHTML.replace(' (Downloads)', '');
+    const s = document.createElement('button'); s.className = 'bt pri'; s.textContent = `📤 Salvar as ${coletados.length} fotos…`;
+    s.onclick = () => { p.remove(); entregar(coletados, 'Fotos prontas'); }; b.before(s);
+  } else b.classList.add('pri');
 }
 
 /* =====================================================================
@@ -2665,8 +2797,8 @@ function trocarFundoArteDepois() { clearTimeout(fundoT); fundoT = setTimeout(tro
 async function trocarFundoArte() {
   if (!doc || !doc.arte) return;
   const cv = desenharFundo(doc.W, doc.H, doc.arte), blob = await blobDe(cv);
-  let prev = await createImageBitmap(cv); const lado = Math.max(doc.W, doc.H), lim = Math.min(4096, motor.max);
-  if (lado > lim) { const k = lim / lado, p2 = await createImageBitmap(cv, { resizeWidth: Math.round(doc.W * k), resizeHeight: Math.round(doc.H * k), resizeQuality: 'high' }); prev.close(); prev = p2; }
+  let prev = await createImageBitmap(cv); const lado = Math.max(doc.W, doc.H), lim = Math.min(LADO_PREVIA, motor.max);
+  if (lado > lim) { const k = lim / lado, p2 = await redimensionarBitmap(cv, doc.W * k, doc.H * k); prev.close(); prev = p2; }
   try { doc.prev.close(); } catch {}
   doc.blob = blob; doc.prev = prev; motor.carregar(prev); motorAux.carregar(prev); chaveFonte = null;
   const kc = Math.min(1, 512 / lado), cc = document.createElement('canvas'); cc.width = Math.max(1, Math.round(doc.W * kc)); cc.height = Math.max(1, Math.round(doc.H * kc));
@@ -2713,6 +2845,10 @@ const AJUDA = [
    <p><b>Pedidos que funcionam melhor</b> dizem <b>para onde vai</b> a foto e <b>o clima</b> que você quer: “Vai para o feed do Instagram; quero algo quente e acolhedor, com o rosto bem iluminado”, “Foto do batismo para o telão: corrija a luz amarela e escureça o fundo”.</p>
    <p>Ele ajusta luz, cor, corte, ângulo e perspectiva, cria ajustes por região e textos, e ajusta fotos em camada. Ainda <b>não altera</b> camadas que já existem nem faz retoques — mas pode apontar onde estão as manchas para você retocar.</p>
    <p>Numa <b>arte em branco</b>, o tratamento da foto pelo Claude é mais simples. Para um tratamento completo, abra a foto com “Abrir foto”.</p>`],
+  ['No iPad', `<p><b>Pinça</b> com dois dedos aproxima e afasta; <b>arrastar com dois dedos</b> move a foto aproximada — em qualquer aba. Com um dedo você corta, pinta, retoca e move as camadas.</p>
+   <p><b>Duplo toque</b> no nome ou no número de um controle volta ao padrão. Em pé (retrato), o painel fica embaixo da foto; deitado, à direita — arraste a borda dele para alargar.</p>
+   <p><b>Salvar projeto</b>, <b>Exportar</b> e o <b>Lote</b> abrem o menu <b>Compartilhar</b>: <b>Salvar Imagem</b> manda para o app Fotos; <b>Salvar em Arquivos</b> escolhe uma pasta (no iCloud Drive, o projeto .imago abre também no Mac). Para abrir um projeto, use “Abrir projeto” e escolha o arquivo no app Arquivos.</p>
+   <p>Para usar como app: no Safari, toque em <b>Compartilhar → Adicionar à Tela de Início</b>. O iPad tem menos memória que o Mac: fotos muito grandes são reduzidas a cerca de 16 megapixels ao exportar.</p>`],
   ['Atalhos de teclado', `<p><b>⌘O</b> abrir foto · <b>⇧⌘O</b> abrir projeto · <b>⌘N</b> nova arte · <b>⌘S</b> salvar · <b>⇧⌘S</b> salvar como · <b>⌘E</b> exportar · <b>⌘W</b> fechar</p>
    <p><b>⌘Z</b> desfazer · <b>⇧⌘Z</b> refazer · segure <b>\\</b> para ver o antes</p>
    <p>Abas: <b>A</b> ajustar · <b>C</b> cortar · <b>R</b> retocar · <b>L</b> camadas · <b>Esc</b> sai da ferramenta</p>
