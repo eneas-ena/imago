@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;700&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
-<script src="porteiro.js" data-app="Imago" data-versao="1.2.1" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
+<script src="porteiro.js" data-app="Imago" data-versao="1.3.0" data-protege="https://imago-ia.eneaspr.workers.dev"></script>
 <style>
 :root{--bg:#141518;--painel:#1C1D21;--painel2:#232429;--painel3:#2B2C32;--linha:#34353C;--tx:#ECE9E2;--tx2:#A7A49D;--tx3:#6F6D69;--ouro:#C9A227;--ouro2:#E2C25A;--navy:#16233F;--palco:#0F1012;--perigo:#D9694F;--ok:#62AE7E;--sombra:0 12px 34px rgba(0,0,0,.5);--xadrez1:#1a1b1e;--xadrez2:#222327}
 [data-tema=claro]{--bg:#E7E5E0;--painel:#F8F7F4;--painel2:#F0EEEA;--painel3:#E6E3DD;--linha:#D8D4CB;--tx:#1D2230;--tx2:#5C5A55;--tx3:#8F8B83;--ouro:#A38110;--ouro2:#C9A227;--palco:#CFCDC8;--sombra:0 12px 30px rgba(0,0,0,.16);--xadrez1:#d9d7d2;--xadrez2:#cfccc6}
@@ -179,6 +179,8 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
 .dlg .duas{display:flex;gap:6px;align-items:center}
 .dlg ul{padding-left:18px;color:var(--tx2);margin:6px 0}
 .dlg.largo{max-width:640px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0 0;color:var(--tx);cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--ouro)}
 .ajuda details{border:1px solid var(--linha);border-radius:11px;margin:8px 0;background:var(--painel2)}
 .ajuda summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--tx);list-style:none}
 .ajuda summary::-webkit-details-marker{display:none}
@@ -212,6 +214,7 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
   <button class="bt ic" id="b100" title="Tamanho real, 100% (1)" disabled>1:1</button>
   <span id="zoomTx"></span>
   <span class="flex"></span>
+  <button class="bt" id="bLote" title="Aplicar estes ajustes em várias fotos e exportar todas" disabled>⧉ <span class="esconde-estreito">Lote</span></button>
   <button class="bt pri" id="bExportar" title="Exportar imagem (⌘E)" disabled>⬇ Exportar</button>
   <span class="ver" id="versao"></span>
   <button class="bt ic" id="bTema" title="Modo claro / escuro"></button>
@@ -273,9 +276,10 @@ input[type=color]{width:34px;height:26px;border:1px solid var(--linha);border-ra
    Fase 1: corte, rotação, luz, cor, misturador, nitidez, vinheta,
    estilos, exportação, projeto salvo no Mac e chat com o Claude.
    ===================================================================== */
-const APP_VERSION = '1.2.1';            // manter igual ao data-versao do porteiro.js
+const APP_VERSION = '1.3.0';            // manter igual ao data-versao do porteiro.js
 const WORKER = 'https://imago-ia.eneaspr.workers.dev';   // Worker do Claude (o porteiro entrega o login a ele)
 const VERSOES = [
+  ['1.3.0', 'Fase 4 — Remover objeto com IA (Stability) na aba Retocar: pinte por cima e o app reconstrói o fundo, sem perder resolução; e Edição em lote (botão ⧉ Lote): copia os ajustes de uma foto para várias e exporta todas para uma pasta do Mac.'],
   ['1.2.1', 'Barra de zoom visível sobre a foto (−, +, menu de porcentagens, encaixar), atalhos ⌘+ / ⌘− / ⌘0, e o painel da direita com largura ajustável (arraste a borda; duplo clique volta ao normal).'],
   ['1.2.0', 'Fase 3 — aba Retocar (pincel corretor que imita a pele em volta, carimbo e olhos vermelhos, com marcadores arrastáveis), correção de perspectiva vertical e horizontal na aba Cortar (com grade de apoio), e o botão de Ajuda com o guia de uso.'],
   ['1.1.2', 'Claude: respostas mais curtas e sempre lidas corretamente (sem o código aparecendo), e agora ele ajusta também as fotos e logos em camada (brilho, contraste, saturação, desfoque) — inclusive na arte em branco.'],
@@ -323,16 +327,17 @@ const CHAVES_AJ = ['exposicao', 'contraste', 'realces', 'sombras', 'brancos', 'p
 function adjZero() { const a = {}; CHAVES_AJ.forEach(k => a[k] = 0); a.mix = {}; CORES.forEach(([k]) => a.mix[k] = { h: 0, s: 0, l: 0 }); return a; }
 function geoZero() { return { rot90: 0, flipH: false, flipV: false, angulo: 0, persV: 0, persH: 0, corte: null, proporcao: 'livre' }; }
 function normalizarEstado(e) {
-  const z = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [] };
+  const z = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [], remocoes: [] };
   if (e && e.adj) { CHAVES_AJ.forEach(k => { if (typeof e.adj[k] === 'number') z.adj[k] = e.adj[k]; }); if (e.adj.mix) CORES.forEach(([k]) => { const m = e.adj.mix[k]; if (m) ['h', 's', 'l'].forEach(c => { if (typeof m[c] === 'number') z.adj.mix[k][c] = m[c]; }); }); }
   if (e && e.geo) Object.assign(z.geo, e.geo);
   z.camadas = (e && Array.isArray(e.camadas) ? e.camadas : []).map(normalizarCamada).filter(Boolean);
   z.retoques = (e && Array.isArray(e.retoques) ? e.retoques : []).map(normalizarRetoque).filter(Boolean);
+  z.remocoes = (e && Array.isArray(e.remocoes) ? e.remocoes : []).map(normalizarRemocao).filter(Boolean);
   return z;
 }
 
 let doc = null;     // { nome, mime, blob, W, H, prev (ImageBitmap reduzido), cpu {w,h,data} }
-let est = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [] };
+let est = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [], remocoes: [] };
 
 /* ---------- geometria ---------- */
 function dimsOri() { return est.geo.rot90 % 2 ? [doc.H, doc.W] : [doc.W, doc.H]; }
@@ -708,6 +713,7 @@ let rafPend = false;
 function pedirRender() { if (!rafPend) { rafPend = true; requestAnimationFrame(() => { rafPend = false; renderizar(); }); } }
 function renderizar() {
   if (!doc || !motor) return;
+  atualizarFonte();
   lay = calcularLayout();
   const q = $('#quadro'); q.style.display = 'block';
   q.style.left = lay.left + 'px'; q.style.top = lay.top + 'px'; q.style.width = lay.w + 'px'; q.style.height = lay.h + 'px';
@@ -813,11 +819,11 @@ async function fecharDoc() {
   if (!doc || !(await podeSubstituir())) return;
   try { doc.prev.close(); } catch {}
   recursos.forEach(r => { try { r.bmp.close(); } catch {} }); recursos.clear(); mascCache.clear();
-  doc = null; est = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [] }; selRet = null; hist = []; hi = -1; botoesHist(); salvoRef = null;
+  doc = null; est = { adj: adjZero(), geo: geoZero(), camadas: [], retoques: [], remocoes: [] }; selRet = null; pincelIA = []; chaveFonte = null; hist = []; hi = -1; botoesHist(); salvoRef = null;
   selId = null; ferrCam = null; verMascara = false; chat = []; pintarChat(); projHandle = null; zoom = 1; panX = panY = 0;
   if (abaAtual !== 'ajustar') mudarAba('ajustar');
   $('#quadro').style.display = 'none'; $('#tela2').style.display = 'none'; svg.innerHTML = ''; $('#vazio').style.display = '';
-  ['#bProjSalvar', '#bFechar', '#bAntes', '#bEncaixar', '#b100', '#bExportar'].forEach(s => $(s).disabled = true);
+  ['#bProjSalvar', '#bFechar', '#bAntes', '#bEncaixar', '#b100', '#bExportar', '#bLote'].forEach(s => $(s).disabled = true);
   histDados = null; desenharHistograma(); atualizarRodape(); sincronizarUI(); pintarCorte();
   idb.set('foto', null); idb.set('estado', null); idb.set('recursos', {});
   document.title = 'Imago';
@@ -841,7 +847,7 @@ async function carregarFoto(blob, nome, estado, manterChat, recDados, arte) {
     const cx = cc.getContext('2d', { willReadFrequently: true }); cx.drawImage(prev, 0, 0, cw, ch);
     if (doc && doc.prev) try { doc.prev.close(); } catch {}
     doc = { nome: nome || 'foto', mime: blob.type || 'image/jpeg', blob, W, H, prev, cpu: { w: cw, h: ch, data: cx.getImageData(0, 0, cw, ch).data }, arte: arte || null };
-    motor.carregar(prev); motorAux.carregar(prev);
+    motor.carregar(prev); motorAux.carregar(prev); chaveFonte = null; pincelIA = [];
     recursos.forEach(r => { try { r.bmp.close(); } catch {} }); recursos.clear(); mascCache.clear();
     for (const [id, r] of Object.entries(recDados || {})) { try { await registrarRecurso(r.blob, r.nome, id); } catch {} }
     selId = null; ferrCam = null; verMascara = false; selRet = null;
@@ -852,7 +858,7 @@ async function carregarFoto(blob, nome, estado, manterChat, recDados, arte) {
     if (!manterChat) { chat = []; pintarChat(); }
     projHandle = null;
     $('#vazio').style.display = 'none';
-    ['#bProjSalvar', '#bFechar', '#bAntes', '#bEncaixar', '#b100', '#bExportar'].forEach(s => $(s).disabled = false);
+    ['#bProjSalvar', '#bFechar', '#bAntes', '#bEncaixar', '#b100', '#bExportar', '#bLote'].forEach(s => $(s).disabled = false);
     sincronizarUI(); pedirRender(); estilosSujos = true; if (abaAtual === 'estilos') pintarEstilos();
     idb.set('foto', { blob, nome: doc.nome, arte: doc.arte }); salvarRecursosIDB(); salvarDepois();
     if (abaAtual === 'camadas') pintarCamadas();
@@ -961,18 +967,7 @@ function amostra() {
 }
 function autoLuz() {
   if (!doc) return;
-  const { L } = amostra(), s = [...L].sort((a, b) => a - b), q = p => s[Math.min(s.length - 1, Math.floor(s.length * p))];
-  const med = q(.5), medLin = Math.pow(Math.max(.01, med), 2.2);
-  let ev = clamp(Math.log2(0.18 / medLin) * 0.65, -2, 2); ev = Math.round(ev * 20) / 20;
-  const k = Math.pow(2, ev / 2.2), p1 = q(.01) * k, p10 = q(.1) * k, p90 = q(.9) * k, p99 = q(.99) * k;
-  const a = est.adj;
-  a.exposicao = ev;
-  a.brancos = Math.round(clamp((0.97 - p99) * 200, -30, 50));
-  a.pretos = Math.round(clamp(-(p1 - 0.02) * 250, -40, 20));
-  a.contraste = Math.round(clamp((0.62 - (p90 - p10)) * 60, -10, 30));
-  const escuros = L.filter(v => v * k < 0.1).length / L.length, estour = L.filter(v => v * k > 0.96).length / L.length;
-  a.sombras = escuros > .18 ? Math.round(clamp(escuros * 90, 10, 45)) : 0;
-  a.realces = estour > .02 ? -Math.round(clamp(estour * 600, 15, 60)) : 0;
+  Object.assign(est.adj, luzAutomatica(amostra().L));
   sincronizarUI(); pedirRender(); registrar();
   toast('Luz ajustada automaticamente. Refine à vontade ou peça a opinião do Claude.');
 }
@@ -1401,7 +1396,7 @@ async function exportar(tw, th, mime, q, nome, dpi) {
     const cv = document.createElement('canvas'); m = new Motor(cv);
     let bmp = await createImageBitmap(doc.blob, { imageOrientation: 'from-image' });
     if (Math.max(bmp.width, bmp.height) > m.max) { const k = m.max / Math.max(bmp.width, bmp.height); const b2 = await createImageBitmap(bmp, { resizeWidth: Math.round(bmp.width * k), resizeHeight: Math.round(bmp.height * k), resizeQuality: 'high' }); bmp.close(); bmp = b2; }
-    m.carregar(bmp); const kb = bmp.width / doc.W; bmp.close();
+    m.carregar(est.remocoes.length ? comporRemocoes(bmp, bmp.width, bmp.height) : bmp); const kb = bmp.width / doc.W; bmp.close();
     const c = corteAtual(), [W0, H0] = dimsOri();
     let rw = c.w * kb, rh = c.h * kb;
     if (tw > rw) { rw = tw; rh = th; }                              /* ampliação: renderiza direto no tamanho final */
@@ -1439,6 +1434,7 @@ async function salvarBlob(blob, nome, tipo, id, handle) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Arquivo baixado: ' + nome); return null;
 }
 $('#bExportar').onclick = abrirExportar;
+$('#bLote').onclick = () => abrirLote();
 
 /* =====================================================================
    PROJETO (.imago) salvo no Mac
@@ -1450,7 +1446,7 @@ async function salvarProjeto(como) {
   const ref = JSON.stringify(est);
   ocupado('Salvando o projeto…');
   try {
-    const usados = new Set(est.camadas.filter(c => c.tipo === 'imagem').map(c => c.recurso)), recs = {};
+    const usados = new Set([...est.camadas.filter(c => c.tipo === 'imagem').map(c => c.recurso), ...est.remocoes.map(r => r.recurso)]), recs = {};
     for (const id of usados) { const r = recursos.get(id); if (r) recs[id] = { nome: r.nome, imagem: await blobParaDataURL(r.blob) }; }
     const dados = { arte: doc.arte || null, app: 'Imago', formato: 2, versao: APP_VERSION, salvo: new Date().toISOString(), nome: doc.nome, mime: doc.mime, estado: est, imagem: await blobParaDataURL(doc.blob), recursos: recs };
     const blob = new Blob([JSON.stringify(dados)], { type: 'application/json' });
@@ -1513,7 +1509,8 @@ Regras:
 - "imagens" (opcional): ajustes nas fotos/logos que estão como CAMADA de imagem, cada um {"id":"<id da camada>","brilho":0,"contraste":0,"saturacao":0,"desfoque":0} com valores finais de -100 a 100 (desfoque de 0 a 100; saturacao -100 = preto e branco). Os ids vêm nos valores atuais. Esses são os únicos ajustes possíveis numa foto em camada.
 - As demais camadas que já existem vêm listadas nos valores atuais; você ainda não consegue alterá-las, só criar novas.
 - Retoques de manchas, espinhas, reflexos e olhos vermelhos o Bispo faz à mão na aba "Retocar" (pincel corretor, carimbo, olhos vermelhos): você pode apontar ONDE estão os defeitos e recomendar essa aba, mas não consegue aplicá-los.
-- Se o pedido exigir algo que o app ainda não faz (remover objetos grandes com IA, seleção automática de pessoas ou do céu), diga com franqueza que essa função chega nas próximas fases e sugira o que dá para fazer agora (por exemplo, um gradiente ou um radial).`;
+- Para apagar pessoas ou objetos que distraem, o Bispo usa "✨ Remover objeto com IA" na aba Retocar (ele pinta por cima): recomende essa ferramenta e diga exatamente o que apagar, mas você não aplica.
+- Se o pedido exigir algo que o app ainda não faz (seleção automática de pessoas ou do céu), diga com franqueza que essa função chega nas próximas fases e sugira o que dá para fazer agora (por exemplo, um gradiente ou um radial).`;
 function pintarChips() { $('#chips').innerHTML = CHIPS.map(c => `<button>${esc(c)}</button>`).join(''); $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) enviarChat(b.textContent); }; }
 const NOMES_AJ = { exposicao: 'Exposição', contraste: 'Contraste', realces: 'Realces', sombras: 'Sombras', brancos: 'Brancos', pretos: 'Pretos', clareza: 'Clareza', temperatura: 'Temperatura', matiz: 'Matiz', vibracao: 'Vibração', saturacao: 'Saturação', nitidez: 'Nitidez', vinheta: 'Vinheta' };
 const NOMES_MIX = { h: 'matiz', s: 'saturação', l: 'luminância' };
@@ -1860,8 +1857,8 @@ function desenharForma(ctx, c, W) {
   ctx.fillStyle = fill; ctx.fill();
   if (c.borda.on && c.borda.esp > 0) { ctx.strokeStyle = c.borda.cor; ctx.lineWidth = c.borda.esp * k; ctx.stroke(); }
 }
-function desenharCamadasSobre(ctx, W, H) {
-  for (const c of est.camadas) {
+function desenharCamadasSobre(ctx, W, H, camadas = est.camadas) {
+  for (const c of camadas) {
     if (!c.visivel || c.tipo === 'ajuste') continue;
     if (c.tipo === 'imagem' && !(recursos.get(c.recurso) || {}).bmp) continue;
     if (c.tipo === 'texto') garantirFonte(c);
@@ -2336,6 +2333,12 @@ function svgRetoques() {
     s += `<circle cx="${d[0]}" cy="${d[1]}" r="${R}" fill="rgba(0,0,0,.001)" stroke="${cor}" stroke-width="${lw}" data-h="rd-${r.id}" style="cursor:move"><title>${TIPOS_RET[r.tipo][1].slice(2)} — arraste para mover</title></circle>`;
     if (sel) s += `<circle cx="${d[0]}" cy="${d[1]}" r="2.5" fill="${cor}" pointer-events="none"/>`;
   }
+  if (pincelIA.length) {
+    s += '<g fill="none" stroke="rgba(229,72,77,.5)" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">';
+    for (const p of pincelIA) { const P = p.pts.map(fonteParaTela), w = Math.max(2, p.tam * L); s += P.length === 1 ? `<circle cx="${P[0][0]}" cy="${P[0][1]}" r="${w / 2}" fill="rgba(229,72,77,.5)" stroke="none"/>` : `<polyline points="${P.map(q => q.join(',')).join(' ')}" stroke-width="${w}"/>`; }
+    s += '</g>';
+  }
+  if (cursorRet && (!arrRet || arrRet.tipo === 'ia') && retP.ferr === 'ia') { const R = num(retP.tamIA, 4) / 200 * L; s += `<circle cx="${cursorRet[0]}" cy="${cursorRet[1]}" r="${R}" fill="none" stroke="#fff" stroke-width="1.5" pointer-events="none"/>`; return s; }
   if (cursorRet && !arrRet) { const R = retP.tam / 200 * L; s += `<circle cx="${cursorRet[0]}" cy="${cursorRet[1]}" r="${R}" fill="none" stroke="#fff" stroke-width="1.5" pointer-events="none"/><circle cx="${cursorRet[0]}" cy="${cursorRet[1]}" r="${R}" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="3 3" opacity=".6" pointer-events="none"/>`; }
   return s;
 }
@@ -2348,18 +2351,24 @@ function retDown(e, x, y) {
     svg.setPointerCapture(e.pointerId); desenharSobre(); return;
   }
   if (zoom > 1 && e.shiftKey) { arrRet = { tipo: 'pan', x: e.clientX, y: e.clientY, px: panX, py: panY }; svg.setPointerCapture(e.pointerId); return; }
+  if (retP.ferr === 'ia') {
+    if (iaOcupada) return;
+    const pz = { tam: num(retP.tamIA, 4) / 100, pts: [pontoFonte(x, y)] }; pincelIA.push(pz);
+    arrRet = { tipo: 'ia', p: pz, ult: [x, y] }; svg.setPointerCapture(e.pointerId); desenharSobre(); return;
+  }
   criarRetoque(x, y);
 }
 function retMove(e, x, y) {
   if (!arrRet) { cursorRet = [x, y]; desenharSobre(); return; }
   const a = arrRet;
   if (a.tipo === 'pan') { panX = a.px + e.clientX - a.x; panY = a.py + e.clientY - a.y; pedirRender(); return; }
+  if (a.tipo === 'ia') { cursorRet = [x, y]; if (Math.hypot(x - a.ult[0], y - a.ult[1]) >= 2) { a.ult = [x, y]; a.p.pts.push(pontoFonte(x, y)); } desenharSobre(); return; }
   const p = pontoFonte(x, y), du = p[0] - a.p0[0], dv = p[1] - a.p0[1];
   if (a.tipo === 'rd') { a.r.d = [clamp(a.d0[0] + du, 0, 1), clamp(a.d0[1] + dv, 0, 1)]; if (a.r.tipo === 2) a.r.s = a.r.d.slice(); else a.r.s = [clamp(a.s0[0] + du, 0, 1), clamp(a.s0[1] + dv, 0, 1)]; }
   else a.r.s = [clamp(a.s0[0] + du, 0, 1), clamp(a.s0[1] + dv, 0, 1)];
   pedirRender();
 }
-function retUp() { const a = arrRet; arrRet = null; if (a && a.tipo !== 'pan') registrar(); desenharSobre(); }
+function retUp() { const a = arrRet; arrRet = null; if (a && a.tipo === 'ia') { pintarRetocar(); desenharSobre(); return; } if (a && a.tipo !== 'pan') registrar(); desenharSobre(); }
 /* ---------- painel da aba Retocar ---------- */
 function pintarRetocar() {
   const box = $('#cRetocar');
@@ -2369,10 +2378,11 @@ function pintarRetocar() {
   const sel = retSel(), dicas = {
     corretor: 'Clique em cima da mancha ou espinha. O app copia a textura de uma área vizinha e ajusta a cor para combinar com a pele em volta. Se não ficar bom, arraste o círculo tracejado (a origem) para outro lugar.',
     carimbo: 'Copia exatamente outra área, sem misturar a cor — bom para apagar fios, objetos pequenos e repetir texturas (parede, céu, grama). Clique no que quer cobrir e arraste o círculo tracejado até a área que vai por cima.',
-    olhos: 'Clique em cada olho vermelho, com o círculo do tamanho da pupila. Só o vermelho dentro do círculo é escurecido.' };
+    olhos: 'Clique em cada olho vermelho, com o círculo do tamanho da pupila. Só o vermelho dentro do círculo é escurecido.',
+    ia: 'Pinte por cima de tudo o que quer apagar (a pessoa ou o objeto inteiro, com a sombra), cobrindo um pouco além da borda. Depois toque em “Remover agora”. A IA reconstrói o fundo só ali; o resto da foto não muda. Cada remoção usa 5 créditos da Stability (cerca de US$ 0,05).' };
   box.innerHTML = `
     <div class="secao">Ferramenta</div>
-    <div class="grade" id="gRet">${TIPOS_RET.map(([k, n]) => `<button class="bt ${retP.ferr === k ? 'on' : ''}" data-f="${k}">${n}</button>`).join('')}</div>
+    <div class="grade" id="gRet">${TIPOS_RET.map(([k, n]) => `<button class="bt ${retP.ferr === k ? 'on' : ''}" data-f="${k}">${n}</button>`).join('')}<button class="bt ${retP.ferr === 'ia' ? 'on' : ''}" data-f="ia" style="grid-column:1/-1">✨ Remover objeto com IA</button></div>
     <p class="nota" style="margin:10px 2px">${dicas[retP.ferr]}</p>
     <div id="retSl"></div>
     <div class="secao">Retoques nesta foto: ${est.retoques.length}</div>
@@ -2383,6 +2393,22 @@ function pintarRetocar() {
     </div>
     <div class="info nota" style="margin-top:12px">${sel ? `<b>Selecionado:</b> ${TIPOS_RET[sel.tipo][1]}. Os controles acima mudam este retoque.` : 'Os controles acima valem para os próximos cliques. Clique num círculo para editar um retoque já feito.'}<br>Dica: aproxime a foto (⌘ + rolagem ou o botão 1:1) para retocar com precisão; com zoom, <b>Shift + arrastar</b> move a foto.</div>`;
   box.querySelector('#gRet').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; retP.ferr = b.dataset.f; salvarRetP(); selRet = null; pintarRetocar(); desenharSobre(); };
+  if (retP.ferr === 'ia') {
+    const sl = box.querySelector('#retSl');
+    const s = criarSlider(sl, { nome: 'Tamanho do pincel', chave: 'r', min: .5, max: 25, passo: .1, padrao: 4, fmtF: v => v.toFixed(1).replace('.', ',') + '%', get: () => num(retP.tamIA, 4), set: v => { retP.tamIA = v; salvarRetP(); desenharSobre(); } }); s.ret = true;
+    const d = document.createElement('div'); d.className = 'linhaBts'; d.style.padding = '8px 0 0';
+    d.innerHTML = `<button class="bt pri" id="bIAok" ${pincelIA.length && !iaOcupada ? '' : 'disabled'}>✨ Remover agora</button><button class="bt mini" id="bIAlimpa" ${pincelIA.length ? '' : 'disabled'}>🧽 Limpar pintura</button>`;
+    sl.appendChild(d);
+    d.querySelector('#bIAok').onclick = removerComIA;
+    d.querySelector('#bIAlimpa').onclick = () => { pincelIA = []; pintarRetocar(); desenharSobre(); };
+    const n = document.createElement('div'); n.className = 'info nota'; n.style.marginTop = '10px';
+    n.innerHTML = `Remoções feitas nesta foto: <b>${est.remocoes.length}</b>${est.remocoes.length ? ' · <button class="bt mini" id="bIAdesf">↶ Desfazer a última</button>' : ''}<br>Funciona melhor em fundos simples (parede, céu, chão, grama). Em fundos muito detalhados, pinte com folga e, se preciso, refine depois com o Carimbo.`;
+    sl.appendChild(n);
+    const bd = n.querySelector('#bIAdesf'); if (bd) bd.onclick = () => { est.remocoes.pop(); registrar(); pintarRetocar(); pedirRender(); };
+    for (const id of ['#retSl ~ .secao', '#bRetMarcas', '#bRetDel', '#bRetTodos']) { const el = box.querySelector(id); if (el) (el.closest('.linhaBts') || el).style.display = 'none'; }
+    box.querySelectorAll(':scope > .info.nota').forEach(el => el.style.display = 'none');
+    return;
+  }
   const alvo = () => retSel();
   const sl = (nome, k, min, max, passo, padrao, f) => {
     const s = criarSlider(box.querySelector('#retSl'), { nome, chave: 'r', min, max, passo, padrao, fmtF: f,
@@ -2390,6 +2416,7 @@ function pintarRetocar() {
       set: v => { const r = alvo(); if (r) { if (k === 'tam') r.r = v / 200; else r[k] = v; } retP[k] = v; salvarRetP(); desenharSobre(); } });
     s.ret = true; return s;
   };
+  if (retP.ferr === 'ia') return;
   sl('Tamanho', 'tam', .3, 20, .1, 3, v => v.toFixed(1).replace('.', ',') + '%');
   sl('Suavidade da borda', 'suav', 0, 100, 1, 50, v => Math.round(v) + '%');
   sl('Opacidade', 'opac', 0, 100, 1, 100, v => Math.round(v) + '%');
@@ -2398,6 +2425,204 @@ function pintarRetocar() {
   box.querySelector('#bRetTodos').onclick = () => { if (!confirm(`Apagar os ${est.retoques.length} retoques desta foto? (⌘Z desfaz)`)) return; est.retoques = []; selRet = null; registrar(); pintarRetocar(); pedirRender(); };
 }
 function excluirRetoque() { const r = retSel(); if (!r) return; est.retoques = est.retoques.filter(k => k !== r); selRet = null; registrar(); pintarRetocar(); pedirRender(); }
+
+/* =====================================================================
+   REMOVER OBJETO COM IA (Fase 4) — Stability "Erase", pelo Worker /apagar
+   Você pinta por cima do objeto; o app manda só um recorte em volta dele
+   (com a máscara), recebe a área reconstruída e encaixa de volta com a
+   borda suavizada. Fica guardado como retoque: ⌘Z desfaz.
+   ===================================================================== */
+let pincelIA = [], iaOcupada = false, chaveFonte = null;
+function normalizarRemocao(r) {
+  if (!r || !r.recurso || !Array.isArray(r.caixa) || !Array.isArray(r.pinc)) return null;
+  return { id: r.id || novoId(), recurso: r.recurso, caixa: r.caixa.slice(0, 4).map(v => clamp(num(v, 0), 0, 1)),
+    pinc: r.pinc.filter(p => p && Array.isArray(p.pts)).map(p => ({ tam: num(p.tam, .03), pts: p.pts.map(q => [num(q[0], 0), num(q[1], 0)]) })) };
+}
+/* desenha as pinceladas (coordenadas da foto 0..1) num canvas; ox/oy = canto do recorte, sx/sy = tamanho da foto inteira nessa escala */
+function desenharPinceladasIA(x, pinc, ox, oy, sx, sy, L, extra = 0) {
+  x.strokeStyle = x.fillStyle = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (const p of pinc) {
+    const lw = Math.max(1, p.tam * L + extra * 2), P = p.pts.map(([u, v]) => [u * sx - ox, v * sy - oy]);
+    if (P.length === 1) { x.beginPath(); x.arc(P[0][0], P[0][1], lw / 2, 0, Math.PI * 2); x.fill(); continue; }
+    x.lineWidth = lw; x.beginPath(); x.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) x.lineTo(P[i][0], P[i][1]); x.stroke();
+  }
+}
+/* aplica as remoções já feitas sobre uma imagem (prévia ou foto cheia) */
+function comporRemocoes(base, W, H) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'); x.drawImage(base, 0, 0, W, H);
+  const L = Math.max(W, H);
+  for (const r of est.remocoes) {
+    const rec = recursos.get(r.recurso); if (!rec || !rec.bmp) continue;
+    const [u0, v0, u1, v1] = r.caixa, px = Math.round(u0 * W), py = Math.round(v0 * H), pw = Math.max(1, Math.round((u1 - u0) * W)), ph = Math.max(1, Math.round((v1 - v0) * H));
+    const t = document.createElement('canvas'); t.width = pw; t.height = ph; const tx = t.getContext('2d');
+    tx.imageSmoothingQuality = 'high'; tx.drawImage(rec.bmp, 0, 0, pw, ph);
+    const m = document.createElement('canvas'); m.width = pw; m.height = ph; const mx = m.getContext('2d');
+    const pena = Math.max(1.5, L * .004); mx.filter = `blur(${pena.toFixed(1)}px)`;
+    desenharPinceladasIA(mx, r.pinc, px, py, W, H, L, pena * 2.5);
+    tx.globalCompositeOperation = 'destination-in'; tx.drawImage(m, 0, 0);
+    x.drawImage(t, px, py);
+  }
+  return cv;
+}
+/* mantém o motor com a foto + remoções (refaz só quando as remoções mudam) */
+function atualizarFonte() {
+  if (!doc || !doc.prev) return;
+  const chave = JSON.stringify(est.remocoes) + '|' + doc.prev.width + 'x' + doc.prev.height + '|' + (doc.arte ? JSON.stringify(doc.arte) : '');
+  if (chave === chaveFonte) return; chaveFonte = chave;
+  const fonte = est.remocoes.length ? comporRemocoes(doc.prev, doc.prev.width, doc.prev.height) : doc.prev;
+  motor.carregar(fonte); motorAux.carregar(fonte);
+  const lado = Math.max(doc.W, doc.H), kc = Math.min(1, 512 / lado), cc = document.createElement('canvas');
+  cc.width = Math.max(1, Math.round(doc.W * kc)); cc.height = Math.max(1, Math.round(doc.H * kc));
+  const x = cc.getContext('2d', { willReadFrequently: true }); x.drawImage(fonte, 0, 0, cc.width, cc.height);
+  doc.cpu = { w: cc.width, h: cc.height, data: x.getImageData(0, 0, cc.width, cc.height).data };
+}
+async function removerComIA() {
+  if (!doc || !pincelIA.length || iaOcupada) return;
+  iaOcupada = true; ocupado('Removendo com IA… (leva alguns segundos)');
+  let full = null;
+  try {
+    full = await createImageBitmap(doc.blob, { imageOrientation: 'from-image' });
+    const W = full.width, H = full.height, L = Math.max(W, H);
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of pincelIA) { const r = p.tam * L / 2; for (const [u, v] of p.pts) { x0 = Math.min(x0, u * W - r); y0 = Math.min(y0, v * H - r); x1 = Math.max(x1, u * W + r); y1 = Math.max(y1, v * H + r); } }
+    const mg = Math.max(48, Math.max(x1 - x0, y1 - y0) * .6);
+    x0 = Math.max(0, Math.floor(x0 - mg)); y0 = Math.max(0, Math.floor(y0 - mg)); x1 = Math.min(W, Math.ceil(x1 + mg)); y1 = Math.min(H, Math.ceil(y1 + mg));
+    if (x1 - x0 < 64) { x0 = Math.max(0, Math.min(x0, W - 64)); x1 = Math.min(W, x0 + 64); }
+    if (y1 - y0 < 64) { y0 = Math.max(0, Math.min(y0, H - 64)); y1 = Math.min(H, y0 + 64); }
+    const cw = x1 - x0, ch = y1 - y0, k = Math.min(1, Math.sqrt(4e6 / (cw * ch)));
+    const sw = Math.max(64, Math.round(cw * k)), sh = Math.max(64, Math.round(ch * k));
+    const fonteCheia = est.remocoes.length ? comporRemocoes(full, W, H) : full;
+    const ci = document.createElement('canvas'); ci.width = sw; ci.height = sh;
+    const cx = ci.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(fonteCheia, x0, y0, cw, ch, 0, 0, sw, sh);
+    const cm = document.createElement('canvas'); cm.width = sw; cm.height = sh;
+    const mx = cm.getContext('2d'); mx.fillStyle = '#000'; mx.fillRect(0, 0, sw, sh);
+    desenharPinceladasIA(mx, pincelIA, x0 * (sw / cw), y0 * (sh / ch), W * (sw / cw), H * (sh / ch), L * (sw / cw));
+    const r = await fetch(WORKER + '/apagar', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ imagem: ci.toDataURL('image/jpeg', .95).split(',')[1], mascara: cm.toDataURL('image/png').split(',')[1], grow: 6 }) });
+    if (!r.ok) { let j = {}; try { j = await r.json(); } catch {} throw new Error(j.erro || ('O servidor respondeu ' + r.status)); }
+    const blob = await r.blob();
+    if (!/^image\//.test(blob.type) && blob.size < 2000) throw new Error('Resposta inesperada do servidor.');
+    const id = await registrarRecurso(blob, 'remocao.png');
+    est.remocoes.push({ id: novoId(), recurso: id, caixa: [x0 / W, y0 / H, x1 / W, y1 / H], pinc: clone(pincelIA) });
+    pincelIA = []; salvarRecursosIDB(); registrar(); pintarRetocar(); pedirRender();
+    toast('Objeto removido. Se não gostou, ⌘Z desfaz (o crédito já foi usado).', 6000);
+  } catch (e) {
+    const msg = /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'Não consegui falar com o servidor imago-ia. Confira a internet e se o worker atualizado foi publicado.' : e.message;
+    toast('Não foi possível remover: ' + msg, 9000);
+  } finally { if (full) try { full.close(); } catch {} iaOcupada = false; ocupado(); }
+}
+
+/* =====================================================================
+   EDIÇÃO EM LOTE (Fase 4)
+   ===================================================================== */
+function luzAutomatica(L) {
+  const s = [...L].sort((a, b) => a - b), q = p => s[Math.min(s.length - 1, Math.floor(s.length * p))];
+  const medLin = Math.pow(Math.max(.01, q(.5)), 2.2);
+  let ev = clamp(Math.log2(0.18 / medLin) * 0.65, -2, 2); ev = Math.round(ev * 20) / 20;
+  const k = Math.pow(2, ev / 2.2), p1 = q(.01) * k, p10 = q(.1) * k, p90 = q(.9) * k, p99 = q(.99) * k;
+  const escuros = L.filter(v => v * k < 0.1).length / L.length, estour = L.filter(v => v * k > 0.96).length / L.length;
+  return { exposicao: ev, brancos: Math.round(clamp((0.97 - p99) * 200, -30, 50)), pretos: Math.round(clamp(-(p1 - 0.02) * 250, -40, 20)),
+    contraste: Math.round(clamp((0.62 - (p90 - p10)) * 60, -10, 30)), sombras: escuros > .18 ? Math.round(clamp(escuros * 90, 10, 45)) : 0,
+    realces: estour > .02 ? -Math.round(clamp(estour * 600, 15, 60)) : 0 };
+}
+function luminanciasDe(img) {
+  const k = Math.min(1, 256 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height).data, L = [];
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 10) L.push((.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 255);
+  return L.length ? L : [.5];
+}
+function razaoDe(p, W, H) { if (!p || p === 'livre' || p === 'original') return null; const m = String(p).match(/^([\d.]+):([\d.]+)$/); return m ? (+m[1]) / (+m[2]) : null; }
+function tamanhoAlvo(w, h, t) {
+  const r = w / h;
+  if (t === 'ig') return { w: 1080, h: Math.round(1080 / r) };
+  if (t === 'fhd' || t === '4k' || t === 'wa') { const L = t === 'fhd' ? 1920 : t === '4k' ? 3840 : 1600; if (Math.max(w, h) <= L) return { w: Math.round(w), h: Math.round(h) }; return r >= 1 ? { w: L, h: Math.round(L / r) } : { w: Math.round(L * r), h: L }; }
+  return { w: Math.max(1, Math.floor(w + .02)), h: Math.max(1, Math.floor(h + .02)) };
+}
+function abrirLote() {
+  if (!doc) { toast('Abra e ajuste uma foto primeiro: os ajustes dela serão copiados para as outras.'); return; }
+  const u = lerLS('imago.lote', { luz: true, prop: true, cam: false, auto: false, fmt: 'image/jpeg', q: 90, tam: 'orig', suf: '-imago' });
+  const nCam = est.camadas.filter(c => c.tipo !== 'ajuste').length, prop = est.geo.proporcao;
+  const f = dialogo(`<h3>Edição em lote</h3>
+    <p style="color:var(--tx2);margin-top:-6px">Copia os ajustes <b style="color:var(--tx)">desta foto</b> para várias outras e exporta todas de uma vez.</p>
+    <div class="info" style="margin-top:6px"><b>O que copiar</b>
+      <label class="chk"><input type="checkbox" id="lLuz" ${u.luz ? 'checked' : ''}><span>Luz, cor, misturador, nitidez e vinheta</span></label>
+      <label class="chk"><input type="checkbox" id="lProp" ${u.prop ? 'checked' : ''} ${razaoDe(prop) ? '' : 'disabled'}><span>Proporção do corte ${razaoDe(prop) ? `(<b>${esc(prop)}</b>, centralizado)` : '(esta foto está com corte livre)'}</span></label>
+      <label class="chk"><input type="checkbox" id="lCam" ${u.cam && nCam ? 'checked' : ''} ${nCam ? '' : 'disabled'}><span>Textos, logos e formas ${nCam ? `(${nCam})` : '(nenhum nesta foto)'}</span></label>
+      <label class="chk"><input type="checkbox" id="lAuto" ${u.auto ? 'checked' : ''}><span>Corrigir a luz de cada foto automaticamente</span></label>
+      <span class="nota" style="display:block;margin:6px 0 0">Ajustes por região, retoques e remoções não são copiados: dependem do lugar exato em cada foto.</span></div>
+    <div class="lin"><label>Formato</label><select id="lF"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+    <div class="lin" id="linLQ"><label>Qualidade</label><div class="duas"><input type="range" id="lQ" min="50" max="100"><span id="lQv" style="min-width:36px;text-align:right"></span></div></div>
+    <div class="lin"><label>Tamanho</label><select id="lT"><option value="orig">Original de cada foto</option><option value="ig">Instagram (1080 px de largura)</option><option value="fhd">Full HD (até 1920 px)</option><option value="4k">4K (até 3840 px)</option><option value="wa">WhatsApp (até 1600 px)</option></select></div>
+    <div class="lin"><label>Fim do nome</label><input type="text" id="lS" value="${esc(u.suf)}" placeholder="-imago"></div>
+    <div class="info nota">Depois você escolhe as fotos (pode selecionar várias com ⌘ ou Shift) e a pasta onde salvar.</div>
+    <div class="acoes"><button class="bt" id="lCanc">Cancelar</button><button class="bt pri" id="lOk">📂 Escolher as fotos…</button></div>`);
+  const F = f.querySelector('#lF'), Q = f.querySelector('#lQ'), T = f.querySelector('#lT');
+  F.value = u.fmt; Q.value = u.q; T.value = u.tam;
+  const at = () => { f.querySelector('#linLQ').style.display = F.value === 'image/png' ? 'none' : ''; f.querySelector('#lQv').textContent = Q.value + '%'; };
+  F.oninput = at; Q.oninput = at; at();
+  f.querySelector('#lCanc').onclick = () => f.remove();
+  f.querySelector('#lOk').onclick = async () => {
+    const op = { luz: f.querySelector('#lLuz').checked, prop: f.querySelector('#lProp').checked, cam: f.querySelector('#lCam').checked, auto: f.querySelector('#lAuto').checked,
+      fmt: F.value, q: +Q.value, tam: T.value, suf: f.querySelector('#lS').value.replace(/[\/\\:*?"<>|]/g, '') };
+    gravarLS('imago.lote', op);
+    let arquivos = [];
+    try {
+      if (window.showOpenFilePicker) { const hs = await showOpenFilePicker({ id: 'imago-lote', multiple: true, types: [{ description: 'Imagens', accept: { 'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.avif'] } }] }); arquivos = await Promise.all(hs.map(h => h.getFile())); }
+      else arquivos = await new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.onchange = () => ok([...i.files]); i.click(); });
+    } catch (e) { if (e.name === 'AbortError') return; }
+    if (!arquivos.length) return;
+    let pasta = null;
+    if (window.showDirectoryPicker) { try { pasta = await showDirectoryPicker({ id: 'imago-lote-saida', mode: 'readwrite' }); } catch (e) { if (e.name === 'AbortError') return; } }
+    f.remove(); processarLote(arquivos, pasta, op);
+  };
+}
+async function processarLote(arquivos, pasta, op) {
+  let parar = false, ok = 0; const falhas = [];
+  const p = dialogo(`<h3>Edição em lote</h3><p id="lpTx" style="color:var(--tx2)">Preparando…</p>
+    <div style="height:8px;background:var(--painel3);border-radius:5px;overflow:hidden"><div id="lpBar" style="height:100%;width:0;background:var(--ouro);transition:width .2s"></div></div>
+    <div class="acoes"><button class="bt" id="lpParar">Parar</button></div>`);
+  p.querySelector('#lpParar').onclick = () => { parar = true; p.querySelector('#lpParar').disabled = true; p.querySelector('#lpTx').textContent = 'Parando depois desta foto…'; };
+  const cv = document.createElement('canvas'); let m;
+  try { m = new Motor(cv); } catch (e) { p.remove(); toast(e.message); return; }
+  const base = clone(est), cams = op.cam ? base.camadas.filter(c => c.tipo !== 'ajuste') : [], r = op.prop ? razaoDe(base.geo.proporcao) : null;
+  if (cams.length) await Promise.all(cams.filter(c => c.tipo === 'texto').map(c => document.fonts.load(fonteCSS(c, 40)).catch(() => {})));
+  const jpeg = op.fmt === 'image/jpeg', ext = op.fmt === 'image/png' ? '.png' : op.fmt === 'image/webp' ? '.webp' : '.jpg';
+  for (let i = 0; i < arquivos.length && !parar; i++) {
+    const a = arquivos[i];
+    p.querySelector('#lpTx').textContent = `Foto ${i + 1} de ${arquivos.length}: ${a.name}`;
+    p.querySelector('#lpBar').style.width = (i / arquivos.length * 100) + '%';
+    await new Promise(z => setTimeout(z, 20));
+    try {
+      let bmp = await createImageBitmap(a, { imageOrientation: 'from-image' });
+      const W = bmp.width, H = bmp.height;
+      if (Math.max(W, H) > m.max) { const k = m.max / Math.max(W, H), b2 = await createImageBitmap(bmp, { resizeWidth: Math.round(W * k), resizeHeight: Math.round(H * k), resizeQuality: 'high' }); bmp.close(); bmp = b2; }
+      const adj = op.luz ? clone(base.adj) : adjZero();
+      if (op.auto) Object.assign(adj, luzAutomatica(luminanciasDe(bmp)));
+      m.carregar(bmp); const kb = bmp.width / W; bmp.close();
+      const c = { cx: 0, cy: 0, w: W, h: H }; if (r) { if (W / H > r) c.w = H * r; else c.h = W / r; }
+      let rw = c.w * kb, rh = c.h * kb; const kk = Math.min(1, Math.min(m.max, 16384) / Math.max(rw, rh), Math.sqrt(120e6 / (rw * rh)));
+      rw = Math.round(rw * kk); rh = Math.round(rh * kk);
+      m.desenhar({ adj, geo: { ...geoZero(), corte: c }, vista: c, W0: W, H0: H, locais: [], retoques: [] }, rw, rh);
+      let img = cv;
+      if (cams.length) { const comp = document.createElement('canvas'); comp.width = rw; comp.height = rh; const x = comp.getContext('2d'); if (jpeg) { x.fillStyle = '#fff'; x.fillRect(0, 0, rw, rh); } x.drawImage(cv, 0, 0); desenharCamadasSobre(x, rw, rh, cams); img = comp; }
+      const t = tamanhoAlvo(c.w, c.h, op.tam), out = (t.w === rw && t.h === rh && !jpeg) ? img : reduzir(img, t.w, t.h, jpeg);
+      let blob = await new Promise(z => out.toBlob(z, op.fmt, op.q / 100));
+      if (!blob) throw new Error('falha ao gerar');
+      if (jpeg) blob = await fixarDpiJpeg(blob, 72);
+      const nome = a.name.replace(/\.[^.]+$/, '') + (op.suf || '') + ext;
+      if (pasta) { const fh = await pasta.getFileHandle(nome, { create: true }); const w = await fh.createWritable(); await w.write(blob); await w.close(); }
+      else { const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = nome; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); await new Promise(z => setTimeout(z, 350)); }
+      ok++;
+    } catch (e) { falhas.push(a.name); }
+  }
+  m.destruir();
+  p.querySelector('#lpBar').style.width = '100%';
+  p.querySelector('#lpTx').innerHTML = `<b style="color:var(--tx)">${ok} foto${ok === 1 ? '' : 's'} exportada${ok === 1 ? '' : 's'}</b>${pasta ? ` na pasta <b style="color:var(--tx)">${esc(pasta.name)}</b>` : ' (Downloads)'}.` + (falhas.length ? `<br><span style="color:var(--perigo)">Não consegui abrir: ${falhas.map(esc).join(', ')}</span>` : '') + (parar ? '<br>Parado antes do fim.' : '');
+  const b = p.querySelector('#lpParar'); b.disabled = false; b.textContent = 'Fechar'; b.classList.add('pri'); b.onclick = () => p.remove();
+}
 
 /* =====================================================================
    NOVA ARTE EM BRANCO
@@ -2443,7 +2668,7 @@ async function trocarFundoArte() {
   let prev = await createImageBitmap(cv); const lado = Math.max(doc.W, doc.H), lim = Math.min(4096, motor.max);
   if (lado > lim) { const k = lim / lado, p2 = await createImageBitmap(cv, { resizeWidth: Math.round(doc.W * k), resizeHeight: Math.round(doc.H * k), resizeQuality: 'high' }); prev.close(); prev = p2; }
   try { doc.prev.close(); } catch {}
-  doc.blob = blob; doc.prev = prev; motor.carregar(prev); motorAux.carregar(prev);
+  doc.blob = blob; doc.prev = prev; motor.carregar(prev); motorAux.carregar(prev); chaveFonte = null;
   const kc = Math.min(1, 512 / lado), cc = document.createElement('canvas'); cc.width = Math.max(1, Math.round(doc.W * kc)); cc.height = Math.max(1, Math.round(doc.H * kc));
   const x = cc.getContext('2d', { willReadFrequently: true }); x.drawImage(prev, 0, 0, cc.width, cc.height); doc.cpu = { w: cc.width, h: cc.height, data: x.getImageData(0, 0, cc.width, cc.height).data };
   idb.set('foto', { blob, nome: doc.nome, arte: doc.arte }); salvoRef = salvoRef === null ? null : '*'; pedirRender();
@@ -2478,6 +2703,12 @@ const AJUDA = [
   ['Retoque', `<p>Na aba <b>Retocar</b>, escolha a ferramenta e <b>clique em cima do defeito</b>, com o círculo um pouco maior que ele (teclas <b>[</b> e <b>]</b> mudam o tamanho).</p>
    <p><b>🩹 Corretor</b> — para manchas e espinhas: copia a textura de perto e ajusta a cor para combinar com a pele em volta. <b>⎘ Carimbo</b> — copia exatamente outra área (fios, sujeiras na parede, objetos pequenos). <b>👁 Olhos vermelhos</b> — clique em cada pupila.</p>
    <p>O círculo cheio é onde o retoque foi feito; o tracejado é de onde ele copia. Se ficou estranho, <b>arraste o tracejado</b> para outra área parecida. Para retocar com precisão, aproxime (⌘ + rolagem ou 1:1); com zoom, <b>Shift + arrastar</b> move a foto. <b>H</b> esconde os círculos.</p>`],
+  ['Remover objetos com IA', `<p>Na aba <b>Retocar</b>, toque em <b>✨ Remover objeto com IA</b> e <b>pinte por cima</b> de tudo o que quer apagar — a pessoa ou o objeto inteiro, com a sombra, cobrindo um pouco além da borda. Depois toque em <b>Remover agora</b> (ou Enter).</p>
+   <p>O app envia à IA só um recorte em volta do que você pintou; a área reconstruída volta e é encaixada com a borda suavizada. O resto da foto não muda e não perde resolução. <b>⌘Z</b> desfaz.</p>
+   <p>Cada remoção usa <b>5 créditos da Stability</b> (cerca de US$ 0,05). Funciona melhor em fundos simples; em fundos muito detalhados, pinte com folga e refine depois com o Carimbo.</p>`],
+  ['Edição em lote', `<p>Ajuste <b>uma</b> foto do evento até ficar do seu gosto e toque em <b>⧉ Lote</b> (no topo). Escolha o que copiar — luz e cor, a proporção do corte, os textos e o logo — e, se quiser, a <b>correção automática de luz</b> em cada foto (bom quando umas saíram mais escuras que outras).</p>
+   <p>Depois escolha as fotos (várias de uma vez, com ⌘ ou Shift) e a pasta do Mac onde salvar. O app exporta todas com o nome original + o final que você definir (ex.: <i>foto-imago.jpg</i>). As fotos originais não são alteradas.</p>
+   <p>Ajustes por região, retoques e remoções não são copiados, porque dependem do lugar exato em cada foto.</p>`],
   ['Conversando com o Claude', `<p>O Claude <b>vê a foto</b> do jeito que ela está agora e propõe valores concretos. Confira a lista e toque em <b>✓ Aplicar sugestão</b>; se não gostar, <b>↶ Desfazer sugestão</b>.</p>
    <p><b>Pedidos que funcionam melhor</b> dizem <b>para onde vai</b> a foto e <b>o clima</b> que você quer: “Vai para o feed do Instagram; quero algo quente e acolhedor, com o rosto bem iluminado”, “Foto do batismo para o telão: corrija a luz amarela e escureça o fundo”.</p>
    <p>Ele ajusta luz, cor, corte, ângulo e perspectiva, cria ajustes por região e textos, e ajusta fotos em camada. Ainda <b>não altera</b> camadas que já existem nem faz retoques — mas pode apontar onde estão as manchas para você retocar.</p>
@@ -2488,7 +2719,7 @@ const AJUDA = [
    <p>Zoom: barra no canto inferior direito da foto · <b>⌘+</b> aproximar · <b>⌘−</b> afastar · <b>⌘0</b> ou <b>0</b> encaixar · <b>1</b> tamanho real · pinça ou ⌘ + rolagem · com zoom, a rolagem do trackpad move a foto</p>
    <p>Painel da direita: arraste a borda esquerda dele para alargar; duplo clique volta ao normal</p>
    <p>Camadas: <b>⌘J</b> duplicar · <b>Delete</b> excluir · setas empurram (Shift = 10 px) · <b>O</b> ver a máscara</p>
-   <p>Retoque: <b>[ ]</b> tamanho · <b>Delete</b> excluir o selecionado · <b>H</b> esconder os círculos</p>`]
+   <p>Retoque: <b>[ ]</b> tamanho · <b>Delete</b> excluir o selecionado · <b>H</b> esconder os círculos · Remover com IA: <b>Enter</b> remove, <b>Esc</b> limpa a pintura</p>`]
 ];
 function abrirAjuda(secao) {
   const f = dialogo(`<h3>Como usar o Imago</h3><div class="ajuda">${AJUDA.map(([t, h], i) => `<details ${i === (secao || 0) ? 'open' : ''}><summary>${t}</summary><div class="tx">${h}</div></details>`).join('')}</div>
@@ -2531,6 +2762,10 @@ document.addEventListener('keydown', e => {
   if (cmd && k === 'y') { e.preventDefault(); refazer(); return; }
   if (cmd && k === 'j' && camSel()) { e.preventDefault(); acaoCamada('dup'); return; }
   if (cmd) return;
+  if (abaAtual === 'retocar' && doc && retP.ferr === 'ia') {
+    if (e.key === 'Enter' && pincelIA.length) { e.preventDefault(); removerComIA(); return; }
+    if (e.key === 'Escape' && pincelIA.length) { pincelIA = []; pintarRetocar(); desenharSobre(); return; }
+  }
   if (abaAtual === 'retocar' && doc) {
     if (retSel() && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); excluirRetoque(); return; }
     if (e.key === 'Escape' && selRet) { selRet = null; pintarRetocar(); desenharSobre(); return; }
